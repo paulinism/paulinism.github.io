@@ -10,6 +10,7 @@ img: assets/img/agv-cover-pair.jpg
 importance: 6
 category: Mecánica, Electrónica
 featured: true
+context: "Feb–Jun 2025"
 tools: ["SolidWorks", "NX", "Impresión 3D", "Maquinado", "Celda de carga"]
 ---
 

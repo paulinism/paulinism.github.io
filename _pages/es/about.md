@@ -138,6 +138,7 @@ latest_posts:
 
   /* ---- Home: tools on featured project cards ---- */
   .fp-tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .65rem; }
+  .fp-ctx { margin: 0 0 .35rem; font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--global-theme-color); }
   .fp-tag { font-size: .72rem; padding: .1rem .5rem; border-radius: 999px; border: 1px solid rgba(128,128,128,.35); background: rgba(128,128,128,.08); }
 
   /* ---- Home: a little space before "See all projects" ---- */
@@ -255,6 +256,7 @@ latest_posts:
     <img src="{{ project.img | relative_url }}" alt="{{ project.title }}" style="width:100%; aspect-ratio:4/3; object-fit:cover; display:block;">
     {% endif %}
     <div style="padding:1rem;">
+      {% if project.context %}<p class="fp-ctx"><i class="fa-regular fa-calendar"></i> {{ project.context }}</p>{% endif %}
       <h3 style="font-weight:bold; margin:0 0 0.5rem 0;">{{ project.title }}</h3>
       <p style="font-size:0.9rem; opacity:0.8; margin:0;">{{ project.description }}</p>
       {% if project.tools %}<div class="fp-tags">{% for t in project.tools %}<span class="fp-tag">{{ t }}</span>{% endfor %}</div>{% endif %}

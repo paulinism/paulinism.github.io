@@ -10,6 +10,7 @@ img: assets/img/ecovolt-telemetry.jpg
 importance: 1
 category: PCB, Embebidos, Electrónica
 featured: true
+context: "2024–2026"
 hide_from_grid: true
 tools: ["Altium", "ESP32", "C/C++", "CAN", "MQTT", "Python"]
 ---

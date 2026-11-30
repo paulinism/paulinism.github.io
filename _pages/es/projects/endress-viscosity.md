@@ -10,6 +10,7 @@ img: assets/img/viscosity.jpg
 importance: 5
 category: PCB, Embebidos, Automatización
 featured: true
+context: "Ago–Dic 2025"
 tools: ["Altium", "Amp. operacionales", "ESP32", "LabVIEW", "OpenPLC"]
 ---
 

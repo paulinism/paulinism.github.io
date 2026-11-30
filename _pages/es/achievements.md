@@ -103,6 +103,10 @@ certificates:
   .ach-research { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
   .ach-res { border: 1px solid rgba(128,128,128,.3); border-left: 4px solid var(--global-theme-color); border-radius: 10px; padding: .9rem 1rem; }
   .ach-res p { margin: .25rem 0 0; font-size: .92rem; }
+  .ach-lead { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ach-res .lead-img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; margin-bottom: .7rem; }
+  .ach-res .lead-img.doc { object-fit: contain; background: #fff; border: 1px solid rgba(128,128,128,.3); }
+  .ach-res .ach-when { font-size: .78rem; font-weight: 700; letter-spacing: .03em; color: var(--global-theme-color); }
   .ach-certs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: .5rem 0 1.5rem; }
   .ach-cert { border: 1px solid rgba(128,128,128,.3); border-radius: 10px; padding: .75rem .9rem; }
   .ach-cert .iss { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--global-theme-color); }
@@ -110,7 +114,7 @@ certificates:
   .ach-cert .dt { font-size: .8rem; opacity: .75; margin-top: .15rem; }
   @media (max-width: 760px) {
     .ach-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .ach-awards, .ach-research { grid-template-columns: minmax(0, 1fr); }
+    .ach-awards, .ach-research, .ach-lead { grid-template-columns: minmax(0, 1fr); }
     .ach-certs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
@@ -176,6 +180,31 @@ certificates:
       <p class="ach-why">"AI-Driven Data Analysis for Vehicle Energy Efficiency": Altair AI Studio aplicado a datos de competencia para jerarquizar los factores de la eficiencia.</p>
       <a class="ach-link" href="https://web.altair.com/global-student-contest-2025" target="_blank" rel="noopener">Página del concurso →</a>
     </div>
+  </div>
+</div>
+
+<h2 class="ach-h sec-h" id="leadership"><i class="fa-solid fa-people-group"></i> Liderazgo y comunidad</h2>
+<div class="ach-research ach-lead">
+  <div class="ach-res">
+    <img class="lead-img" data-zoomable src="/assets/img/lead-mentoring.jpg" alt="Paulina hablando con dos pilotas de EcoVolt en el Shell Eco-marathon">
+    <strong>👥 Capitana y mentora — EcoVolt CCM EV Racing Team</strong>
+    <p class="ach-when">2023 – 2026 · Tecnológico de Monterrey, Ciudad de México</p>
+    <p>Dirigí al equipo en mecánica, electrónica, telemetría y análisis de datos para el Shell Eco-marathon (capitana 2025–2026) y después seguí como mentora de la siguiente generación.</p>
+    <p><a href="/es/projects/ecovolt-telemetry/#my-contribution">Ver mi rol en el equipo →</a></p>
+  </div>
+  <div class="ach-res">
+    <img class="lead-img doc" data-zoomable src="/assets/img/lead-peer-mentor-cert.jpg" alt="Diploma por concluir el programa Mentoría entre Pares, Tecnológico de Monterrey">
+    <strong>🤝 Mentora par — Tecnológico de Monterrey</strong>
+    <p class="ach-when">Jun 2024 – Jun 2026 · Campus Ciudad de México</p>
+    <p>Acompañé a estudiantes de primer año en su adaptación a la vida en el campus y al modelo Tec21. Concluí el programa <em>Mentoría entre Pares</em> de 96 horas (diploma, junio de 2025).</p>
+    <p><a href="https://www.credential.net/0542b569-5c7b-41d8-b128-e18543e3a4e2" target="_blank" rel="noopener">Ver credencial →</a></p>
+  </div>
+  <div class="ach-res">
+    <img class="lead-img" data-zoomable src="/assets/img/lead-ingenia-panel.jpg" alt="Paulina en el Panel de alumnas STEM, Día Internacional de la Mujer y la Niña en la Ciencia">
+    <strong>🎤 Panelista — Día Internacional de la Mujer y la Niña en la Ciencia</strong>
+    <p class="ach-when">11 feb 2026 · Ingenia · Campus Ciudad de México</p>
+    <p>Participé en el Panel de alumnas STEM organizado por Ingenia, Mujeres en Ingeniería y Ciencias (Escuela de Ingeniería y Ciencias, Tec de Monterrey).</p>
+    <p><a href="https://lnkd.in/p/geipWUnb" target="_blank" rel="noopener">Ver publicación →</a></p>
   </div>
 </div>
 
