@@ -19,6 +19,7 @@ footer_text: >
   </span>
   <script src="/assets/js/lang-switch.js"></script>
   <script src="/assets/js/img-protect.js"></script>
+  <script src="/assets/js/leadinfo.js"></script>
 keywords: Embedded Systems, PCB Design, Altium Designer, ESP32, FreeRTOS, PLC, TIA Portal, Digital Twin, Process Simulate, Mechatronics Engineering, Elektrotechnik, Shell Eco-marathon # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: 👩‍💻 # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
