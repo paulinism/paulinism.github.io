@@ -63,17 +63,19 @@ toc:
   @media (max-width: 760px) { .cv-lang { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 760px) { .cv-top, .cv-proj, .cv-skills, .cv-two { grid-template-columns: minmax(0, 1fr); } .cv-card > .cv-head { flex-wrap: wrap; } }
 </style>
-<div class="cv-top">
+<div class="cv-top" style="grid-template-columns: minmax(0, 1fr)">
   <div>
     <p class="cv-name">Lebenslauf</p>
     <p class="cv-label">Studentin der Elektrotechnik &amp; Mechatronik — Embedded Systems, Elektronik, Regelung &amp; Automatisierung</p>
     <p class="cv-summary">Mechatronik-Studentin im DHIK-Doppelabschluss zwischen dem Tecnológico de Monterrey (Mexiko) und der Hochschule Zittau/Görlitz (Deutschland) mit Vertiefung Elektrotechnik. Erfahrung in Embedded Systems (Platinenentwurf, ESP32/FreeRTOS-Firmware, CAN/SPI/I2C/UART), modellbasierter Regelung (MATLAB/Simulink/Simscape, PID) und industrieller Automatisierung (Siemens TIA Portal, Allen-Bradley, digitale Zwillinge mit Process Simulate und Cobots von Universal Robots) sowie im Testen und Charakterisieren elektronischer Hardware im Labor. Verfügbar für Praktika und Bachelorarbeiten in Deutschland ab März 2027 (Vollzeit, bis zu 6 Monate).</p>
   </div>
+  {%- comment -%} CV download links hidden temporarily — remove this comment wrapper to restore
   <div class="cv-dl">
     <p><strong>Vollständiger Lebenslauf (PDF)</strong><br><span style="opacity:.8">Verfügbar ab Februar/März 2027</span></p>
     <a class="pc-btn primary" href="{{ '/assets/pdf/CV_Paulina_DE.pdf' | relative_url }}?v=20261109" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i> Lebenslauf (Deutsch)</a>
     <a class="pc-btn" href="{{ '/assets/pdf/CV_Paulina_EN.pdf' | relative_url }}?v=20261109" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i> CV (English)</a>
   </div>
+  {%- endcomment -%}
 </div>
 <h2 class="pc-h cv-h"><i class="fa-solid fa-graduation-cap"></i> Studium</h2>
 <div class="cv-tl">

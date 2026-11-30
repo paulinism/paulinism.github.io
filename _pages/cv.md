@@ -64,17 +64,19 @@ toc:
   @media (max-width: 760px) { .cv-lang { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 760px) { .cv-top, .cv-proj, .cv-skills, .cv-two { grid-template-columns: minmax(0, 1fr); } .cv-card > .cv-head { flex-wrap: wrap; } }
 </style>
-<div class="cv-top">
+<div class="cv-top" style="grid-template-columns: minmax(0, 1fr)">
   <div>
     <p class="cv-name">Curriculum Vitae</p>
     <p class="cv-label">Electrical &amp; Mechatronics Engineering Student — Embedded Systems, Electronics, Control &amp; Automation</p>
     <p class="cv-summary">Mechatronics engineering student completing a DHIK double degree between Tecnológico de Monterrey (Mexico) and Hochschule Zittau/Görlitz (Germany), specializing in electrical engineering. Experience spans embedded systems (PCB design, ESP32/FreeRTOS firmware, CAN/SPI/I2C/UART), model-based control (MATLAB/Simulink/Simscape, PID), and industrial automation (Siemens TIA Portal, Allen-Bradley, digital twins with Process Simulate and Universal Robots cobots), plus laboratory testing and characterization of electronic hardware. Available for internships and Bachelor thesis projects in Germany from March 2027 (full-time, up to 6 months).</p>
   </div>
+  {%- comment -%} CV download links hidden temporarily — remove this comment wrapper to restore
   <div class="cv-dl">
     <p><strong>Full CV (PDF)</strong><br><span style="opacity:.8">Available from February/March 2027</span></p>
     <a class="pc-btn primary" href="{{ '/assets/pdf/CV_Paulina_EN.pdf' | relative_url }}?v=20261109" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i> CV (English)</a>
     <a class="pc-btn" href="{{ '/assets/pdf/CV_Paulina_DE.pdf' | relative_url }}?v=20261109" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i> Lebenslauf (Deutsch)</a>
   </div>
+  {%- endcomment -%}
 </div>
 <h2 class="pc-h cv-h"><i class="fa-solid fa-graduation-cap"></i> Education</h2>
 <div class="cv-tl">

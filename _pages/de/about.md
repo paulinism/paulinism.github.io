@@ -170,6 +170,8 @@ latest_posts:
 
     <div class="ab-btns">
       <a class="ab-btn primary" href="/de/projects/">Projekte ansehen</a>
+      <a class="ab-btn" href="/de/cv/">Lebenslauf ansehen</a>
+      {%- comment -%} CV download links hidden temporarily — remove this comment wrapper to restore
       <details class="ab-cv">
         <summary class="ab-btn">Lebenslauf herunterladen</summary>
         <div class="ab-cv-menu">
@@ -177,6 +179,7 @@ latest_posts:
           <a href="/assets/pdf/CV_Paulina_EN.pdf?v=20261109" target="_blank" rel="noopener">English (PDF)</a>
         </div>
       </details>
+      {%- endcomment -%}
       <a class="ab-btn" href="/de/contact/">Kontakt</a>
     </div>
 
