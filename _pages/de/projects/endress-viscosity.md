@@ -10,7 +10,7 @@ img: assets/img/viscosity.jpg
 importance: 5
 category: Platinen, Embedded, Automatisierung
 featured: true
-context: "Aug.–Dez. 2025 · 4er-Team"
+context: "Aug.–Dez. 2025"
 tools: ["Altium", "OPV", "ESP32", "LabVIEW", "OpenPLC"]
 ---
 

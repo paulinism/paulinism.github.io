@@ -10,7 +10,7 @@ img: assets/img/scara.jpg.jpg
 importance: 3
 category: Embedded, Bildverarbeitung
 featured: true
-context: "Feb.–Jun. 2026 · 4er-Team"
+context: "Feb.–Jun. 2026"
 tools: ["ESP32", "Altium", "Python", "YOLOv11n", "OpenCV", "MATLAB/Simulink", "Simscape", "MQTT"]
 ---
 

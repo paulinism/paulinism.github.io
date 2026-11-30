@@ -7,7 +7,7 @@ importance: 1
 category: PCB, Embedded, Electronics
 featured: true
 hide_from_grid: true # shown in the "Professional & lab experience" section instead of the academic grid
-context: "2024–2026 · ~30-member team"
+context: "2024–2026"
 tools: ["Altium", "ESP32", "C/C++", "CAN", "MQTT", "Python"]
 ---
 

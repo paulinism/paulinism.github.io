@@ -6,7 +6,7 @@ img: assets/img/scara.jpg.jpg
 importance: 3
 category: Embedded, Computer Vision
 featured: true
-context: "Feb–Jun 2026 · Team of 4"
+context: "Feb–Jun 2026"
 tools: ["ESP32", "Altium", "Python", "YOLOv11n", "OpenCV", "MATLAB/Simulink", "Simscape", "MQTT"]
 ---
 

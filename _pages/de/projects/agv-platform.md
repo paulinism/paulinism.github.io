@@ -10,7 +10,7 @@ img: assets/img/agv-cover-pair.jpg
 importance: 6
 category: Mechanik, Elektronik
 featured: true
-context: "Feb.–Jun. 2025 · 5er-Team"
+context: "Feb.–Jun. 2025"
 tools: ["SolidWorks", "NX", "3D-Druck", "Zerspanung", "Wägezelle"]
 ---
 

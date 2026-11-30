@@ -10,7 +10,7 @@ img: assets/img/mit-cover-wafer.jpg
 importance: 4
 category: Fertigung, Elektronik
 featured: true
-context: "Okt. 2025 · 2er-Team"
+context: "Okt. 2025"
 tools: ["Fotolithografie", "PECVD/PVD", "Ätzen", "MEMS"]
 ---
 
