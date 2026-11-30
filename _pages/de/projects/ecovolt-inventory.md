@@ -10,6 +10,7 @@ img: assets/img/inv-cover-composite.jpg
 importance: 1
 category: Bildverarbeitung, Web
 featured: false
+context: "2025–2026"
 ---
 
 <style>

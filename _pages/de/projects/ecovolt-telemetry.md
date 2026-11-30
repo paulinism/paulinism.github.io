@@ -10,6 +10,7 @@ img: assets/img/ecovolt-telemetry.jpg
 importance: 1
 category: Platinen, Embedded, Elektronik
 featured: true
+context: "2024–2026"
 tools: ["Altium", "ESP32", "C/C++", "CAN", "MQTT", "Python"]
 ---
 
