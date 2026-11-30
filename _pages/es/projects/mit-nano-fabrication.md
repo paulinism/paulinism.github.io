@@ -10,6 +10,7 @@ img: assets/img/mit-cover-wafer.jpg
 importance: 4
 category: Fabricación, Electrónica
 featured: true
+context: "Oct 2025"
 hide_from_grid: true
 tools: ["Fotolitografía", "PECVD/PVD", "Grabado", "MEMS"]
 ---

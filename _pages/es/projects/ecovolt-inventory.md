@@ -10,6 +10,7 @@ img: assets/img/inv-cover-composite.jpg
 importance: 1
 category: Visión por computadora, Web
 featured: false
+context: "2025–2026"
 hide_from_grid: true
 ---
 
