@@ -7,6 +7,7 @@ importance: 1
 category: Computer Vision, Web
 featured: false
 hide_from_grid: true # shown in the "Professional & lab experience" section instead of the academic grid
+context: "2025–2026 · Individual project"
 ---
 
 <style>

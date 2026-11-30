@@ -137,6 +137,7 @@ latest_posts:
 
   /* ---- Home: tools on featured project cards ---- */
   .fp-tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .65rem; }
+  .fp-ctx { margin: 0 0 .35rem; font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--global-theme-color); }
   .fp-tag { font-size: .72rem; padding: .1rem .5rem; border-radius: 999px; border: 1px solid rgba(128,128,128,.35); background: rgba(128,128,128,.08); }
 
   /* ---- Home: a little space before "See all projects" ---- */
@@ -157,7 +158,7 @@ latest_posts:
     <h1 class="hero-name">Paulina L. Ruíz Servín</h1>
     <p class="hero-role">Mechatronics &amp; Electrical Engineering Student</p>
     <p class="ab-hook">I turn engineering concepts into working systems — from PCB and firmware to control, automation and testing.</p>
-    <p>Mechatronics Engineering student in the German–Mexican DHIK double degree (<em>Tec de Monterrey</em> · <em>Hochschule Zittau/Görlitz</em>), based in Saxony. I led the 30-member <a href="https://www.instagram.com/ecovoltccm/">EcoVolt CCM</a> team at Shell Eco-marathon, built its telemetry, fabricated devices in the <a href="https://global.mit.edu/news-stories/nanolab-workshop-builds-student-skills-and-strengthens-international-ties/">MIT.nano cleanrooms</a> and developed vision-guided robots and digital twins.</p>
+    <p>Mechatronics Engineering student in the German–Mexican DHIK double degree (<em>Tec de Monterrey</em> · <em>Hochschule Zittau/Görlitz</em>), based in Saxony. I led the 30-member <a href="https://www.instagram.com/ecovoltccm/">EcoVolt CCM</a> team at Shell Eco-marathon, built its telemetry, fabricated devices in the <a href="https://global.mit.edu/news-stories/nanolab-workshop-builds-student-skills-and-strengthens-international-ties/">MIT.nano cleanrooms</a> and developed vision-guided robots and digital twins. Beyond engineering, I was a <a href="/achievements/#leadership">Peer Mentor</a> for first-year students and a panelist for the International Day of Women and Girls in Science.</p>
 <div class="ab-stats">
   <div class="ab-stat"><span class="ab-big">🏆 1st &amp; 2nd place</span><span class="ab-ctx">Data &amp; Telemetry Award</span><span class="ab-small">Shell Eco-marathon 2025 · 2026</span></div>
   <div class="ab-stat"><span class="ab-big">👥 Team Captain</span><span class="ab-ctx">EcoVolt CCM · 2025–26</span><span class="ab-small">~30 members · EV with ~200 km/kWh at ~28 km/h</span></div>
@@ -254,6 +255,7 @@ latest_posts:
     <img src="{{ project.img | relative_url }}" alt="{{ project.title }}" style="width:100%; aspect-ratio:4/3; object-fit:cover; display:block;">
     {% endif %}
     <div style="padding:1rem;">
+      {% if project.context %}<p class="fp-ctx"><i class="fa-regular fa-calendar"></i> {{ project.context }}</p>{% endif %}
       <h3 style="font-weight:bold; margin:0 0 0.5rem 0;">{{ project.title }}</h3>
       <p style="font-size:0.9rem; opacity:0.8; margin:0;">{{ project.description }}</p>
       {% if project.tools %}<div class="fp-tags">{% for t in project.tools %}<span class="fp-tag">{{ t }}</span>{% endfor %}</div>{% endif %}

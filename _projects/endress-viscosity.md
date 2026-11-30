@@ -6,6 +6,7 @@ img: assets/img/viscosity.jpg
 importance: 5
 category: PCB, Embedded, Automation
 featured: true
+context: "Aug–Dec 2025 · Team of 4"
 tools: ["Altium", "Op-amps", "ESP32", "LabVIEW", "OpenPLC"]
 ---
 

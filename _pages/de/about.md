@@ -139,6 +139,7 @@ latest_posts:
 
   /* ---- Home: tools on featured project cards ---- */
   .fp-tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .65rem; }
+  .fp-ctx { margin: 0 0 .35rem; font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--global-theme-color); }
   .fp-tag { font-size: .72rem; padding: .1rem .5rem; border-radius: 999px; border: 1px solid rgba(128,128,128,.35); background: rgba(128,128,128,.08); }
 
   /* ---- Home: a little space before "See all projects" ---- */
@@ -159,7 +160,7 @@ latest_posts:
     <h1 class="hero-name">Paulina L. Ruíz Servín</h1>
     <p class="hero-role">Studentin der Mechatronik &amp; Elektrotechnik</p>
     <p class="ab-hook">Ich mache aus technischen Konzepten funktionierende Systeme — von Platine und Firmware bis zu Regelung, Automatisierung und Test.</p>
-    <p>Mechatronik-Studentin im deutsch-mexikanischen DHIK-Doppelabschluss (<em>Tec de Monterrey</em> · <em>Hochschule Zittau/Görlitz</em>), wohnhaft in Sachsen. Ich habe das 30-köpfige Team <a href="https://www.instagram.com/ecovoltccm/">EcoVolt CCM</a> beim Shell Eco-marathon geleitet, seine Telemetrie aufgebaut, in den <a href="https://global.mit.edu/news-stories/nanolab-workshop-builds-student-skills-and-strengthens-international-ties/">Reinräumen von MIT.nano</a> Bauelemente gefertigt und kamerageführte Roboter sowie digitale Zwillinge entwickelt.</p>
+    <p>Mechatronik-Studentin im deutsch-mexikanischen DHIK-Doppelabschluss (<em>Tec de Monterrey</em> · <em>Hochschule Zittau/Görlitz</em>), wohnhaft in Sachsen. Ich habe das 30-köpfige Team <a href="https://www.instagram.com/ecovoltccm/">EcoVolt CCM</a> beim Shell Eco-marathon geleitet, seine Telemetrie aufgebaut, in den <a href="https://global.mit.edu/news-stories/nanolab-workshop-builds-student-skills-and-strengthens-international-ties/">Reinräumen von MIT.nano</a> Bauelemente gefertigt und kamerageführte Roboter sowie digitale Zwillinge entwickelt. Daneben war ich <a href="/de/achievements/#leadership">Peer Mentor</a> für Erstsemester und Podiumsteilnehmerin zum Internationalen Tag der Frauen und Mädchen in der Wissenschaft.</p>
 <div class="ab-stats">
   <div class="ab-stat"><span class="ab-big">🏆 1. &amp; 2. Platz</span><span class="ab-ctx">Data &amp; Telemetry Award</span><span class="ab-small">Shell Eco-marathon 2025 · 2026</span></div>
   <div class="ab-stat"><span class="ab-big">👥 Teamkapitänin</span><span class="ab-ctx">EcoVolt CCM · 2025–26</span><span class="ab-small">ca. 30 Mitglieder · E-Fahrzeug mit ca. 200 km/kWh bei ca. 28 km/h</span></div>
@@ -256,6 +257,7 @@ latest_posts:
     <img src="{{ project.img | relative_url }}" alt="{{ project.title }}" style="width:100%; aspect-ratio:4/3; object-fit:cover; display:block;">
     {% endif %}
     <div style="padding:1rem;">
+      {% if project.context %}<p class="fp-ctx"><i class="fa-regular fa-calendar"></i> {{ project.context }}</p>{% endif %}
       <h3 style="font-weight:bold; margin:0 0 0.5rem 0;">{{ project.title }}</h3>
       <p style="font-size:0.9rem; opacity:0.8; margin:0;">{{ project.description }}</p>
       {% if project.tools %}<div class="fp-tags">{% for t in project.tools %}<span class="fp-tag">{{ t }}</span>{% endfor %}</div>{% endif %}

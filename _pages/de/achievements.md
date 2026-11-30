@@ -103,6 +103,8 @@ certificates:
   .ach-research { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
   .ach-res { border: 1px solid rgba(128,128,128,.3); border-left: 4px solid var(--global-theme-color); border-radius: 10px; padding: .9rem 1rem; }
   .ach-res p { margin: .25rem 0 0; font-size: .92rem; }
+  .ach-lead { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ach-res .ach-when { font-size: .78rem; font-weight: 700; letter-spacing: .03em; color: var(--global-theme-color); }
   .ach-certs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: .5rem 0 1.5rem; }
   .ach-cert { border: 1px solid rgba(128,128,128,.3); border-radius: 10px; padding: .75rem .9rem; }
   .ach-cert .iss { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--global-theme-color); }
@@ -110,7 +112,7 @@ certificates:
   .ach-cert .dt { font-size: .8rem; opacity: .75; margin-top: .15rem; }
   @media (max-width: 760px) {
     .ach-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .ach-awards, .ach-research { grid-template-columns: minmax(0, 1fr); }
+    .ach-awards, .ach-research, .ach-lead { grid-template-columns: minmax(0, 1fr); }
     .ach-certs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
@@ -176,6 +178,28 @@ certificates:
       <p class="ach-why">"AI-Driven Data Analysis for Vehicle Energy Efficiency": Altair AI Studio auf Renndaten, um die Einflussfaktoren der Effizienz zu gewichten.</p>
       <a class="ach-link" href="https://web.altair.com/global-student-contest-2025" target="_blank" rel="noopener">Wettbewerbsseite →</a>
     </div>
+  </div>
+</div>
+
+<h2 class="ach-h sec-h" id="leadership"><i class="fa-solid fa-people-group"></i> Führung &amp; Engagement</h2>
+<div class="ach-research ach-lead">
+  <div class="ach-res">
+    <strong>👥 Teamkapitänin &amp; Mentorin — EcoVolt CCM EV Racing Team</strong>
+    <p class="ach-when">2023 – 2026 · Tecnológico de Monterrey, Mexiko-Stadt</p>
+    <p>Leitung eines Teams mit ~30 Mitgliedern in Mechanik, Elektrik, Telemetrie und Datenanalyse für den Shell Eco-marathon (Teamkapitänin 2025–2026), danach Mentorin für die nächste Generation.</p>
+    <p><a href="/de/projects/ecovolt-telemetry/#my-contribution">Meine Rolle im Team →</a></p>
+  </div>
+  <div class="ach-res">
+    <strong>🤝 Peer Mentor — Tecnológico de Monterrey</strong>
+    <p class="ach-when">Jun. 2024 – Jun. 2026 · Mexiko-Stadt</p>
+    <p>Begleitung von Studierenden im ersten Jahr beim Einstieg ins Campusleben und ins Tec21-Modell, als eine der für das Programm ausgewählten Studierenden aus dem 3. bis 8. Semester.</p>
+    <p><a href="https://www.credential.net/0542b569-5c7b-41d8-b128-e18543e3a4e2" target="_blank" rel="noopener">Zertifikat ansehen →</a></p>
+  </div>
+  <div class="ach-res">
+    <strong>🎤 Podiumsteilnehmerin — Internationaler Tag der Frauen und Mädchen in der Wissenschaft</strong>
+    <p class="ach-when">Feb. 2026 · INGENIA</p>
+    <p>Eingeladene Podiumsteilnehmerin bei der INGENIA-Veranstaltung zum Internationalen Tag der Frauen und Mädchen in der Wissenschaft.</p>
+    <p><a href="https://lnkd.in/p/geipWUnb" target="_blank" rel="noopener">Beitrag ansehen →</a></p>
   </div>
 </div>
 
