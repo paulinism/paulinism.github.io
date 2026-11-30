@@ -105,6 +105,8 @@ certificates:
   .ach-res { border: 1px solid rgba(128,128,128,.3); border-left: 4px solid var(--global-theme-color); border-radius: 10px; padding: .9rem 1rem; }
   .ach-res p { margin: .25rem 0 0; font-size: .92rem; }
   .ach-lead { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ach-res .lead-img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; margin-bottom: .7rem; }
+  .ach-res .lead-img.doc { object-fit: contain; background: #fff; border: 1px solid rgba(128,128,128,.3); }
   .ach-res .ach-when { font-size: .78rem; font-weight: 700; letter-spacing: .03em; color: var(--global-theme-color); }
   .ach-certs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: .5rem 0 1.5rem; }
   .ach-cert { border: 1px solid rgba(128,128,128,.3); border-radius: 10px; padding: .75rem .9rem; }
@@ -185,21 +187,24 @@ certificates:
 <h2 class="ach-h sec-h" id="leadership"><i class="fa-solid fa-people-group"></i> Leadership &amp; community</h2>
 <div class="ach-research ach-lead">
   <div class="ach-res">
+    <img class="lead-img" data-zoomable src="/assets/img/lead-mentoring.jpg" alt="Paulina briefing two EcoVolt drivers at Shell Eco-marathon">
     <strong>👥 Team Captain &amp; mentor — EcoVolt CCM EV Racing Team</strong>
     <p class="ach-when">2023 – 2026 · Tecnológico de Monterrey, Mexico City</p>
-    <p>Led a ~30-member team across mechanical, electrical, telemetry and data analysis for Shell Eco-marathon (Team Captain 2025–2026), then stayed on as a mentor for the next generation.</p>
+    <p>Led the team across mechanical, electrical, telemetry and data analysis for Shell Eco-marathon (Team Captain 2025–2026), then stayed on as a mentor for the next generation.</p>
     <p><a href="/projects/ecovolt-telemetry/#my-contribution">See my role in the team →</a></p>
   </div>
   <div class="ach-res">
+    <img class="lead-img doc" data-zoomable src="/assets/img/lead-peer-mentor-cert.jpg" alt="Diploma for completing the Mentoría entre Pares program, Tecnológico de Monterrey">
     <strong>🤝 Peer Mentor — Tecnológico de Monterrey</strong>
-    <p class="ach-when">Jun 2024 – Jun 2026 · Mexico City</p>
-    <p>Guided first-year students as they adapted to campus life and the Tec21 model, as one of the third- to eighth-semester student leaders chosen for the program.</p>
-    <p><a href="https://www.credential.net/0542b569-5c7b-41d8-b128-e18543e3a4e2" target="_blank" rel="noopener">View certificate →</a></p>
+    <p class="ach-when">Jun 2024 – Jun 2026 · Campus Mexico City</p>
+    <p>Guided first-year students as they adapted to campus life and the Tec21 model. Completed the 96-hour <em>Mentoría entre Pares</em> program (diploma, June 2025).</p>
+    <p><a href="https://www.credential.net/0542b569-5c7b-41d8-b128-e18543e3a4e2" target="_blank" rel="noopener">View credential →</a></p>
   </div>
   <div class="ach-res">
+    <img class="lead-img" data-zoomable src="/assets/img/lead-ingenia-panel.jpg" alt="Paulina speaking on the STEM student panel, International Day of Women and Girls in Science">
     <strong>🎤 Panelist — International Day of Women and Girls in Science</strong>
-    <p class="ach-when">Feb 2026 · INGENIA</p>
-    <p>Invited panelist at the INGENIA event for the International Day of Women and Girls in Science.</p>
+    <p class="ach-when">11 Feb 2026 · Ingenia · Campus Mexico City</p>
+    <p>Speaker on the STEM student panel organized by Ingenia, Women in Engineering and Sciences (Tec de Monterrey School of Engineering and Sciences).</p>
     <p><a href="https://lnkd.in/p/geipWUnb" target="_blank" rel="noopener">See the post →</a></p>
   </div>
 </div>
