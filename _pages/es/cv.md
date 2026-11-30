@@ -63,17 +63,19 @@ toc:
   @media (max-width: 760px) { .cv-lang { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 760px) { .cv-top, .cv-proj, .cv-skills, .cv-two { grid-template-columns: minmax(0, 1fr); } .cv-card > .cv-head { flex-wrap: wrap; } }
 </style>
-<div class="cv-top">
+<div class="cv-top" style="grid-template-columns: minmax(0, 1fr)">
   <div>
     <p class="cv-name">Currículum</p>
     <p class="cv-label">Estudiante de Ingeniería Eléctrica y Mecatrónica — Sistemas embebidos, electrónica, control y automatización</p>
     <p class="cv-summary">Estudiante de Ingeniería en Mecatrónica cursando la doble titulación DHIK entre el Tecnológico de Monterrey (México) y la Hochschule Zittau/Görlitz (Alemania), con especialización en ingeniería eléctrica. Experiencia en sistemas embebidos (diseño de PCB, firmware ESP32/FreeRTOS, CAN/SPI/I2C/UART), control basado en modelos (MATLAB/Simulink/Simscape, PID) y automatización industrial (Siemens TIA Portal, Allen-Bradley, gemelos digitales con Process Simulate y cobots de Universal Robots), además de pruebas y caracterización de hardware electrónico en laboratorio. Disponible para prácticas profesionales y proyectos de tesis de licenciatura en Alemania a partir de marzo de 2027 (tiempo completo, hasta 6 meses).</p>
   </div>
+  {%- comment -%} CV download links hidden temporarily — remove this comment wrapper to restore
   <div class="cv-dl">
     <p><strong>CV completo (PDF)</strong><br><span style="opacity:.8">Disponible a partir de febrero/marzo de 2027</span></p>
     <a class="pc-btn primary" href="{{ '/assets/pdf/CV_Paulina_EN.pdf' | relative_url }}?v=20261109" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i> CV (inglés)</a>
     <a class="pc-btn" href="{{ '/assets/pdf/CV_Paulina_DE.pdf' | relative_url }}?v=20261109" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i> Lebenslauf (alemán)</a>
   </div>
+  {%- endcomment -%}
 </div>
 <h2 class="pc-h cv-h"><i class="fa-solid fa-graduation-cap"></i> Formación</h2>
 <div class="cv-tl">
