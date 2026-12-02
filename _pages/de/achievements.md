@@ -77,6 +77,9 @@ certificates:
   - file: cert-22.jpg
     group: "Shell Eco-marathon"
     caption: "Shell Eco-marathon Brazil 2026 — Teilnahmeurkunde (Aug. 2026)"
+  - file: cert-23.jpg
+    group: "Forschung"
+    caption: "IEEE SAIBOT 2026 — Zertifikat für Mitautorschaft am Fachartikel (Nov. 2026)"
 ---
 
 <style>
@@ -106,6 +109,7 @@ certificates:
   .ach-lead { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ach-res .lead-img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; margin-bottom: .7rem; }
   .ach-res .lead-img.doc { object-fit: contain; background: #fff; border: 1px solid rgba(128,128,128,.3); }
+  .ach-res .lead-img.doc.top { object-fit: cover; object-position: top; }
   .ach-res .ach-when { font-size: .78rem; font-weight: 700; letter-spacing: .03em; color: var(--global-theme-color); }
   .ach-certs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: .5rem 0 1.5rem; }
   .ach-cert { border: 1px solid rgba(128,128,128,.3); border-radius: 10px; padding: .75rem .9rem; }
@@ -178,7 +182,7 @@ certificates:
       <p class="ach-title">Altair Global Student Contest 2025</p>
       <p class="ach-event">Mit José Diego González Fernández (ITESM)</p>
       <p class="ach-why">"AI-Driven Data Analysis for Vehicle Energy Efficiency": Altair AI Studio auf Renndaten, um die Einflussfaktoren der Effizienz zu gewichten.</p>
-      <a class="ach-link" href="https://web.altair.com/global-student-contest-2025" target="_blank" rel="noopener">Wettbewerbsseite →</a>
+      <a class="ach-link" href="https://www.youtube.com/watch?v=IGcE5vJXroo" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> Video ansehen →</a>
     </div>
   </div>
 </div>
@@ -219,6 +223,7 @@ certificates:
     <p><a href="/de/publications/">Zu den Publikationen →</a></p>
   </div>
   <div class="ach-res">
+    <img class="lead-img doc top" data-zoomable src="/assets/img/mit-report-cover.jpg" alt="Titelseite des technischen Berichts des MIT.nano Lab, Micro/Nanofabrication Processing Technology">
     <strong>🔬 MIT.nano Lab — technischer Bericht (Okt. 2025)</strong>
     <p>Micro/Nanofabrication Processing Technology: n-Typ-Silizium-Solarzelle, MEMS-Biegebalken und Mikrofluidikmischer, betreut von Dr. Javier Izquierdo Reyes und Dr. Arnoldo Salazar Soto.</p>
     <p><a href="/de/projects/mit-nano-fabrication/">Zum MIT.nano-Projekt →</a></p>
@@ -261,7 +266,7 @@ Mit den Pfeilen, der Tastatur (← →), per Wischen auf dem Handy oder durch Ti
   <p class="certbook-caption"></p>
   <div class="certbook-bar">
     <span class="certbook-count"></span>
-    <a class="btn btn-sm z-depth-0" href="{{ '/assets/pdf/Certificates_Paulina_Ruiz.pdf' | relative_url }}?v=20261115" target="_blank" rel="noopener">Vollständiges PDF öffnen</a>
+    <a class="btn btn-sm z-depth-0" href="{{ '/assets/pdf/Certificates_Paulina_Ruiz.pdf' | relative_url }}?v=20261202" target="_blank" rel="noopener">Vollständiges PDF öffnen</a>
   </div>
   <div class="certbook-thumbs">
     {% for c in page.certificates %}

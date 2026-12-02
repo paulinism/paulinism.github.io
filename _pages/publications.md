@@ -95,7 +95,7 @@ nav_order: 3
       <span class="pc-badge">Altair Contest 2025 · Honorable Mention</span>
       <p class="pub-title">AI-Driven Data Analysis for Vehicle Energy Efficiency</p>
       <p class="pub-abs">With José Diego González Fernández: eight regression models compared in Altair AI Studio on race data; vehicle speed identified as the strongest driver of efficiency.</p>
-      <div class="pc-btns"><a class="pc-btn" href="https://web.altair.com/global-student-contest-2025" target="_blank" rel="noopener">Contest page</a></div>
+      <div class="pc-btns"><a class="pc-btn" href="https://www.youtube.com/watch?v=IGcE5vJXroo" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> Watch video</a></div>
     </div>
   </div>
 </div>
