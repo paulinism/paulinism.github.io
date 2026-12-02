@@ -211,8 +211,11 @@ certificates:
 <h2 class="ach-h sec-h"><i class="fa-solid fa-file-lines"></i> Forschung &amp; Berichte</h2>
 <div class="ach-research">
   <div class="ach-res">
-    <strong>📄 IEEE SAIBOT 2026 — Erstautorin (angenommen)</strong>
+    <img class="lead-img doc" data-zoomable src="/assets/img/cert-saibot-2026.jpg" alt="Zertifikat des IEEE Computational Intelligence and Robotics Joint Chapter, Morelos Section, für die Mitautorschaft am SAIBOT-2026-Paper">
+    <strong>📄 IEEE SAIBOT 2026 — Erstautorin</strong>
+    <p class="ach-when">25.–27. Nov. 2026 · Jiutepec, Morelos, Mexiko</p>
     <p><em>Real-Time Telemetry and Computational Intelligence Pipeline for Energy-Efficient Driving of an Electric Eco-Marathon Vehicle</em></p>
+    <p>Zertifikat des IEEE Computational Intelligence and Robotics Joint Chapter, Morelos Section.</p>
     <p><a href="/de/publications/">Zu den Publikationen →</a></p>
   </div>
   <div class="ach-res">

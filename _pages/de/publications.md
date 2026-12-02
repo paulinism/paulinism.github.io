@@ -58,11 +58,12 @@ description: Konferenzbeitrag und technische Berichte.
     <span class="pc-badge">IEEE SAIBOT 2026 · Angenommen</span>
     <p class="pub-title">Real-Time Telemetry and Computational Intelligence Pipeline for Energy-Efficient Driving of an Electric Eco-Marathon Vehicle</p>
     <p class="pub-auth"><strong>P. L. Ruíz-Servín</strong>, J. D. González-Fernández, A. Flores-Mendoza, J. Izquierdo-Reyes</p>
-    <p class="pub-venue">IEEE Latin American School on Computational Intelligence and Robotics (SAIBOT), 2026 — Erstautorin</p>
+    <p class="pub-venue">IEEE Latin American School on Computational Intelligence and Robotics (SAIBOT), 25.–27. Nov. 2026, Jiutepec, Morelos, Mexiko — Erstautorin</p>
     <p class="pub-abs">Drei Generationen Telemetrie-Hardware für einen elektrischen Shell-Eco-marathon-Prototyp — Strom, Spannung, GPS und Motordaten über CAN, auf SD gespeichert und live übertragen — sowie eine Datenpipeline, die Fahrstrategien vergleicht, einschließlich eines Simulator-Prüfstandstests, bei dem konstantes Gasgeben Pulse-and-Glide um 14 % übertraf.</p>
     <div class="pc-btns">
       <a class="pc-btn primary" href="{{ '/de/projects/ecovolt-telemetry/' | relative_url }}">Zugehöriges Projekt</a>
       <a class="pc-btn" href="https://www.schoolrobotics.org/simposiu" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Call for Papers</a>
+      <a class="pc-btn" href="{{ '/assets/img/cert-saibot-2026.jpg' | relative_url }}" target="_blank" rel="noopener"><i class="fa-solid fa-award"></i> Zertifikat</a>
       <button class="pc-btn" type="button" onclick="this.closest('.pub-body').querySelector('.pub-bib').classList.toggle('open')">BibTeX</button>
     </div>
 <pre class="pub-bib">@inproceedings{ruizservin2026saibot,

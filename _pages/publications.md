@@ -59,11 +59,12 @@ nav_order: 3
     <span class="pc-badge">IEEE SAIBOT 2026 · Accepted</span>
     <p class="pub-title">Real-Time Telemetry and Computational Intelligence Pipeline for Energy-Efficient Driving of an Electric Eco-Marathon Vehicle</p>
     <p class="pub-auth"><strong>P. L. Ruíz-Servín</strong>, J. D. González-Fernández, A. Flores-Mendoza, J. Izquierdo-Reyes</p>
-    <p class="pub-venue">IEEE Latin American School on Computational Intelligence and Robotics (SAIBOT), 2026 — first author</p>
+    <p class="pub-venue">IEEE Latin American School on Computational Intelligence and Robotics (SAIBOT), Nov 25–27, 2026, Jiutepec, Morelos, Mexico — first author</p>
     <p class="pub-abs">Three generations of telemetry hardware for an electric Shell Eco-marathon prototype — current, voltage, GPS and motor data over CAN, logged to SD and streamed live — and a data pipeline that compares driving strategies, including a simulator bench test where constant throttle beat pulse-and-glide by 14 %.</p>
     <div class="pc-btns">
       <a class="pc-btn primary" href="{{ '/projects/ecovolt-telemetry/' | relative_url }}">Related project</a>
       <a class="pc-btn" href="https://www.schoolrobotics.org/simposiu" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Call for papers</a>
+      <a class="pc-btn" href="{{ '/assets/img/cert-saibot-2026.jpg' | relative_url }}" target="_blank" rel="noopener"><i class="fa-solid fa-award"></i> Certificate</a>
       <button class="pc-btn" type="button" onclick="this.closest('.pub-body').querySelector('.pub-bib').classList.toggle('open')">BibTeX</button>
     </div>
 <pre class="pub-bib">@inproceedings{ruizservin2026saibot,
