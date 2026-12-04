@@ -74,7 +74,7 @@ tools: ["Altium", "ESP32", "C/C++", "CAN", "MQTT", "Python"]
   .arch-core .arch-box { margin-top: .5rem; text-align: left; }
   .arch-arrow { font-size: 1.6rem; color: var(--global-theme-color); text-align: center; }
   .arch-arrow::before { content: "\2192"; }
-  .arch-note { font-size: .8rem; opacity: .75; text-align: center; margin: .2rem 0 0; }
+  .arch-note { font-size: .8rem; opacity: .75; text-align: center; margin: .3rem 0 2.2rem; }
   @media (max-width: 860px) {
     .snap-4, .snap-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .arch { grid-template-columns: minmax(0, 1fr); }
