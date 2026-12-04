@@ -52,6 +52,82 @@ tools: ["Altium", "ESP32", "C/C++", "CAN", "MQTT", "Python"]
   <figure class="tel-fig photo"><img data-zoomable src="{{ 'assets/img/tel-award-2025.jpg' | relative_url }}" alt="Data and Telemetry Award, Shell Eco-marathon Americas 2025"><figcaption>1st place, Data &amp; Telemetry Award — Shell Eco-marathon Americas 2025.</figcaption></figure>
 </div>
 
+<!-- PROJECT-SNAPSHOT:START -->
+<style>
+  .snap { border: 1px solid rgba(128,128,128,.3); border-top: 4px solid var(--global-theme-color); border-radius: 12px; padding: 1.1rem 1.2rem 1.2rem; margin: 1.5rem 0 2rem; }
+  .snap-h { font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--global-theme-color); margin: 0 0 .8rem; }
+  .snap-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+  .snap-4 h4 { font-size: .8rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; opacity: .7; margin: 0 0 .3rem; }
+  .snap-4 p { font-size: .9rem; line-height: 1.45; margin: 0; }
+  .snap-chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .snap-chips span { font-size: .76rem; font-weight: 600; padding: .15rem .55rem; border-radius: 999px; border: 1px solid rgba(128,128,128,.4); }
+  .snap-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; margin-top: 1.1rem; padding-top: 1rem; border-top: 1px dashed rgba(128,128,128,.35); }
+  .snap-kpi b { display: block; font-size: 1.45rem; line-height: 1.1; color: var(--global-theme-color); }
+  .snap-kpi span { font-size: .8rem; line-height: 1.35; opacity: .85; }
+  .arch { display: grid; grid-template-columns: minmax(0, 1.1fr) auto minmax(0, 1fr) auto minmax(0, 1.1fr); align-items: center; gap: .6rem; margin: 1rem 0 .4rem; }
+  .arch-col { display: flex; flex-direction: column; gap: .45rem; }
+  .arch-col h4 { font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; opacity: .7; margin: 0 0 .1rem; text-align: center; }
+  .arch-box { border: 1px solid rgba(128,128,128,.4); border-radius: 8px; padding: .4rem .6rem; font-size: .82rem; line-height: 1.3; background: rgba(128,128,128,.05); }
+  .arch-box small { display: block; opacity: .7; font-size: .74rem; }
+  .arch-core { border: 2px solid var(--global-theme-color); border-radius: 10px; padding: .8rem; text-align: center; font-size: .86rem; line-height: 1.35; }
+  .arch-core b { display: block; font-size: 1.05rem; color: var(--global-theme-color); }
+  .arch-core .arch-box { margin-top: .5rem; text-align: left; }
+  .arch-arrow { font-size: 1.6rem; color: var(--global-theme-color); text-align: center; }
+  .arch-arrow::before { content: "\2192"; }
+  .arch-note { font-size: .8rem; opacity: .75; text-align: center; margin: .2rem 0 0; }
+  @media (max-width: 860px) {
+    .snap-4, .snap-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .arch { grid-template-columns: minmax(0, 1fr); }
+    .arch-arrow::before { content: "\2193"; }
+  }
+</style>
+
+<div class="snap">
+  <p class="snap-h">Project snapshot</p>
+  <div class="snap-4">
+    <div><h4>Problem</h4><p>The team had no telemetry: no way to see what the powertrain did on track or to choose a driving strategy with data.</p></div>
+    <div><h4>My role</h4><p>PCB lead and firmware for three board generations; Team Captain and Telemetry Lead 2025–26.</p></div>
+    <div><h4>Result</h4><p>Live data to pit and driver, every run logged to SD, and the 1st and 2nd place Data &amp; Telemetry Award.</p></div>
+    <div><h4>Tools</h4><div class="snap-chips"><span>Altium</span><span>ESP32-C5</span><span>C/C++</span><span>CAN</span><span>MQTT</span><span>MATLAB</span><span>Python</span></div></div>
+  </div>
+  <div class="snap-kpis">
+    <div class="snap-kpi"><b>1st &amp; 2nd</b><span>Data &amp; Telemetry Award, 2025 and 2026</span></div>
+    <div class="snap-kpi"><b>1 kHz</b><span>current logging to microSD</span></div>
+    <div class="snap-kpi"><b>~80 s</b><span>supercapacitor reserve after power loss</span></div>
+    <div class="snap-kpi"><b>14.1 %</b><span>efficiency gap measured: constant throttle vs pulse-and-glide</span></div>
+  </div>
+</div>
+
+## System architecture (US 2026 board)
+
+<div class="arch">
+  <div class="arch-col">
+    <h4>Sensing</h4>
+    <div class="arch-box">Motor current<small>INA240A1 + 5 m&Omega; shunt</small></div>
+    <div class="arch-box">Battery voltage<small>voltage divider</small></div>
+    <div class="arch-box">Position<small>NEO-6M GPS</small></div>
+    <div class="arch-box">Acceleration<small>MPU6050 IMU</small></div>
+    <div class="arch-box">Driver inputs<small>ADS1115 ADC</small></div>
+  </div>
+  <div class="arch-arrow" aria-hidden="true"></div>
+  <div class="arch-core">
+    <b>ESP32-C5</b>
+    Firmware in C/C++<br>SPI · I&sup2;C · UART · CAN (TWAI)
+    <div class="arch-box">Motor controller<small>two-way over CAN</small></div>
+    <div class="arch-box">Supercapacitor reserve<small>keeps logging ~80 s after power loss</small></div>
+  </div>
+  <div class="arch-arrow" aria-hidden="true"></div>
+  <div class="arch-col">
+    <h4>Outputs</h4>
+    <div class="arch-box">microSD card<small>1 kHz log, written first</small></div>
+    <div class="arch-box">Wi-Fi, windshield antenna<small>MQTT to the pit dashboard</small></div>
+    <div class="arch-box">Driver display<small>live values in the cockpit</small></div>
+    <div class="arch-box">Strategy analysis<small>MATLAB track maps, simulator loop</small></div>
+  </div>
+</div>
+<p class="arch-note">Data path of the US 2026 board. Earlier boards used a Hall-effect current module and an ESP32.</p>
+<!-- PROJECT-SNAPSHOT:END -->
+
 <!-- DESIGN-AT-A-GLANCE:START -->
 <style>
   .dag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; margin: 1rem 0 1.25rem; }
