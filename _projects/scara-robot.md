@@ -154,6 +154,57 @@ Because HSV thresholds are sensitive to lighting and to close colours, I trained
 
 All four joint axes are vertical, so the problem splits cleanly: the planar position depends only on the shoulder and elbow, the height only on the vertical stage, and the tool angle is the sum of the three rotations. Forward kinematics chain four Denavit–Hartenberg transforms; inverse kinematics use the law of cosines for the two-link arm (L1 = 150 mm, L2 = 110 mm), give an elbow-up and an elbow-down solution and keep the one closest to the current pose. A target is reachable only between 50 and 250 mm from the base.
 
+<style>
+  .ik { border: 1px solid rgba(128,128,128,.3); border-radius: 12px; padding: 1rem; margin: 1.25rem 0 1.75rem; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.2rem; align-items: center; }
+  .ik svg { width: 100%; height: auto; max-height: 440px; touch-action: manipulation; cursor: crosshair; user-select: none; }
+  .ik-ring { fill: var(--global-theme-color); fill-opacity: .07; fill-rule: evenodd; stroke: var(--global-theme-color); stroke-opacity: .45; stroke-dasharray: 6 5; stroke-width: 1.5; }
+  .ik-grid line { stroke: rgba(128,128,128,.35); stroke-width: 1; }
+  .ik-grid text { fill: currentColor; opacity: .55; font-size: 12px; }
+  .ik-l1, .ik-l2 { stroke: var(--global-theme-color); stroke-width: 16; stroke-linecap: round; }
+  .ik-l2 { stroke-opacity: .75; }
+  .ik-base { fill: var(--global-text-color); }
+  .ik-elbow, .ik-tool { fill: var(--global-bg-color); stroke: var(--global-text-color); stroke-width: 3; }
+  .ik-target { fill: none; stroke: #2e9e5b; stroke-width: 3; }
+  .ik-out .ik-target { stroke: #d33; }
+  .ik h4 { font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; opacity: .7; margin: 0 0 .5rem; }
+  .ik dl { display: grid; grid-template-columns: auto 1fr; gap: .25rem .9rem; margin: 0 0 .7rem; font-size: .92rem; }
+  .ik dt { opacity: .7; font-weight: 600; }
+  .ik dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 700; }
+  .ik-status { font-weight: 700; color: #2e9e5b; margin: 0 0 .8rem; }
+  .ik-out .ik-status { color: #d33; }
+  .ik-btns { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .7rem; }
+  .ik-btns button { font-size: .82rem; font-weight: 600; padding: .3rem .8rem; border-radius: 999px; border: 1px solid var(--global-theme-color); background: none; color: var(--global-theme-color); cursor: pointer; }
+  .ik-hint { font-size: .8rem; opacity: .7; margin: 0; line-height: 1.4; }
+  @media (max-width: 760px) { .ik { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<div class="ik" id="scara-ik">
+  <svg viewBox="-270 -270 540 540" role="img" aria-label="Top view of the SCARA arm reaching a target with inverse kinematics">
+    <path class="ik-ring" d="M 250 0 A 250 250 0 1 0 -250 0 A 250 250 0 1 0 250 0 Z M 50 0 A 50 50 0 1 1 -50 0 A 50 50 0 1 1 50 0 Z"></path>
+    <g class="ik-grid"><line x1="-260" y1="0" x2="260" y2="0"></line><line x1="0" y1="-260" x2="0" y2="260"></line><text x="200" y="-8">250 mm</text><text x="54" y="-8">50</text></g>
+    <line class="ik-l1" x1="0" y1="0" x2="150" y2="0"></line>
+    <line class="ik-l2" x1="150" y1="0" x2="260" y2="0"></line>
+    <circle class="ik-base" r="14"></circle>
+    <circle class="ik-elbow" r="9" cx="150"></circle>
+    <circle class="ik-tool" r="7" cx="260"></circle>
+    <circle class="ik-target" r="13" cx="180"></circle>
+  </svg>
+  <div>
+    <h4>Inverse kinematics, live</h4>
+    <dl>
+      <dt>Target x</dt><dd data-ik="x">–</dd>
+      <dt>Target y</dt><dd data-ik="y">–</dd>
+      <dt>Radius</dt><dd data-ik="r">–</dd>
+      <dt>&theta;<sub>1</sub> shoulder</dt><dd data-ik="t1">–</dd>
+      <dt>&theta;<sub>2</sub> elbow</dt><dd data-ik="t2">–</dd>
+    </dl>
+    <p class="ik-status" data-ik="status" aria-live="polite"></p>
+    <div class="ik-btns"><button type="button" data-ik-action="play">Pause demo</button><button type="button" data-ik-action="elbow">Elbow-up solution</button></div>
+    <p class="ik-hint">Click or drag on the drawing to move the target. Top view to scale: L<sub>1</sub> = 150 mm, L<sub>2</sub> = 110 mm, law of cosines; joint limits not drawn.</p>
+  </div>
+</div>
+<script src="{{ '/assets/js/scara-ik.js' | relative_url }}" defer></script>
+
 <div class="sc-grid">
   <figure class="sc-fig"><img data-zoomable src="{{ 'assets/img/scara-cad.png' | relative_url }}" alt="CAD model of the SCARA robot"><figcaption>CAD model of the robot.</figcaption></figure>
   <figure class="sc-fig"><img data-zoomable src="{{ 'assets/img/scara-workspace.png' | relative_url }}" alt="Reachable workspace"><figcaption>Top view of the reachable workspace (250 mm radius).</figcaption></figure>
