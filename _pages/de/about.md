@@ -165,7 +165,7 @@ latest_posts:
   <div class="ab-stat"><span class="ab-big">🏆 1. &amp; 2. Platz</span><span class="ab-ctx">Data &amp; Telemetry Award</span><span class="ab-small">Shell Eco-marathon 2025 · 2026</span></div>
   <div class="ab-stat"><span class="ab-big">👥 Teamkapitänin</span><span class="ab-ctx">EcoVolt CCM · 2025–26</span><span class="ab-small">ca. 30 Mitglieder · E-Fahrzeug mit ca. 200 km/kWh bei ca. 28 km/h</span></div>
   <div class="ab-stat"><span class="ab-big">🔬 MIT.nano</span><span class="ab-ctx">Gaststudentin · 10/2025</span><span class="ab-small">Halbleiterfertigung im Reinraum</span></div>
-  <div class="ab-stat"><span class="ab-big">📄 IEEE-Paper</span><span class="ab-ctx">SAIBOT 2026 · angenommen</span><span class="ab-small">Erstautorin · Telemetrie &amp; Energieoptimierung</span></div>
+  <div class="ab-stat"><span class="ab-big">📄 IEEE-Paper</span><span class="ab-ctx">SAIBOT 2026 · vorgestellt, Nov. 2026</span><span class="ab-small">Erstautorin · Telemetrie &amp; Energieoptimierung</span></div>
 </div>
 
     <div class="ab-btns">
