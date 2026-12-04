@@ -199,7 +199,7 @@ All four joint axes are vertical, so the problem splits cleanly: the planar posi
       <dt>&theta;<sub>2</sub> elbow</dt><dd data-ik="t2">–</dd>
     </dl>
     <p class="ik-status" data-ik="status" aria-live="polite"></p>
-    <div class="ik-btns"><button type="button" data-ik-action="play">Pause demo</button><button type="button" data-ik-action="elbow">Elbow-up solution</button></div>
+    <div class="ik-btns"><button type="button" data-ik-action="play">Pause demo</button><button type="button" data-ik-action="elbow">Elbow: up</button></div>
     <p class="ik-hint">Click or drag on the drawing to move the target. Top view to scale: L<sub>1</sub> = 150 mm, L<sub>2</sub> = 110 mm, law of cosines; joint limits not drawn.</p>
   </div>
 </div>

@@ -143,7 +143,7 @@
   });
   btnElbow.addEventListener("click", function () {
     elbowUp = !elbowUp;
-    btnElbow.textContent = elbowUp ? "Elbow-up solution" : "Elbow-down solution";
+    btnElbow.textContent = elbowUp ? "Elbow: up" : "Elbow: down";
     draw(last[0], last[1]);
   });
   btnPlay.addEventListener("click", function () {
