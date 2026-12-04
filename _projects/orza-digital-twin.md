@@ -37,6 +37,48 @@ tools: ["TIA Portal", "S7-1500", "WinCC", "Process Simulate", "UR5", "Cognex"]
   <figure class="oz-fig"><video src="{{ 'assets/img/orza-general-dt.mp4' | relative_url }}" poster="{{ 'assets/img/orza-general-dt-poster.jpg' | relative_url }}" controls preload="metadata" playsinline></video><figcaption>Walkthrough with narration: scrapping a part, the CNC cell working in Process Simulate, and an explanation of how the HMI and the PLC logic run together with the simulation.</figcaption></figure>
 </div>
 
+<!-- PROJECT-SNAPSHOT:START -->
+<link rel="stylesheet" href="{{ '/assets/styles/project-snapshot.css' | relative_url }}">
+
+<div class="snap">
+  <p class="snap-h">Project snapshot</p>
+  <div class="snap-4">
+    <div><h4>Problem</h4><p>Commission a flexible CNC manufacturing cell entirely in software, with no physical PLCs, robots or AGVs (ORZA Tech challenge).</p></div><div><h4>My role</h4><p>My station, the CNC milling cell: the full ladder program, its digital twin, UR5 integration, WinCC HMI, SCADA and CAM.</p></div><div><h4>Result</h4><p>Full cycles including rework and scrap branches; the demonstration run made 11 parts, all OK.</p></div>
+    <div><h4>Tools</h4><div class="snap-chips"><span>TIA Portal</span><span>S7-1500</span><span>PLCSIM Advanced</span><span>Process Simulate</span><span>UR5 VRC</span><span>Cognex</span><span>WinCC</span><span>SOLIDWORKS CAM</span></div></div>
+  </div>
+  <div class="snap-kpis">
+    <div class="snap-kpi"><b>35</b><span>steps in the PLC sequence, no timers</span></div><div class="snap-kpi"><b>11 / 11</b><span>parts OK in the demonstration run</span></div><div class="snap-kpi"><b>≈ 12.8 min</b><span>machining cycle of part P2</span></div><div class="snap-kpi"><b>0</b><span>physical hardware: 100 % virtual</span></div>
+  </div>
+</div>
+
+## Virtual commissioning loop
+
+<div class="arch">
+  <div class="arch-col">
+    <h4>Control</h4>
+    <div class="arch-box">Virtual S7-1500<small>ladder program in PLCSIM Advanced</small></div>
+    <div class="arch-box">WinCC HMI<small>automatic and manual mode</small></div>
+    <div class="arch-box">Field sensor<small>C# Modbus TCP</small></div>
+  </div>
+  <div class="arch-arrow" aria-hidden="true"></div>
+  <div class="arch-core">
+    <b>Process Simulate twin</b>
+    Every actuator and sensor<br>mapped to PLC I/O
+    <div class="arch-box">UR5 robots<small>Virtual Robot Controller, digital handshake</small></div>
+    <div class="arch-box">Cognex inspection<small>OK, rework or scrap</small></div>
+  </div>
+  <div class="arch-arrow" aria-hidden="true"></div>
+  <div class="arch-col">
+    <h4>Plant &amp; data</h4>
+    <div class="arch-box">CNC milling of part P2<small>six tools, G-code</small></div>
+    <div class="arch-box">Quality routing<small>next conveyor set by the PLC</small></div>
+    <div class="arch-box">SCADA<small>yield, scrap, Micro OEE</small></div>
+    <div class="arch-box">Assembly station<small>S7 GET/PUT link with alarm</small></div>
+  </div>
+</div>
+<p class="arch-note">Signals go both ways: the twin reports every sensor back to the PLC, which only advances when the plant confirms.</p>
+<!-- PROJECT-SNAPSHOT:END -->
+
 <!-- DESIGN-AT-A-GLANCE:START -->
 <style>
   .dag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; margin: 1rem 0 1.25rem; }

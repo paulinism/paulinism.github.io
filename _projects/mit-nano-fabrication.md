@@ -34,6 +34,28 @@ tools: ["Photolithography", "PECVD/PVD", "Etching", "MEMS"]
   <figure class="mit-fig"><img data-zoomable src="{{ 'assets/img/mit-group-cleanroom.jpg' | relative_url }}" alt="Cohort in cleanroom suits"><figcaption>The cohort in cleanroom suits before entering the lab.</figcaption></figure>
 </div>
 
+<!-- PROJECT-SNAPSHOT:START -->
+<link rel="stylesheet" href="{{ '/assets/styles/project-snapshot.css' | relative_url }}">
+
+<div class="snap">
+  <p class="snap-h">Project snapshot</p>
+  <div class="snap-4">
+    <div><h4>Problem</h4><p>Take three devices through the full microfabrication cycle in one week, in Class 100/1K/10K cleanrooms.</p></div><div><h4>My role</h4><p>Fabrication and characterization of all three devices as a team of two; co-author of the technical report.</p></div><div><h4>Result</h4><p>Solar cell at PCE 15.87 %, MEMS beams that survived a 4 mg load, and a working microfluidic mixer.</p></div>
+    <div><h4>Tools</h4><div class="snap-chips"><span>Photolithography</span><span>LPCVD / PECVD</span><span>Sputtering</span><span>RIE</span><span>KOH etch</span><span>Ellipsometry</span><span>IV sweep</span></div></div>
+  </div>
+  <div class="snap-kpis">
+    <div class="snap-kpi"><b>15.87 %</b><span>solar cell power conversion efficiency</span></div><div class="snap-kpi"><b>0.60 V</b><span>open-circuit voltage</span></div><div class="snap-kpi"><b>3</b><span>functional devices</span></div><div class="snap-kpi"><b>1 week</b><span>from bare wafer to test</span></div>
+  </div>
+</div>
+
+## Process flow
+
+<div class="flow-row"><h4>Solar cell</h4><div class="flow"><div class="flow-step">SiN coating<small>80 vs 100 nm</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Photolithography + RIE<small>front contacts</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Ti/Al sputtering</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Cleave</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step end">IV under illumination<small>PCE 15.87 %</small></div></div></div>
+<div class="flow-row"><h4>MEMS cantilevers</h4><div class="flow"><div class="flow-step">RCA clean</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Low-stress SiN<small>~1.2 µm</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Exposure<small>~130 mJ/cm²</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">SF₆ etch</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">KOH release</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step end">Force test<small>4 mg load</small></div></div></div>
+<div class="flow-row"><h4>Microfluidic mixer</h4><div class="flow"><div class="flow-step">SU-8 master mold</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">PDMS molding</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Plasma bonding to glass</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step end">Tracer-particle flow test</div></div></div>
+<p class="arch-note">Each step was checked at the microscale before moving on to the next.</p>
+<!-- PROJECT-SNAPSHOT:END -->
+
 <!-- DESIGN-AT-A-GLANCE:START -->
 <style>
   .dag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; margin: 1rem 0 1.25rem; }

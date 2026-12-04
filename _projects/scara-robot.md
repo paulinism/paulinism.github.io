@@ -34,6 +34,46 @@ tools: ["ESP32", "Altium", "Python", "YOLOv11n", "OpenCV", "MATLAB/Simulink", "S
   <figure class="sc-fig"><video src="{{ 'assets/img/scara-demo.mp4' | relative_url }}" poster="{{ 'assets/img/scara-demo-poster.jpg' | relative_url }}" autoplay muted loop playsinline></video><figcaption>Final project presentation: testing the gripper's grip, demonstrating joint control through the HMI and by sending commands directly to the MQTT broker, and explaining how the real-time vision system works.</figcaption></figure>
 </div>
 
+<!-- PROJECT-SNAPSHOT:START -->
+<link rel="stylesheet" href="{{ '/assets/styles/project-snapshot.css' | relative_url }}">
+
+<div class="snap">
+  <p class="snap-h">Project snapshot</p>
+  <div class="snap-4">
+    <div><h4>Problem</h4><p>Sort flat pieces of five shapes and four colours inside a 25 cm workspace, with no human help.</p></div><div><h4>My role</h4><p>Computer vision, YOLO training, control PCB, and kinematics and PID in MATLAB/Simulink, in a team of four.</p></div><div><h4>Result</h4><p>5 of 6 pieces picked and placed correctly in the final demo, at about 14 s per cycle.</p></div>
+    <div><h4>Tools</h4><div class="snap-chips"><span>Python</span><span>OpenCV</span><span>YOLOv11n</span><span>ESP32</span><span>Altium</span><span>MATLAB/Simulink</span><span>Simscape</span><span>MQTT</span></div></div>
+  </div>
+  <div class="snap-kpis">
+    <div class="snap-kpi"><b>5 / 6</b><span>pieces sorted in the final demo</span></div><div class="snap-kpi"><b>~14 s</b><span>per pick-and-place cycle</span></div><div class="snap-kpi"><b>0.72</b><span>mAP@0.5 of the YOLOv11n model</span></div><div class="snap-kpi"><b>30 min</b><span>to label the dataset instead of 3–4 h</span></div>
+  </div>
+</div>
+
+## From camera to gripper
+
+<div class="arch">
+  <div class="arch-col">
+    <h4>Vision (PC)</h4>
+    <div class="arch-box">Overhead camera<small>500 mm above, 1280 × 720 frame</small></div>
+    <div class="arch-box">ArUco homography<small>image pixels to robot millimetres</small></div>
+    <div class="arch-box">OpenCV + YOLOv11n<small>shape, colour and grip angle</small></div>
+  </div>
+  <div class="arch-arrow" aria-hidden="true"></div>
+  <div class="arch-core">
+    <b>ESP32 control board</b>
+    My Altium PCB<br>C++ firmware: inverse kinematics, homing
+    <div class="arch-box">MQTT message<small>shape, colour, x, y, angle</small></div>
+  </div>
+  <div class="arch-arrow" aria-hidden="true"></div>
+  <div class="arch-col">
+    <h4>Robot</h4>
+    <div class="arch-box">Shoulder and elbow<small>NEMA 17 steppers</small></div>
+    <div class="arch-box">Vertical stage<small>lead screw, DC motor with encoder</small></div>
+    <div class="arch-box">Wrist and gripper<small>AS5600 encoder, servo</small></div>
+  </div>
+</div>
+<p class="arch-note">Each detected piece travels from the PC to the robot as one MQTT message.</p>
+<!-- PROJECT-SNAPSHOT:END -->
+
 <!-- DESIGN-AT-A-GLANCE:START -->
 <style>
   .dag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; margin: 1rem 0 1.25rem; }

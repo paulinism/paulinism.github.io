@@ -38,6 +38,26 @@ tools: ["SolidWorks", "NX", "3D printing", "Machining", "Load cell"]
   <figure class="agv-fig"><img data-zoomable src="{{ 'assets/img/agv-final-build.jpg' | relative_url }}" alt="Final lift build with load-cell scale and electronics on the tray"><figcaption>Final build: load-cell scale and electronics on the tray, welded base.</figcaption></figure>
 </div>
 
+<!-- PROJECT-SNAPSHOT:START -->
+<link rel="stylesheet" href="{{ '/assets/styles/project-snapshot.css' | relative_url }}">
+
+<div class="snap">
+  <p class="snap-h">Project snapshot</p>
+  <div class="snap-4">
+    <div><h4>Problem</h4><p>Raise, weigh and dump a 1–5 kg load carried by a line-following AGV, with at least 25° tilt and no off-the-shelf HX711.</p></div><div><h4>My role</h4><p>Mechanical design and electronics in a team of five: lift assembly, cam, motion studies, load-cell PCB and machined parts.</p></div><div><h4>Result</h4><p>Frame load-tested above 100 kg; carried 7 kg at the final demo, 40 % above the requirement.</p></div>
+    <div><h4>Tools</h4><div class="snap-chips"><span>SolidWorks</span><span>Siemens NX</span><span>ESP32</span><span>Op-amps</span><span>Lathe &amp; mill</span><span>3D printing</span></div></div>
+  </div>
+  <div class="snap-kpis">
+    <div class="snap-kpi"><b>&gt; 100 kg</b><span>frame load test</span></div><div class="snap-kpi"><b>7 kg</b><span>payload vs 5 kg required</span></div><div class="snap-kpi"><b>≥ 30°</b><span>tilt designed vs 25° required</span></div><div class="snap-kpi"><b>0.28 mm</b><span>max. arm deflection (static study)</span></div>
+  </div>
+</div>
+
+## Load-cell signal chain
+
+<div class="flow-row"><div class="flow"><div class="flow-step">Load cell<small>Wheatstone bridge, millivolts</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Differential amplifier</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Non-inverting amplifier</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">RC low-pass filter</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step end">ESP32 ADC<small>0–5 kg → 0–3 V, linear</small></div></div></div>
+<p class="arch-note">Built without an HX711: my own amplifier board brings the bridge signal into the 3.3 V ADC range.</p>
+<!-- PROJECT-SNAPSHOT:END -->
+
 <!-- DESIGN-AT-A-GLANCE:START -->
 <style>
   .dag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; margin: 1rem 0 1.25rem; }

@@ -34,6 +34,27 @@ context: "2025–2026"
   <figure class="inv-fig"><video src="{{ 'assets/img/inv-web-dashboard.mp4' | relative_url }}" poster="{{ 'assets/img/inv-web-dashboard-poster.jpg' | relative_url }}" autoplay muted loop playsinline></video><figcaption>Inventory dashboard: totals, status overview, items that need attention and the Excel export flow.</figcaption></figure>
 </div>
 
+<!-- PROJECT-SNAPSHOT:START -->
+<link rel="stylesheet" href="{{ '/assets/styles/project-snapshot.css' | relative_url }}">
+
+<div class="snap">
+  <p class="snap-h">Project snapshot</p>
+  <div class="snap-4">
+    <div><h4>Problem</h4><p>Clear customs and keep track of dozens of tools, PPE and components when the team travels to international competitions.</p></div><div><h4>My role</h4><p>Proposed the system; built the data model, Excel register, Python/OpenCV pilot and QR label generator; web platform with the team.</p></div><div><h4>Result</h4><p>Deployed at Shell Eco-marathon Brazil 2026: customs-ready Excel in one click, loan list closed in minutes.</p></div>
+    <div><h4>Tools</h4><div class="snap-chips"><span>Python</span><span>OpenCV</span><span>Excel</span><span>TypeScript</span><span>QR codes</span></div></div>
+  </div>
+  <div class="snap-kpis">
+    <div class="snap-kpi"><b>&lt; 80 ms</b><span>per QR read</span></div><div class="snap-kpi"><b>100 %</b><span>hit rate in the latency benchmark</span></div><div class="snap-kpi"><b>1 click</b><span>customs-ready Excel export</span></div><div class="snap-kpi"><b>3</b><span>stages: Excel, Python pilot, web</span></div>
+  </div>
+</div>
+
+## How the system grew
+
+<div class="flow-row"><div class="flow"><div class="flow-step">Excel register<small>data model prototype</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Python / OpenCV pilot<small>5 image variants, first read wins</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Web platform<small>dashboard, loans, labels</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step end">Customs export<small>one-click Excel</small></div></div></div>
+<div class="flow-row"><h4>Reading one label</h4><div class="flow"><div class="flow-step">Photo of the QR</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Variants<small>original, gray, CLAHE, sharpened, 2× up</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Decode</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Check ID format<small>EV-######</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step end">Green or red<small>logged to JSONL</small></div></div></div>
+<p class="arch-note">A QR can decode perfectly and still carry the wrong text, so readable and valid are checked separately.</p>
+<!-- PROJECT-SNAPSHOT:END -->
+
 <!-- DESIGN-AT-A-GLANCE:START -->
 <style>
   .dag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; margin: 1rem 0 1.25rem; }

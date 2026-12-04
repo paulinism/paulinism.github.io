@@ -37,6 +37,48 @@ tools: ["Altium", "Op-amps", "ESP32", "LabVIEW", "OpenPLC"]
   <figure class="vis-fig full"><img data-zoomable src="{{ 'assets/img/visc-system-test.jpg' | relative_url }}" alt="Integrated system during the final presentation"><figcaption>Build: Integrated system presented as the final prototype, combining relays, emergency-stop system, water pump, container sorting, stepper motors, DC motor with encoder, infrared sensors, and conveyor belts for container transport.</figcaption></figure>
 </div>
 
+<!-- PROJECT-SNAPSHOT:START -->
+<link rel="stylesheet" href="{{ '/assets/styles/project-snapshot.css' | relative_url }}">
+
+<div class="snap">
+  <p class="snap-h">Project snapshot</p>
+  <div class="snap-4">
+    <div><h4>Problem</h4><p>Measure viscosity without a commercial viscometer, inside an automated cycle that identifies, measures, dilutes (±10 %) and sorts each sample.</p></div><div><h4>My role</h4><p>PCB and embedded lead in a team of four: all three Altium boards, the signal-conditioning chain and the ESP32 firmware with a teammate.</p></div><div><h4>Result</h4><p>252 cP and 1676 cP reliably separated from a 6 mV window, in an integrated bench demo with Endress+Hauser.</p></div>
+    <div><h4>Tools</h4><div class="snap-chips"><span>Altium</span><span>Op-amps</span><span>Multisim</span><span>ESP32</span><span>LabVIEW</span><span>PLC</span></div></div>
+  </div>
+  <div class="snap-kpis">
+    <div class="snap-kpi"><b>× 400</b><span>gain in two stages (×100, ×4)</span></div><div class="snap-kpi"><b>6 mV</b><span>signal window at 30 RPM</span></div><div class="snap-kpi"><b>252 vs 1676 cP</b><span>separated reliably</span></div><div class="snap-kpi"><b>3</b><span>boards designed, 2 made by JLCPCB</span></div>
+  </div>
+</div>
+
+## Measurement signal chain
+
+<div class="arch">
+  <div class="arch-col">
+    <h4>Sensing &amp; conditioning</h4>
+    <div class="arch-box">Spindle motor<small>constant 30 RPM, PID off</small></div>
+    <div class="arch-box">1 &Omega; shunt<small>61–67 mV</small></div>
+    <div class="arch-box">Op-amp board<small>×100, then ×4 (≈ 400)</small></div>
+    <div class="arch-box">Level converter<small>5 V to 3.3 V</small></div>
+  </div>
+  <div class="arch-arrow" aria-hidden="true"></div>
+  <div class="arch-core">
+    <b>ESP32 master</b>
+    ADC and moving-average filter<br>homing and measuring routines
+    <div class="arch-box">Colour tag<small>read over I&sup2;C</small></div>
+    <div class="arch-box">ESP32 slave<small>UART link</small></div>
+  </div>
+  <div class="arch-arrow" aria-hidden="true"></div>
+  <div class="arch-col">
+    <h4>Outputs</h4>
+    <div class="arch-box">LabVIEW HMI<small>over Bluetooth</small></div>
+    <div class="arch-box">Pump, fan, buzzer<small>driven by the slave board</small></div>
+    <div class="arch-box">PLC stations<small>supply and sorting</small></div>
+  </div>
+</div>
+<p class="arch-note">Viscous drag raises motor torque, and torque is proportional to current: the shunt turns that into a voltage.</p>
+<!-- PROJECT-SNAPSHOT:END -->
+
 <!-- DESIGN-AT-A-GLANCE:START -->
 <style>
   .dag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; margin: 1rem 0 1.25rem; }
