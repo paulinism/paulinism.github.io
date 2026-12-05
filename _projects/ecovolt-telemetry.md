@@ -104,9 +104,9 @@ Electronics Co-Lead and reserve driver (2024–25), Team Captain, Telemetry Lead
 
 - <span class="who me">Me</span> **PCB design:** the INA240 current-sense breakout and the Brazil 2025 telemetry board; main contributor to the US 2026 board and co-designer of the Brazil 2026 revision
 - <span class="who me">Me</span> **Current measurement:** the bidirectional shunt sensor, from a hand-etched prototype to a fabricated board
-- <span class="who me">Me</span> **Firmware:** CAN to the in-house motor controller (incl. transceiver circuit), SD card, SPI, I²C and UART drivers, current and voltage acquisition
-- <span class="who me">Me</span> **GPS:** configured the NEO-6M receiver in u-blox u-center
-- <span class="who me">Me</span> **Driver display & track analysis:** defined what the driver sees; MATLAB 3D reconstruction of the Indianapolis and Rio de Janeiro circuits from GPS data
+- <span class="who shared">Shared</span> **Firmware:** CAN to the in-house motor controller (incl. transceiver circuit), SD card, SPI, I²C and UART drivers, current and voltage acquisition
+- <span class="who shared">Shared</span> **GPS:** configured the NEO-6M receiver in u-blox u-center
+- <span class="who shared">Shared</span> **Driver display & track analysis:** defined what the driver sees; MATLAB 3D reconstruction of the Indianapolis and Rio de Janeiro circuits from GPS data
 - <span class="who shared">Shared</span> **Shared work:** supervised the supercapacitor module (built by José Diego González), the Altair data analysis, the simulator bench tests and the requirements for the web platform
 
 <span class="who team">Team</span> Teammates built the web platform and dashboards; the Brazil 2026 hardware revision was led by José Diego González under my supervision.

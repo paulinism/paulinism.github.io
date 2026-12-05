@@ -105,9 +105,9 @@ Co-Leiterin Elektronik und Ersatzfahrerin (2024–25), Teamkapitänin, Leiterin 
 
 - <span class="who me">Ich</span> **Platinenentwurf:** das INA240-Strommessmodul und die Telemetrie-Platine Brazil 2025; Hauptbeitrag zur Platine US 2026 und Mitentwicklerin der Revision Brazil 2026
 - <span class="who me">Ich</span> **Strommessung:** der bidirektionale Shunt-Sensor, vom selbst geätzten Prototyp bis zur gefertigten Platine
-- <span class="who me">Ich</span> **Firmware:** CAN zum eigenen Motorcontroller (inkl. Transceiver-Schaltung), Treiber für SD-Karte, SPI, I²C und UART, Strom- und Spannungserfassung
-- <span class="who me">Ich</span> **GPS:** den Empfänger NEO-6M in u-blox u-center konfiguriert
-- <span class="who me">Ich</span> **Fahreranzeige & Streckenanalyse:** festgelegt, was der Fahrer sieht; 3D-Rekonstruktion der Strecken in Indianapolis und Rio de Janeiro aus GPS-Daten in MATLAB
+- <span class="who shared">Gemeinsam</span> **Firmware:** CAN zum eigenen Motorcontroller (inkl. Transceiver-Schaltung), Treiber für SD-Karte, SPI, I²C und UART, Strom- und Spannungserfassung
+- <span class="who shared">Gemeinsam</span> **GPS:** den Empfänger NEO-6M in u-blox u-center konfiguriert
+- <span class="who shared">Gemeinsam</span> **Fahreranzeige & Streckenanalyse:** festgelegt, was der Fahrer sieht; 3D-Rekonstruktion der Strecken in Indianapolis und Rio de Janeiro aus GPS-Daten in MATLAB
 - <span class="who shared">Gemeinsam</span> **Gemeinsame Arbeit:** Betreuung des Superkondensator-Moduls (gebaut von José Diego González), der Datenanalyse in Altair, der Simulator-Prüfstandstests und der Anforderungen an die Webplattform
 
 <span class="who team">Team</span> Teammitglieder haben die Webplattform und die Dashboards gebaut; die Hardware-Revision Brazil 2026 wurde von José Diego González unter meiner Betreuung geleitet.
