@@ -155,12 +155,6 @@ toc:
   </div>
 </div>
 <p class="cv-pub-sub"><strong>Technical report:</strong> Micro/Nanofabrication Processing Technology, MIT.nano, Oct 2025 (co-author) · <a href="{{ '/projects/mit-nano-fabrication/' | relative_url }}">See the project →</a></p>
-<h2 class="pc-h cv-h"><i class="fa-solid fa-people-group"></i> <a href="{{ '/achievements/' | relative_url }}#leadership">Leadership &amp; activities <span class="cv-h-arrow">→</span></a></h2>
-<div class="cv-lead">
-  <div class="pc-card"><div class="cv-when">Jun 2024 – Jun 2026</div><div class="cv-what">Peer Mentor</div><div class="cv-where">Tecnológico de Monterrey</div><p>Guided first-year students through campus life and the Tec21 model; 96-hour Mentoría entre Pares program.</p></div>
-  <div class="pc-card"><div class="cv-when">Apr 2025 – May 2026</div><div class="cv-what">Vice President of Finance</div><div class="cv-where">SAIMT, Mechatronics Student Society</div><p>Secured sponsorships and managed the budget of integration events for 1st–7th semester students.</p></div>
-  <div class="pc-card"><div class="cv-when">Feb 2026</div><div class="cv-what">Panelist, Women &amp; Girls in Science</div><div class="cv-where">Ingenia, Tecnológico de Monterrey</div><p>Speaker on the STEM student panel for the International Day of Women and Girls in Science.</p></div>
-</div>
 <h2 class="pc-h cv-h"><i class="fa-solid fa-diagram-project"></i> Projects</h2>
 <div class="cv-proj">
   <div class="pc-card cv-card">
@@ -187,6 +181,12 @@ toc:
     <ul><li>Built the full SolidWorks assembly; ran NX motion and SolidWorks static studies (max. arm deflection 0.28 mm); designed and 3D-printed the tilting cam (≥30° dump angle vs. ≥25° required)</li><li>Designed a load-cell conditioning PCB (Wheatstone bridge, op-amp stages, RC low-pass) without an HX711, giving a linear 0–3 V output over 0–5 kg into the ESP32 ADC</li><li>Turned and milled the aluminum motor coupler and connecting rod; frame load-tested <strong>above 100 kg</strong>, carried 7 kg at the final demo (5 kg required)</li></ul>
     <a class="pc-btn" href="{{ '/projects/agv-platform/' | relative_url }}"><i class="fa-solid fa-arrow-right"></i> View project</a>
   </div>
+</div>
+<h2 class="pc-h cv-h"><i class="fa-solid fa-people-group"></i> <a href="{{ '/achievements/' | relative_url }}#leadership">Leadership &amp; activities <span class="cv-h-arrow">→</span></a></h2>
+<div class="cv-lead">
+  <div class="pc-card"><div class="cv-when">Jun 2024 – Jun 2026</div><div class="cv-what">Peer Mentor</div><div class="cv-where">Tecnológico de Monterrey</div><p>Guided first-year students through campus life and the Tec21 model; 96-hour Mentoría entre Pares program.</p></div>
+  <div class="pc-card"><div class="cv-when">Apr 2025 – May 2026</div><div class="cv-what">Vice President of Finance</div><div class="cv-where">SAIMT, Mechatronics Student Society</div><p>Secured sponsorships and managed the budget of integration events for 1st–7th semester students.</p></div>
+  <div class="pc-card"><div class="cv-when">Feb 2026</div><div class="cv-what">Panelist, Women &amp; Girls in Science</div><div class="cv-where">Ingenia, Tecnológico de Monterrey</div><p>Speaker on the STEM student panel for the International Day of Women and Girls in Science.</p></div>
 </div>
 <h2 class="pc-h cv-h"><i class="fa-solid fa-screwdriver-wrench"></i> Skills</h2>
 <div class="cv-skills">
