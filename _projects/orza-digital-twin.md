@@ -37,6 +37,67 @@ tools: ["TIA Portal", "S7-1500", "WinCC", "Process Simulate", "UR5", "Cognex"]
   <figure class="oz-fig"><video src="{{ 'assets/img/orza-general-dt.mp4' | relative_url }}" poster="{{ 'assets/img/orza-general-dt-poster.jpg' | relative_url }}" controls preload="metadata" playsinline></video><figcaption>Walkthrough with narration: scrapping a part, the CNC cell working in Process Simulate, and an explanation of how the HMI and the PLC logic run together with the simulation.</figcaption></figure>
 </div>
 
+<!-- PROJECT-SNAPSHOT:START -->
+<link rel="stylesheet" href="{{ '/assets/styles/project-snapshot.css' | relative_url }}">
+
+<nav class="pj-toc" aria-label="On this page"><span>On this page</span><a href="#overview">Overview</a><a href="#how-it-works">How it works</a><a href="#my-contribution">My contribution</a><a href="#design-at-a-glance">Design decisions</a><a href="#full-write-up">Full write-up · 6 min</a></nav>
+
+<div class="snap" id="overview">
+  <p class="snap-h">Project snapshot</p>
+  <div class="snap-4">
+    <div><h4>Problem</h4><p>Commission a flexible CNC manufacturing cell entirely in software, with no physical PLCs, robots or AGVs (ORZA Tech challenge).</p></div><div><h4>My role</h4><p>My station, the CNC milling cell: the full ladder program, its digital twin, UR5 integration, WinCC HMI, SCADA and CAM.</p></div><div><h4>Result</h4><p>Full cycles including rework and scrap branches; the demonstration run made 11 parts, all OK.</p></div>
+    <div><h4>Tools</h4><div class="snap-chips"><span>TIA Portal</span><span>S7-1500</span><span>PLCSIM Advanced</span><span>Process Simulate</span><span>UR5 VRC</span><span>Cognex</span><span>WinCC</span><span>SOLIDWORKS CAM</span></div></div>
+  </div>
+  <div class="snap-kpis">
+    <div class="snap-kpi"><b>35</b><span>steps in the PLC sequence, no timers</span></div><div class="snap-kpi"><b>11 / 11</b><span>parts OK in the demonstration run</span></div><div class="snap-kpi"><b>≈ 12.8 min</b><span>machining cycle of part P2</span></div><div class="snap-kpi"><b>0</b><span>physical hardware: 100 % virtual</span></div>
+  </div>
+</div>
+
+## Virtual commissioning loop {#how-it-works}
+
+<div class="arch">
+  <div class="arch-col">
+    <h4>Control</h4>
+    <div class="arch-box">Virtual S7-1500<small>ladder program in PLCSIM Advanced</small></div>
+    <div class="arch-box">WinCC HMI<small>automatic and manual mode</small></div>
+    <div class="arch-box">Field sensor<small>C# Modbus TCP</small></div>
+  </div>
+  <div class="arch-arrow" aria-hidden="true"></div>
+  <div class="arch-core">
+    <b>Process Simulate twin</b>
+    Every actuator and sensor<br>mapped to PLC I/O
+    <div class="arch-box">UR5 robots<small>Virtual Robot Controller, digital handshake</small></div>
+    <div class="arch-box">Cognex inspection<small>OK, rework or scrap</small></div>
+  </div>
+  <div class="arch-arrow" aria-hidden="true"></div>
+  <div class="arch-col">
+    <h4>Plant &amp; data</h4>
+    <div class="arch-box">CNC milling of part P2<small>six tools, G-code</small></div>
+    <div class="arch-box">Quality routing<small>next conveyor set by the PLC</small></div>
+    <div class="arch-box">SCADA<small>yield, scrap, Micro OEE</small></div>
+    <div class="arch-box">Assembly station<small>S7 GET/PUT link with alarm</small></div>
+  </div>
+</div>
+<p class="arch-note">Signals go both ways: the twin reports every sensor back to the PLC, which only advances when the plant confirms.</p>
+<!-- PROJECT-SNAPSHOT:END -->
+
+## My contribution — CNC milling cell (Station 3) {#my-contribution}
+
+- <span class="who me">Me</span> **PLC program (core of the challenge):** the complete ladder program in TIA Portal for a virtual S7-1500 in PLCSIM Advanced: 35-step sequence, interlocks, safety stop, manual mode, quality routing, recipes, KPIs and logging
+- <span class="who me">Me</span> **Digital twin:** my cell in Process Simulate (supplier rack with pneumatic actuator, AGV, two conveyors, three UR5 robots, CNC milling machine and inspection camera), with every actuator and sensor mapped to PLC I/O
+- <span class="who me">Me</span> **Robot integration:** a UR5 in Virtual Robot Controller mode running its own PolyScope program, synchronised with the PLC through a digital handshake
+- <span class="who me">Me</span> **HMI and SCADA:** the WinCC operator screens of the cell and the plant-wide KPI screen
+- <span class="who me">Me</span> **Machining:** the SOLIDWORKS CAM model of part P2 and a block-by-block analysis of its G-code
+- <span class="who me">Me</span> **Communication:** a C# Modbus TCP field sensor and the S7 GET/PUT link to the assembly station, with an alarm when the link fails
+- <span class="who me">Me</span> **Layout concept:** proposed the ladder-type layout of the full system
+
+<span class="who team">Team</span> The team built the full layout in Process Simulate and integrated the three PCs over one Ethernet switch.
+
+<div class="oz-grid">
+  <figure class="oz-fig"><img data-zoomable src="{{ 'assets/img/orza-layout-top.jpg' | relative_url }}" alt="Top view of the cell layout"><figcaption>Top view of the line operation in Process Simulate: conveyors, AGV path, CNC cells and robots.</figcaption></figure>
+  <figure class="oz-fig"><img data-zoomable src="{{ 'assets/img/orza-cnc-station.jpg' | relative_url }}" alt="CNC station with UR5 robots"><figcaption>CNC station: two UR5 robots load and unload the milling machine and present the part to the camera.</figcaption></figure>
+</div>
+
 <!-- DESIGN-AT-A-GLANCE:START -->
 <style>
   .dag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; margin: 1rem 0 1.25rem; }
@@ -71,8 +132,8 @@ tools: ["TIA Portal", "S7-1500", "WinCC", "Process Simulate", "UR5", "Cognex"]
 </table>
 <!-- DESIGN-AT-A-GLANCE:END -->
 
-<details class="writeup" markdown="1" open>
-<summary>Full technical write-up</summary>
+<details class="writeup" id="full-write-up" markdown="1">
+<summary>Read the full technical write-up <span class="wu-time">≈ 6 min</span></summary>
 
 **Challenge**
 
@@ -81,23 +142,6 @@ Design, implement and validate a virtual digital twin of a flexible manufacturin
 <div class="oz-grid">
   <figure class="oz-fig"><img data-zoomable src="{{ 'assets/img/orza-workflow.png' | relative_url }}" alt="Manufacturing cell workflow"><figcaption>Material flow: supplier, transport, CNC machining, quality inspection (pass, rework or scrap), assembly and warehouse.</figcaption></figure>
   <figure class="oz-fig"><img data-zoomable src="{{ 'assets/img/orza-network.jpg' | relative_url }}" alt="Network diagram of the three workstations"><figcaption>Real network: three workstations on one Ethernet switch, each running Process Simulate, a VMware Tecnomatix server, a Modbus sensor and a PLCSIM Advanced instance.</figcaption></figure>
-</div>
-
-**My contribution — CNC milling cell (Station 3)**
-
-- **PLC program (core of the challenge):** the complete ladder program in TIA Portal for a virtual S7-1500 in PLCSIM Advanced: 35-step sequence, interlocks, safety stop, manual mode, quality routing, recipes, KPIs and logging
-- **Digital twin:** my cell in Process Simulate (supplier rack with pneumatic actuator, AGV, two conveyors, three UR5 robots, CNC milling machine and inspection camera), with every actuator and sensor mapped to PLC I/O
-- **Robot integration:** a UR5 in Virtual Robot Controller mode running its own PolyScope program, synchronised with the PLC through a digital handshake
-- **HMI and SCADA:** the WinCC operator screens of the cell and the plant-wide KPI screen
-- **Machining:** the SOLIDWORKS CAM model of part P2 and a block-by-block analysis of its G-code
-- **Communication:** a C# Modbus TCP field sensor and the S7 GET/PUT link to the assembly station, with an alarm when the link fails
-- **Layout concept:** proposed the ladder-type layout of the full system
-
-The team built the full layout in Process Simulate and integrated the three PCs over one Ethernet switch.
-
-<div class="oz-grid">
-  <figure class="oz-fig"><img data-zoomable src="{{ 'assets/img/orza-layout-top.jpg' | relative_url }}" alt="Top view of the cell layout"><figcaption>Top view of the line operation in Process Simulate: conveyors, AGV path, CNC cells and robots.</figcaption></figure>
-  <figure class="oz-fig"><img data-zoomable src="{{ 'assets/img/orza-cnc-station.jpg' | relative_url }}" alt="CNC station with UR5 robots"><figcaption>CNC station: two UR5 robots load and unload the milling machine and present the part to the camera.</figcaption></figure>
 </div>
 
 **PLC program**
@@ -211,6 +255,9 @@ A complete inspection built on my own on a reflective anti-static bag: 20 images
 
 **Stack:** Tecnomatix Process Simulate · TIA Portal, S7-1500, PLCSIM Advanced, ladder logic · WinCC Runtime Advanced · URSim / PolyScope (UR5 VRC), physical UR5e · S7 GET/PUT, Modbus TCP · C# (Modbus simulator) · SOLIDWORKS CAM (milling and turning), G-code (G71/G72, G82/G83, G41/G43, G96/G97) · Cognex In-Sight (PatMax RedLine, FindCircle, Caliper, ReadIDMax, OCRMax)
 
-<div class="back-to-projects" style="margin: 3rem 0 1rem; text-align: center">
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/projects/#academic' | relative_url }}">← Back to projects</a>
-</div>
+<nav class="pj-next" aria-label="More projects">
+  <a class="pj-p" href="{{ '/projects/mit-nano-fabrication/' | relative_url }}"><small>← Previous</small>MIT.nano microfabrication</a>
+  <a class="pj-all" href="{{ '/projects/#academic' | relative_url }}">All projects</a>
+  <a class="pj-n" href="{{ '/projects/scara-robot/' | relative_url }}"><small>Next →</small>SCARA pick-and-place robot</a>
+</nav>
+<script src="{{ '/assets/js/project-nav.js' | relative_url }}" defer></script>

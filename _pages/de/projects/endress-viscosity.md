@@ -41,6 +41,59 @@ tools: ["Altium", "OPV", "ESP32", "LabVIEW", "OpenPLC"]
   <figure class="vis-fig full"><img data-zoomable src="{{ 'assets/img/visc-system-test.jpg' | relative_url }}" alt="Integriertes System bei der Abschlusspräsentation"><figcaption>Aufbau: Integriertes System als finaler Prototyp, mit Relais, Not-Aus-System, Wasserpumpe, Sortierung der Behälter, Schrittmotoren, DC-Motor mit Encoder, Infrarotsensoren und Förderbändern für den Behältertransport.</figcaption></figure>
 </div>
 
+<!-- PROJECT-SNAPSHOT:START -->
+<link rel="stylesheet" href="{{ '/assets/styles/project-snapshot.css' | relative_url }}">
+
+<nav class="pj-toc" aria-label="Auf dieser Seite"><span>Auf dieser Seite</span><a href="#overview">Überblick</a><a href="#how-it-works">Funktionsweise</a><a href="#my-contribution">Mein Beitrag</a><a href="#design-at-a-glance">Konstruktionsentscheidungen</a><a href="#full-write-up">Vollständige Beschreibung · 4 min</a></nav>
+
+<div class="snap" id="overview">
+  <p class="snap-h">Projektüberblick</p>
+  <div class="snap-4">
+    <div><h4>Problem</h4><p>Viskosität ohne kommerzielles Viskosimeter messen, in einem automatischen Zyklus, der jede Probe identifiziert, misst, verdünnt (±10 %) und sortiert.</p></div><div><h4>Meine Rolle</h4><p>PCB- und Embedded-Leitung im Viererteam: alle drei Altium-Platinen, die Signalaufbereitung und die ESP32-Firmware gemeinsam mit einem Teammitglied.</p></div><div><h4>Ergebnis</h4><p>252 cP und 1676 cP zuverlässig in einem 6-mV-Fenster unterschieden, in einer integrierten Demo mit Endress+Hauser.</p></div>
+    <div><h4>Werkzeuge</h4><div class="snap-chips"><span>Altium</span><span>Operationsverstärker</span><span>Multisim</span><span>ESP32</span><span>LabVIEW</span><span>SPS</span></div></div>
+  </div>
+  <div class="snap-kpis">
+    <div class="snap-kpi"><b>× 400</b><span>Verstärkung in zwei Stufen (×100, ×4)</span></div><div class="snap-kpi"><b>6 mV</b><span>Signalfenster bei 30 U/min</span></div><div class="snap-kpi"><b>252 vs. 1676 cP</b><span>zuverlässig unterschieden</span></div><div class="snap-kpi"><b>3</b><span>Platinen entworfen, 2 bei JLCPCB gefertigt</span></div>
+  </div>
+</div>
+
+## Messkette des Signals {#how-it-works}
+
+<div class="arch">
+  <div class="arch-col">
+    <h4>Sensorik &amp; Aufbereitung</h4>
+    <div class="arch-box">Spindelmotor<small>konstant 30 U/min, PID aus</small></div>
+    <div class="arch-box">1-&Omega;-Shunt<small>61–67 mV</small></div>
+    <div class="arch-box">OPV-Platine<small>×100, dann ×4 (≈ 400)</small></div>
+    <div class="arch-box">Pegelwandler<small>5 V auf 3,3 V</small></div>
+  </div>
+  <div class="arch-arrow" aria-hidden="true"></div>
+  <div class="arch-core">
+    <b>ESP32-Master</b>
+    ADC und gleitender Mittelwert<br>Referenz- und Messroutinen
+    <div class="arch-box">Farbmarkierung<small>über I&sup2;C gelesen</small></div>
+    <div class="arch-box">ESP32-Slave<small>UART-Verbindung</small></div>
+  </div>
+  <div class="arch-arrow" aria-hidden="true"></div>
+  <div class="arch-col">
+    <h4>Ausgänge</h4>
+    <div class="arch-box">LabVIEW-HMI<small>über Bluetooth</small></div>
+    <div class="arch-box">Pumpe, Lüfter, Summer<small>über die Slave-Platine</small></div>
+    <div class="arch-box">SPS-Stationen<small>Zuführung und Sortierung</small></div>
+  </div>
+</div>
+<p class="arch-note">Viskose Reibung erhöht das Motordrehmoment, und das Drehmoment ist proportional zum Strom: Der Shunt wandelt das in eine Spannung um.</p>
+<!-- PROJECT-SNAPSHOT:END -->
+
+## Mein Beitrag {#my-contribution}
+
+- <span class="who me">Ich</span> **Platinenentwurf:** alle drei Platinen der Messstation in Altium Designer entworfen — die ESP32-Master- und Slave-Platine (zweilagig, Leiterbahnbreiten nach IPC-2221, gefertigt von JLCPCB) und die OPV-Platine für die Viskositätsmessung, die ich auf kupferkaschiertem Basismaterial aufgebaut habe, damit die Schaltung debuggt und abgestimmt werden konnte
+- <span class="who shared">Gemeinsam</span> **Signalaufbereitung:** die Strommesskette (1-Ω-Shunt, zweistufige Verstärkung mit UA741, etwa 400-fach) mitentwickelt, bei 61 mA und 67 mA simuliert und auf unserer eigenen Platine verifiziert
+- <span class="who shared">Gemeinsam</span> **Embedded** (gemeinsam mit einem Teammitglied entwickelt): Referenz- und Messroutinen, gleitender Mittelwert für das Stromsignal, Auslesen der Farbmarkierung über I²C, Bluetooth-Verbindung zur LabVIEW-HMI, UART zwischen den beiden ESP32 und die Melodie, die der Summer der Slave-Platine spielt, während sich die Motoren bewegen (sie stoppt bei der Becher-, Farb- und Viskositätsprüfung)
+- <span class="who shared">Gemeinsam</span> **SPS & Fertigung:** Förderbänder mitgebaut, die Kontaktplan-Logik mitprogrammiert und die FC-51-Sensoren platziert und kalibriert
+
+<span class="who team">Team</span> Teammitglieder haben die mechanische Konstruktion der Stationen, den Entwurf der SPS-Schrittkette und die LabVIEW-HMI verantwortet.
+
 <!-- DESIGN-AT-A-GLANCE:START -->
 <style>
   .dag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; margin: 1rem 0 1.25rem; }
@@ -55,7 +108,7 @@ tools: ["Altium", "OPV", "ESP32", "LabVIEW", "OpenPLC"]
   details.writeup > summary + * { margin-top: 0.5rem; }
 </style>
 
-## Konstruktion auf einen Blick
+## Konstruktion auf einen Blick {#design-at-a-glance}
 
 <div class="dag-grid">
   <figure class="dag-fig"><img data-zoomable src="{{ 'assets/img/visc-opamp-board.jpg' | relative_url }}" alt="OPV-Platine, aufgebaut und verdrahtet" loading="lazy"><figcaption>OPV-Platine, aufgebaut und verdrahtet</figcaption></figure>
@@ -75,21 +128,12 @@ tools: ["Altium", "OPV", "ESP32", "LabVIEW", "OpenPLC"]
 </table>
 <!-- DESIGN-AT-A-GLANCE:END -->
 
-<details class="writeup" markdown="1" open>
-<summary>Vollständige technische Beschreibung</summary>
+<details class="writeup" id="full-write-up" markdown="1">
+<summary>Vollständige technische Beschreibung lesen <span class="wu-time">≈ 4 min</span></summary>
 
 **Aufgabe**
 
 Einen vollständigen Ablauf zur Flüssigkeitshandhabung automatisieren: eine Probe an ihrer Farbmarkierung erkennen, ihre Viskosität messen, sie auf einen Zielwert (±10 %) verdünnen und anschließend sortieren. Zwei Vorgaben prägten den Entwurf: Die Viskosität musste aus dem Strom des Spindelmotors abgeleitet werden, ohne kommerzielles Viskosimeter, und die Steuerung war auf SPS-Stationen (Zuführung und Sortierung) und eine ESP32-Station (Messung) aufgeteilt, die miteinander kommunizieren.
-
-**Mein Beitrag**
-
-- **Platinenentwurf:** alle drei Platinen der Messstation in Altium Designer entworfen — die ESP32-Master- und Slave-Platine (zweilagig, Leiterbahnbreiten nach IPC-2221, gefertigt von JLCPCB) und die OPV-Platine für die Viskositätsmessung, die ich auf kupferkaschiertem Basismaterial aufgebaut habe, damit die Schaltung debuggt und abgestimmt werden konnte
-- **Signalaufbereitung:** die Strommesskette (1-Ω-Shunt, zweistufige Verstärkung mit UA741, etwa 400-fach) mitentwickelt, bei 61 mA und 67 mA simuliert und auf unserer eigenen Platine verifiziert
-- **Embedded** (gemeinsam mit einem Teammitglied entwickelt): Referenz- und Messroutinen, gleitender Mittelwert für das Stromsignal, Auslesen der Farbmarkierung über I²C, Bluetooth-Verbindung zur LabVIEW-HMI, UART zwischen den beiden ESP32 und die Melodie, die der Summer der Slave-Platine spielt, während sich die Motoren bewegen (sie stoppt bei der Becher-, Farb- und Viskositätsprüfung)
-- **SPS & Fertigung:** Förderbänder mitgebaut, die Kontaktplan-Logik mitprogrammiert und die FC-51-Sensoren platziert und kalibriert
-
-Teammitglieder haben die mechanische Konstruktion der Stationen, den Entwurf der SPS-Schrittkette und die LabVIEW-HMI verantwortet.
 
 **Integration**
 
@@ -168,6 +212,9 @@ Die ursprüngliche Sortieridee (Schrittmotor, Schnecke und Feder wie in einem Ve
   <figure class="vis-fig full"><img data-zoomable src="{{ 'assets/img/visc-endress-visit.jpg' | relative_url }}" alt="Team bei Endress+Hauser"><figcaption>Das Team bei Endress+Hauser vor deren Prozessmesstechnik.</figcaption></figure>
 </div>
 
-<div class="back-to-projects" style="margin: 3rem 0 1rem; text-align: center">
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/de/projects/#academic' | relative_url }}">← Zurück zu den Projekten</a>
-</div>
+<nav class="pj-next" aria-label="Alle Projekte">
+  <a class="pj-p" href="{{ '/de/projects/scara-robot/' | relative_url }}"><small>← Zurück</small>SCARA-Pick-and-Place-Roboter</a>
+  <a class="pj-all" href="{{ '/de/projects/#academic' | relative_url }}">Alle Projekte</a>
+  <a class="pj-n" href="{{ '/de/projects/agv-platform/' | relative_url }}"><small>Weiter →</small>AGV-Hub- und Wiegeplattform</a>
+</nav>
+<script src="{{ '/assets/js/project-nav.js' | relative_url }}" defer></script>

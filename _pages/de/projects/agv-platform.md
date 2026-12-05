@@ -42,6 +42,45 @@ tools: ["SolidWorks", "NX", "3D-Druck", "Zerspanung", "Wägezelle"]
   <figure class="agv-fig"><img data-zoomable src="{{ 'assets/img/agv-final-build.jpg' | relative_url }}" alt="Finaler Hubtisch mit Wägezellen-Waage und Elektronik auf der Schale"><figcaption>Finaler Aufbau: Wägezellen-Waage und Elektronik auf der Schale, geschweißte Basis.</figcaption></figure>
 </div>
 
+<!-- PROJECT-SNAPSHOT:START -->
+<link rel="stylesheet" href="{{ '/assets/styles/project-snapshot.css' | relative_url }}">
+
+<nav class="pj-toc" aria-label="Auf dieser Seite"><span>Auf dieser Seite</span><a href="#overview">Überblick</a><a href="#how-it-works">Funktionsweise</a><a href="#my-contribution">Mein Beitrag</a><a href="#design-at-a-glance">Konstruktionsentscheidungen</a><a href="#full-write-up">Vollständige Beschreibung · 3 min</a></nav>
+
+<div class="snap" id="overview">
+  <p class="snap-h">Projektüberblick</p>
+  <div class="snap-4">
+    <div><h4>Problem</h4><p>Eine Last von 1–5 kg auf einem linienfolgenden AGV anheben, wiegen und abkippen, mit mindestens 25° Neigung und ohne fertigen HX711.</p></div><div><h4>Meine Rolle</h4><p>Konstruktion und Wägezellen-Platine mit dem Fünferteam, dazu MIG-Schweißen; die Aluminiumteile habe ich selbst gedreht und gefräst.</p></div><div><h4>Ergebnis</h4><p>Rahmen mit über 100 kg belastet; in der Abschlussdemo 7 kg getragen, 40 % über der Anforderung.</p></div>
+    <div><h4>Werkzeuge</h4><div class="snap-chips"><span>SolidWorks</span><span>Siemens NX</span><span>ESP32</span><span>Operationsverstärker</span><span>Drehen &amp; Fräsen</span><span>3D-Druck</span></div></div>
+  </div>
+  <div class="snap-kpis">
+    <div class="snap-kpi"><b>&gt; 100 kg</b><span>Belastungstest des Rahmens</span></div><div class="snap-kpi"><b>7 kg</b><span>Nutzlast vs. 5 kg gefordert</span></div><div class="snap-kpi"><b>≥ 30°</b><span>Neigung ausgelegt vs. 25° gefordert</span></div><div class="snap-kpi"><b>0,28 mm</b><span>max. Durchbiegung des Arms (statische Studie)</span></div>
+  </div>
+</div>
+
+## Messkette der Wägezelle {#how-it-works}
+
+<div class="flow-row"><div class="flow"><div class="flow-step">Wägezelle<small>Wheatstone-Brücke, Millivolt</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Differenzverstärker</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Nichtinvertierender Verstärker</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">RC-Tiefpass</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step end">ESP32-ADC<small>0–5 kg → 0–3 V, linear</small></div></div></div>
+<p class="arch-note">Ohne HX711 gebaut: Unsere Verstärkerplatine bringt das Brückensignal in den 3,3-V-Bereich des ADC.</p>
+<!-- PROJECT-SNAPSHOT:END -->
+
+## Mein Beitrag {#my-contribution}
+
+- <span class="who shared">Gemeinsam</span> **Konstruktion & Fertigung:** die Baugruppe des Hubtischs; die Kurvenscheibe zum Kippen neu modelliert, validiert und im 3D-Druck gefertigt; Bewegungsstudien der Mechanik durchgeführt; MIG-Schweißen
+- <span class="who shared">Gemeinsam</span> **Elektronik:** die Messplatine der Wägezelle auf Hartpapier-Basismaterial (Wheatstone-Brücke → Verstärker → Tiefpassfilter → ADC)
+- <span class="who me">Ich</span> **Embedded:** die Aufteilung der Steuerung auf drei ESP32 vorgeschlagen; das 16×2-LCD programmiert; den Schrittmotor-Hubantrieb in Betrieb genommen
+- <span class="who me">Ich</span> **Fertigung:** die Motorkupplung und das Pleuel aus Aluminium gedreht und gefräst
+
+<div class="agv-grid">
+  <figure class="agv-fig photo tall"><img data-zoomable src="{{ 'assets/img/agv-lathe-2.jpg' | relative_url }}" alt="Paulina an der Drehmaschine"><figcaption>Drehen eines Teils an der Drehmaschine mit Digitalanzeige.</figcaption></figure>
+  <figure class="agv-fig clip tall">
+    <video src="{{ 'assets/img/agv-coupler.mp4' | relative_url }}" autoplay loop muted playsinline controls></video>
+    <figcaption>Gedrehte Aluminiumkupplung am NEMA-17-Hubmotor montiert.</figcaption>
+  </figure>
+</div>
+
+<span class="who team">Team</span> Teammitglieder haben die Steuerungsfirmware von AGV und Hubtisch, die Kalibrierung der Waage und das Schweißen der Basis verantwortet.
+
 <!-- DESIGN-AT-A-GLANCE:START -->
 <style>
   .dag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; margin: 1rem 0 1.25rem; }
@@ -56,7 +95,7 @@ tools: ["SolidWorks", "NX", "3D-Druck", "Zerspanung", "Wägezelle"]
   details.writeup > summary + * { margin-top: 0.5rem; }
 </style>
 
-## Konstruktion auf einen Blick
+## Konstruktion auf einen Blick {#design-at-a-glance}
 
 <div class="dag-grid">
   <figure class="dag-fig"><img data-zoomable src="{{ 'assets/img/agv-loadcell-circuit.png' | relative_url }}" alt="Verstärkerschaltung der Wägezelle" loading="lazy"><figcaption>Verstärkerschaltung der Wägezelle</figcaption></figure>
@@ -76,29 +115,12 @@ tools: ["SolidWorks", "NX", "3D-Druck", "Zerspanung", "Wägezelle"]
 </table>
 <!-- DESIGN-AT-A-GLANCE:END -->
 
-<details class="writeup" markdown="1" open>
-<summary>Vollständige technische Beschreibung</summary>
+<details class="writeup" id="full-write-up" markdown="1">
+<summary>Vollständige technische Beschreibung lesen <span class="wu-time">≈ 3 min</span></summary>
 
 **Aufgabe**
 
 Einen Scherenhubtisch bauen, der eine Last von 1–5 kg anhebt, wiegt und abkippt und von einem linienfolgenden AGV zwischen Stationen transportiert wird. Zwei Vorgaben prägten den Entwurf: Die Kippneigung zum Entladen musste ≥25° erreichen, und die Wägezelle musste ohne fertigen Messverstärker ausgelesen werden (HX711 nicht erlaubt).
-
-**Mein Beitrag**
-
-- **Konstruktion:** die vollständige Baugruppe des Hubtischs erstellt; die Kurvenscheibe zum Kippen neu modelliert, validiert und im 3D-Druck gefertigt; Bewegungsstudien der Mechanik durchgeführt
-- **Elektronik:** die Platine für die Messkette der Wägezelle aufgebaut (Wheatstone-Brücke → Verstärker → Tiefpassfilter → ADC)
-- **Embedded:** die Aufteilung der Steuerung auf drei ESP32 vorgeschlagen; das 16×2-LCD programmiert; den Schrittmotor-Hubantrieb in Betrieb genommen
-- **Fertigung:** die Motorkupplung und das Pleuel aus Aluminium gedreht und gefräst
-
-<div class="agv-grid">
-  <figure class="agv-fig photo tall"><img data-zoomable src="{{ 'assets/img/agv-lathe-2.jpg' | relative_url }}" alt="Paulina an der Drehmaschine"><figcaption>Drehen eines Teils an der Drehmaschine mit Digitalanzeige.</figcaption></figure>
-  <figure class="agv-fig clip tall">
-    <video src="{{ 'assets/img/agv-coupler.mp4' | relative_url }}" autoplay loop muted playsinline controls></video>
-    <figcaption>Gedrehte Aluminiumkupplung am NEMA-17-Hubmotor montiert.</figcaption>
-  </figure>
-</div>
-
-Teammitglieder haben die Steuerungsfirmware von AGV und Hubtisch, die Kalibrierung der Waage und das Schweißen der Basis verantwortet.
 
 **Konstruktion & Simulation**
 
@@ -178,6 +200,9 @@ Die Signalaufbereitung der Wägezelle (Differenzverstärker, nichtinvertierender
 **Ergebnis:** funktionsfähiger Scherenhubtisch, 40 × 30 × 76 cm, Basis mit >100 kg belastet.
 **Stack:** SolidWorks, Siemens NX, ESP32/ESP-IDF, OPV-Signalaufbereitung, eigene Platine, FDM-Druck, Drehen/Fräsen
 
-<div class="back-to-projects" style="margin: 3rem 0 1rem; text-align: center">
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/de/projects/#academic' | relative_url }}">← Zurück zu den Projekten</a>
-</div>
+<nav class="pj-next" aria-label="Alle Projekte">
+  <a class="pj-p" href="{{ '/de/projects/endress-viscosity/' | relative_url }}"><small>← Zurück</small>Endress+Hauser-Viskositätsstation</a>
+  <a class="pj-all" href="{{ '/de/projects/#academic' | relative_url }}">Alle Projekte</a>
+  <a class="pj-n" href="{{ '/de/projects/ecovolt-telemetry/' | relative_url }}"><small>Weiter →</small>EcoVolt-Telemetriesystem</a>
+</nav>
+<script src="{{ '/assets/js/project-nav.js' | relative_url }}" defer></script>

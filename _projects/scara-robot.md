@@ -34,6 +34,124 @@ tools: ["ESP32", "Altium", "Python", "YOLOv11n", "OpenCV", "MATLAB/Simulink", "S
   <figure class="sc-fig"><video src="{{ 'assets/img/scara-demo.mp4' | relative_url }}" poster="{{ 'assets/img/scara-demo-poster.jpg' | relative_url }}" autoplay muted loop playsinline></video><figcaption>Final project presentation: testing the gripper's grip, demonstrating joint control through the HMI and by sending commands directly to the MQTT broker, and explaining how the real-time vision system works.</figcaption></figure>
 </div>
 
+<!-- PROJECT-SNAPSHOT:START -->
+<link rel="stylesheet" href="{{ '/assets/styles/project-snapshot.css' | relative_url }}">
+
+<nav class="pj-toc" aria-label="On this page"><span>On this page</span><a href="#overview">Overview</a><a href="#how-it-works">How it works</a><a href="#my-contribution">My contribution</a><a href="#design-at-a-glance">Design decisions</a><a href="#full-write-up">Full write-up · 6 min</a></nav>
+
+<div class="snap" id="overview">
+  <p class="snap-h">Project snapshot</p>
+  <div class="snap-4">
+    <div><h4>Problem</h4><p>Sort flat pieces of five shapes and four colours inside a 25 cm workspace, with no human help.</p></div><div><h4>My role</h4><p>Computer vision, YOLO training, control PCB, and kinematics and PID in MATLAB/Simulink, in a team of four.</p></div><div><h4>Result</h4><p>5 of 6 pieces picked and placed correctly in the final demo, at about 14 s per cycle.</p></div>
+    <div><h4>Tools</h4><div class="snap-chips"><span>Python</span><span>OpenCV</span><span>YOLOv11n</span><span>ESP32</span><span>Altium</span><span>MATLAB/Simulink</span><span>Simscape</span><span>MQTT</span></div></div>
+  </div>
+  <div class="snap-kpis">
+    <div class="snap-kpi"><b>5 / 6</b><span>pieces sorted in the final demo</span></div><div class="snap-kpi"><b>~14 s</b><span>per pick-and-place cycle</span></div><div class="snap-kpi"><b>0.72</b><span>mAP@0.5 of the YOLOv11n model</span></div><div class="snap-kpi"><b>30 min</b><span>to label the dataset instead of 3–4 h</span></div>
+  </div>
+</div>
+
+## From camera to gripper {#how-it-works}
+
+<div class="arch">
+  <div class="arch-col">
+    <h4>Vision (PC)</h4>
+    <div class="arch-box">Overhead camera<small>500 mm above, 1280 × 720 frame</small></div>
+    <div class="arch-box">ArUco homography<small>image pixels to robot millimetres</small></div>
+    <div class="arch-box">OpenCV + YOLOv11n<small>shape, colour and grip angle</small></div>
+  </div>
+  <div class="arch-arrow" aria-hidden="true"></div>
+  <div class="arch-core">
+    <b>ESP32 control board</b>
+    My Altium PCB<br>C++ firmware: inverse kinematics, homing
+    <div class="arch-box">MQTT message<small>shape, colour, x, y, angle</small></div>
+  </div>
+  <div class="arch-arrow" aria-hidden="true"></div>
+  <div class="arch-col">
+    <h4>Robot</h4>
+    <div class="arch-box">Shoulder and elbow<small>NEMA 17 steppers</small></div>
+    <div class="arch-box">Vertical stage<small>lead screw, DC motor with encoder</small></div>
+    <div class="arch-box">Wrist and gripper<small>AS5600 encoder, servo</small></div>
+  </div>
+</div>
+<p class="arch-note">Each detected piece travels from the PC to the robot as one MQTT message.</p>
+<style>
+  .ik { border: 1px solid rgba(128,128,128,.3); border-radius: 12px; padding: 1rem; margin: 1.25rem 0 1.75rem; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.2rem; align-items: center; }
+  .ik svg { width: 100%; height: auto; max-height: 440px; touch-action: manipulation; cursor: crosshair; user-select: none; }
+  .ik-ring { fill: var(--global-theme-color); fill-opacity: .07; fill-rule: evenodd; stroke: var(--global-theme-color); stroke-opacity: .45; stroke-dasharray: 6 5; stroke-width: 1.5; }
+  .ik-grid line { stroke: rgba(128,128,128,.35); stroke-width: 1; }
+  .ik-grid text { fill: currentColor; opacity: .55; font-size: 12px; }
+  .ik-l1, .ik-l2 { stroke: var(--global-theme-color); stroke-width: 16; stroke-linecap: round; }
+  .ik-l2 { stroke-opacity: .75; }
+  .ik-base { fill: var(--global-text-color); }
+  .ik-elbow, .ik-tool { fill: var(--global-bg-color); stroke: var(--global-text-color); stroke-width: 3; }
+  .ik-target { fill: none; stroke: #2e9e5b; stroke-width: 3; }
+  .ik-out .ik-target { stroke: #d33; }
+  .ik-modes { display: inline-flex; border: 1px solid var(--global-theme-color); border-radius: 999px; overflow: hidden; margin-bottom: .7rem; }
+  .ik-modes button { border: 0; background: none; color: var(--global-theme-color); font-weight: 700; font-size: .82rem; padding: .3rem .9rem; cursor: pointer; }
+  .ik-modes button[aria-pressed="true"] { background: var(--global-theme-color); color: var(--global-bg-color); }
+  .ik-sliders { display: none; margin: 0 0 .7rem; }
+  .ik-sliders label { display: grid; grid-template-columns: 7.5rem 1fr; align-items: center; gap: .5rem; font-size: .88rem; font-weight: 600; margin: 0 0 .35rem; }
+  .ik-sliders input { width: 100%; accent-color: var(--global-theme-color); }
+  #scara-ik[data-mode="fk"] .ik-sliders { display: block; }
+  #scara-ik[data-mode="fk"] [data-ik-action="elbow"] { display: none; }
+  #scara-ik[data-mode="fk"] .ik-target { stroke-dasharray: 4 4; }
+  .ik h4 { font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; opacity: .7; margin: 0 0 .5rem; }
+  .ik dl { display: grid; grid-template-columns: auto 1fr; gap: .25rem .9rem; margin: 0 0 .7rem; font-size: .92rem; }
+  .ik dt { opacity: .7; font-weight: 600; }
+  .ik dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 700; }
+  .ik-status { font-weight: 700; color: #2e9e5b; margin: 0 0 .8rem; }
+  .ik-out .ik-status { color: #d33; }
+  .ik-btns { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .7rem; }
+  .ik-btns button { font-size: .82rem; font-weight: 600; padding: .3rem .8rem; border-radius: 999px; border: 1px solid var(--global-theme-color); background: none; color: var(--global-theme-color); cursor: pointer; }
+  .ik-hint { font-size: .8rem; opacity: .7; margin: 0; line-height: 1.4; }
+  @media (max-width: 760px) { .ik { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<div class="ik" id="scara-ik">
+  <svg viewBox="-270 -270 540 540" role="img" aria-label="Top view of the SCARA arm reaching a target with inverse kinematics">
+    <path class="ik-ring" d="M 250 0 A 250 250 0 1 0 -250 0 A 250 250 0 1 0 250 0 Z M 50 0 A 50 50 0 1 1 -50 0 A 50 50 0 1 1 50 0 Z"></path>
+    <g class="ik-grid"><line x1="-260" y1="0" x2="260" y2="0"></line><line x1="0" y1="-260" x2="0" y2="260"></line><text x="200" y="-8">250 mm</text><text x="54" y="-8">50</text></g>
+    <line class="ik-l1" x1="0" y1="0" x2="150" y2="0"></line>
+    <line class="ik-l2" x1="150" y1="0" x2="260" y2="0"></line>
+    <circle class="ik-base" r="14"></circle>
+    <circle class="ik-elbow" r="9" cx="150"></circle>
+    <circle class="ik-tool" r="7" cx="260"></circle>
+    <circle class="ik-target" r="13" cx="180"></circle>
+  </svg>
+  <div>
+    <div class="ik-modes" role="group" aria-label="Kinematics mode"><button type="button" data-ik-mode="ik" aria-pressed="true">Inverse</button><button type="button" data-ik-mode="fk" aria-pressed="false">Forward</button></div>
+    <h4 data-ik="title">Inverse kinematics: target → joint angles</h4>
+    <div class="ik-sliders">
+      <label><span>&theta;<sub>1</sub> shoulder</span> <input type="range" min="-180" max="180" step="1" value="0" data-ik-slider="t1"></label>
+      <label><span>&theta;<sub>2</sub> elbow</span> <input type="range" min="-150" max="150" step="1" value="0" data-ik-slider="t2"></label>
+    </div>
+    <dl>
+      <dt>Gripper x</dt><dd data-ik="x">–</dd>
+      <dt>Gripper y</dt><dd data-ik="y">–</dd>
+      <dt>Radius</dt><dd data-ik="r">–</dd>
+      <dt>&theta;<sub>1</sub> shoulder</dt><dd data-ik="t1">–</dd>
+      <dt>&theta;<sub>2</sub> elbow</dt><dd data-ik="t2">–</dd>
+    </dl>
+    <p class="ik-status" data-ik="status" aria-live="polite"></p>
+    <div class="ik-btns"><button type="button" data-ik-action="play">Pause demo</button><button type="button" data-ik-action="elbow">Elbow: up</button></div>
+    <p class="ik-hint" data-ik="hint"></p>
+    <p class="ik-hint">Top view to scale: L<sub>1</sub> = 150 mm, L<sub>2</sub> = 110 mm; joint limits not drawn.</p>
+  </div>
+</div>
+<script src="{{ '/assets/js/scara-ik.js' | relative_url }}" defer></script>
+<!-- PROJECT-SNAPSHOT:END -->
+
+## My contribution {#my-contribution}
+
+- <span class="who me">Me</span> **Computer vision:** the classical OpenCV pipeline (edge detection, HSV segmentation, shape classification, grip angle) and its integration with the robot over MQTT
+- <span class="who me">Me</span> **Pixel-to-robot coordinates:** the ArUco homography that converts image pixels into robot millimetres
+- <span class="who me">Me</span> **Machine learning:** the YOLOv11n workflow: automatic pre-annotation, dataset split, training and evaluation
+- <span class="who me">Me</span> **PCB design:** the single-layer control board in Altium Designer (ESP32, stepper and DC drivers, encoders, power distribution)
+- <span class="who me">Me</span> **Kinematics & control:** my own forward and inverse kinematics in MATLAB (each member derived them individually) and PID joint control in Simulink; with the team, Simulink and Simscape Multibody models of the gantry robot
+- <span class="who shared">Shared</span> **Shared work:** breadboard prototype, motor and driver selection, and the homing sensors — the Z-axis limit switch and the AS5600 on the wrist, validated against known reference angles; the MQTT link between the vision host, the broker and the ESP32; co-author of the robot datasheet
+
+<span class="who team">Team</span> Teammates built the C++ kinematics and firmware architecture on the ESP32, the MATLAB App Designer HMI, the final Simscape model of the SCARA and the mechanical structure.
+
 <!-- DESIGN-AT-A-GLANCE:START -->
 <style>
   .dag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; margin: 1rem 0 1.25rem; }
@@ -68,23 +186,12 @@ tools: ["ESP32", "Altium", "Python", "YOLOv11n", "OpenCV", "MATLAB/Simulink", "S
 </table>
 <!-- DESIGN-AT-A-GLANCE:END -->
 
-<details class="writeup" markdown="1" open>
-<summary>Full technical write-up</summary>
+<details class="writeup" id="full-write-up" markdown="1">
+<summary>Read the full technical write-up <span class="wu-time">≈ 6 min</span></summary>
 
 **Challenge**
 
 Identify, pick and place flat pieces that differ in shape, colour and orientation inside a 25 cm-radius workspace, and sort each one into its designated area without human intervention. The pieces come in five shapes (square, circle, triangle, cross, pentagon) and four colours. The arm has two revolute joints driven by NEMA 17 steppers (shoulder and elbow), a lead-screw vertical stage driven by a DC motor with encoder, a wrist closed around an AS5600 absolute encoder and a servo gripper, built in PETG with aluminium bars. Design and Development of Robots, Tec de Monterrey, team of four.
-
-**My contribution**
-
-- **Computer vision:** the classical OpenCV pipeline (edge detection, HSV segmentation, shape classification, grip angle) and its integration with the robot over MQTT
-- **Pixel-to-robot coordinates:** the ArUco homography that converts image pixels into robot millimetres
-- **Machine learning:** the YOLOv11n workflow: automatic pre-annotation, dataset split, training and evaluation
-- **PCB design:** the single-layer control board in Altium Designer (ESP32, stepper and DC drivers, encoders, power distribution)
-- **Kinematics & control:** my own forward and inverse kinematics in MATLAB (each member derived them individually) and PID joint control in Simulink; with the team, Simulink and Simscape Multibody models of the gantry robot
-- **With the team:** breadboard prototype, motor and driver selection, and the homing sensors — the Z-axis limit switch and the AS5600 on the wrist, validated against known reference angles; the MQTT link between the vision host, the broker and the ESP32; co-author of the robot datasheet
-
-Teammates built the C++ kinematics and firmware architecture on the ESP32, the MATLAB App Designer HMI, the final Simscape model of the SCARA and the mechanical structure.
 
 **Computer vision**
 
@@ -180,6 +287,9 @@ The vision host, the ESP32 and the HMI never talk directly: they publish and sub
 
 **Stack:** Python, OpenCV, NumPy, Ultralytics YOLOv11n, LabelImg · ESP32, C++ (ESP-IDF, PlatformIO), FreeRTOS · MQTT (Mosquitto), I²C · Altium Designer · MATLAB, Simulink, Simscape Multibody
 
-<div class="back-to-projects" style="margin: 3rem 0 1rem; text-align: center">
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/projects/#academic' | relative_url }}">← Back to projects</a>
-</div>
+<nav class="pj-next" aria-label="More projects">
+  <a class="pj-p" href="{{ '/projects/orza-digital-twin/' | relative_url }}"><small>← Previous</small>ORZA Tech digital twin</a>
+  <a class="pj-all" href="{{ '/projects/#academic' | relative_url }}">All projects</a>
+  <a class="pj-n" href="{{ '/projects/endress-viscosity/' | relative_url }}"><small>Next →</small>Endress+Hauser viscosity station</a>
+</nav>
+<script src="{{ '/assets/js/project-nav.js' | relative_url }}" defer></script>

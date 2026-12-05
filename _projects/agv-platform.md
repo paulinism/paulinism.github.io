@@ -38,6 +38,45 @@ tools: ["SolidWorks", "NX", "3D printing", "Machining", "Load cell"]
   <figure class="agv-fig"><img data-zoomable src="{{ 'assets/img/agv-final-build.jpg' | relative_url }}" alt="Final lift build with load-cell scale and electronics on the tray"><figcaption>Final build: load-cell scale and electronics on the tray, welded base.</figcaption></figure>
 </div>
 
+<!-- PROJECT-SNAPSHOT:START -->
+<link rel="stylesheet" href="{{ '/assets/styles/project-snapshot.css' | relative_url }}">
+
+<nav class="pj-toc" aria-label="On this page"><span>On this page</span><a href="#overview">Overview</a><a href="#how-it-works">How it works</a><a href="#my-contribution">My contribution</a><a href="#design-at-a-glance">Design decisions</a><a href="#full-write-up">Full write-up · 3 min</a></nav>
+
+<div class="snap" id="overview">
+  <p class="snap-h">Project snapshot</p>
+  <div class="snap-4">
+    <div><h4>Problem</h4><p>Raise, weigh and dump a 1–5 kg load carried by a line-following AGV, with at least 25° tilt and no off-the-shelf HX711.</p></div><div><h4>My role</h4><p>Mechanical design and the load-cell board with the team of five, plus MIG welding; I machined the aluminum parts on the lathe and mill.</p></div><div><h4>Result</h4><p>Frame load-tested above 100 kg; carried 7 kg at the final demo, 40 % above the requirement.</p></div>
+    <div><h4>Tools</h4><div class="snap-chips"><span>SolidWorks</span><span>Siemens NX</span><span>ESP32</span><span>Op-amps</span><span>Lathe &amp; mill</span><span>3D printing</span></div></div>
+  </div>
+  <div class="snap-kpis">
+    <div class="snap-kpi"><b>&gt; 100 kg</b><span>frame load test</span></div><div class="snap-kpi"><b>7 kg</b><span>payload vs 5 kg required</span></div><div class="snap-kpi"><b>≥ 30°</b><span>tilt designed vs 25° required</span></div><div class="snap-kpi"><b>0.28 mm</b><span>max. arm deflection (static study)</span></div>
+  </div>
+</div>
+
+## Load-cell signal chain {#how-it-works}
+
+<div class="flow-row"><div class="flow"><div class="flow-step">Load cell<small>Wheatstone bridge, millivolts</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Differential amplifier</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Non-inverting amplifier</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">RC low-pass filter</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step end">ESP32 ADC<small>0–5 kg → 0–3 V, linear</small></div></div></div>
+<p class="arch-note">Built without an HX711: our amplifier board brings the bridge signal into the 3.3 V ADC range.</p>
+<!-- PROJECT-SNAPSHOT:END -->
+
+## My contribution {#my-contribution}
+
+- <span class="who shared">Shared</span> **Mechanical design & fabrication:** the lift assembly; remodeled, validated and 3D-printed the tilting cam; ran motion studies of the mechanism; MIG welding
+- <span class="who shared">Shared</span> **Electronics:** the load-cell measurement board on phenolic copper-clad board (Wheatstone bridge → amplifiers → low-pass filter → ADC)
+- <span class="who me">Me</span> **Embedded:** proposed splitting control across three ESP32s; programmed the 16×2 LCD; brought up the stepper lift drive
+- <span class="who me">Me</span> **Manufacturing:** turned and milled the aluminum motor coupler and the connecting rod
+
+<div class="agv-grid">
+  <figure class="agv-fig photo tall"><img data-zoomable src="{{ 'assets/img/agv-lathe-2.jpg' | relative_url }}" alt="Paulina turning on the lathe"><figcaption>Turning a part on the lathe, with the digital readout.</figcaption></figure>
+  <figure class="agv-fig clip tall">
+    <video src="{{ 'assets/img/agv-coupler.mp4' | relative_url }}" autoplay loop muted playsinline controls></video>
+    <figcaption>Machined aluminum coupler mounted on the NEMA 17 lift motor.</figcaption>
+  </figure>
+</div>
+
+<span class="who team">Team</span> Teammates led the AGV/lift control firmware, scale calibration, and base welding.
+
 <!-- DESIGN-AT-A-GLANCE:START -->
 <style>
   .dag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; margin: 1rem 0 1.25rem; }
@@ -72,29 +111,12 @@ tools: ["SolidWorks", "NX", "3D printing", "Machining", "Load cell"]
 </table>
 <!-- DESIGN-AT-A-GLANCE:END -->
 
-<details class="writeup" markdown="1" open>
-<summary>Full technical write-up</summary>
+<details class="writeup" id="full-write-up" markdown="1">
+<summary>Read the full technical write-up <span class="wu-time">≈ 3 min</span></summary>
 
 **Challenge**
 
 Build a scissor lift that raises, weighs, and dumps a 1–5 kg load, carried between stations by a line-following AGV. Two constraints shaped the design: the unloading tilt had to reach ≥25°, and the load cell had to be read without an off-the-shelf conditioner (HX711 not allowed).
-
-**My contribution**
-
-- **Mechanical design:** built the full assembly of the lift; remodeled, validated, and 3D-printed the tilting cam; ran motion studies of the mechanism
-- **Electronics:** built the PCB for the load-cell measurement chain (Wheatstone bridge → amplifiers → low-pass filter → ADC)
-- **Embedded:** proposed splitting control across three ESP32s; programmed the 16×2 LCD; brought up the stepper lift drive
-- **Manufacturing:** turned and milled the aluminum motor coupler and the connecting rod
-
-<div class="agv-grid">
-  <figure class="agv-fig photo tall"><img data-zoomable src="{{ 'assets/img/agv-lathe-2.jpg' | relative_url }}" alt="Paulina turning on the lathe"><figcaption>Turning a part on the lathe, with the digital readout.</figcaption></figure>
-  <figure class="agv-fig clip tall">
-    <video src="{{ 'assets/img/agv-coupler.mp4' | relative_url }}" autoplay loop muted playsinline controls></video>
-    <figcaption>Machined aluminum coupler mounted on the NEMA 17 lift motor.</figcaption>
-  </figure>
-</div>
-
-Teammates led the AGV/lift control firmware, scale calibration, and base welding.
 
 **Design & simulation**
 
@@ -174,6 +196,9 @@ The load-cell conditioning circuit (differential amplifier, non-inverting amplif
 **Result:** functional scissor lift, 40 × 30 × 76 cm, base load-tested at >100 kg.
 **Stack:** SolidWorks, Siemens NX, ESP32/ESP-IDF, op-amp signal conditioning, custom PCB, FDM printing, lathe/milling
 
-<div class="back-to-projects" style="margin: 3rem 0 1rem; text-align: center">
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/projects/#academic' | relative_url }}">← Back to projects</a>
-</div>
+<nav class="pj-next" aria-label="More projects">
+  <a class="pj-p" href="{{ '/projects/endress-viscosity/' | relative_url }}"><small>← Previous</small>Endress+Hauser viscosity station</a>
+  <a class="pj-all" href="{{ '/projects/#academic' | relative_url }}">All projects</a>
+  <a class="pj-n" href="{{ '/projects/ecovolt-telemetry/' | relative_url }}"><small>Next →</small>EcoVolt telemetry system</a>
+</nav>
+<script src="{{ '/assets/js/project-nav.js' | relative_url }}" defer></script>

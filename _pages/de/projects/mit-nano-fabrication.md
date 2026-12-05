@@ -37,6 +37,37 @@ tools: ["Fotolithografie", "PECVD/PVD", "Ätzen", "MEMS"]
   <figure class="mit-fig"><img data-zoomable src="{{ 'assets/img/mit-group-cleanroom.jpg' | relative_url }}" alt="Gruppe in Reinraumanzügen"><figcaption>Die Gruppe in Reinraumanzügen vor dem Betreten des Labors.</figcaption></figure>
 </div>
 
+<!-- PROJECT-SNAPSHOT:START -->
+<link rel="stylesheet" href="{{ '/assets/styles/project-snapshot.css' | relative_url }}">
+
+<nav class="pj-toc" aria-label="Auf dieser Seite"><span>Auf dieser Seite</span><a href="#overview">Überblick</a><a href="#how-it-works">Funktionsweise</a><a href="#my-contribution">Mein Beitrag</a><a href="#design-at-a-glance">Konstruktionsentscheidungen</a><a href="#full-write-up">Vollständige Beschreibung · 3 min</a></nav>
+
+<div class="snap" id="overview">
+  <p class="snap-h">Projektüberblick</p>
+  <div class="snap-4">
+    <div><h4>Problem</h4><p>Drei Bauelemente in einer Woche durch den kompletten Mikrofertigungszyklus bringen, in Reinräumen der Klassen 100/1K/10K.</p></div><div><h4>Meine Rolle</h4><p>Fertigung und Charakterisierung aller drei Bauelemente im Zweierteam; Mitautorin des technischen Berichts.</p></div><div><h4>Ergebnis</h4><p>Solarzelle mit 15,87 % Wirkungsgrad, MEMS-Balken, die 4 mg Last standhielten, und ein funktionierender Mikrofluidik-Mischer.</p></div>
+    <div><h4>Werkzeuge</h4><div class="snap-chips"><span>Fotolithografie</span><span>LPCVD / PECVD</span><span>Sputtern</span><span>RIE</span><span>KOH-Ätzen</span><span>Ellipsometrie</span><span>IV-Messung</span></div></div>
+  </div>
+  <div class="snap-kpis">
+    <div class="snap-kpi"><b>15,87 %</b><span>Wirkungsgrad der Solarzelle</span></div><div class="snap-kpi"><b>0,60 V</b><span>Leerlaufspannung</span></div><div class="snap-kpi"><b>3</b><span>funktionsfähige Bauelemente</span></div><div class="snap-kpi"><b>1 Woche</b><span>vom Rohwafer bis zum Test</span></div>
+  </div>
+</div>
+
+## Prozessablauf {#how-it-works}
+
+<div class="flow-row"><h4>Solarzelle</h4><div class="flow"><div class="flow-step">SiN-Beschichtung<small>80 vs. 100 nm</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Fotolithografie + RIE<small>Frontkontakte</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Ti/Al-Sputtern</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Brechen</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step end">IV unter Beleuchtung<small>Wirkungsgrad 15,87 %</small></div></div></div>
+<div class="flow-row"><h4>MEMS-Cantilever</h4><div class="flow"><div class="flow-step">RCA-Reinigung</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Spannungsarmes SiN<small>~1,2 µm</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Belichtung<small>~130 mJ/cm²</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">SF₆-Ätzen</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">KOH-Freistellung</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step end">Krafttest<small>4 mg Last</small></div></div></div>
+<div class="flow-row"><h4>Mikrofluidik-Mischer</h4><div class="flow"><div class="flow-step">SU-8-Masterform</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">PDMS-Abformung</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Plasmabonden auf Glas</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step end">Strömungstest mit Tracerpartikeln</div></div></div>
+<p class="arch-note">Jeder Schritt wurde im Mikromaßstab geprüft, bevor der nächste begann.</p>
+<!-- PROJECT-SNAPSHOT:END -->
+
+## Mein Beitrag {#my-contribution}
+
+- <span class="who shared">Gemeinsam</span> **Fertigung:** Dünnschichtabscheidung, Fotolithografie sowie Nass- und Trockenätzschritte in allen drei Modulen im Zweierteam durchgeführt
+- <span class="who me">Ich</span> **Physische Validierung und Charakterisierung aller Bauelemente:** Schichtdicke per Ellipsometrie gemessen, die IV-Kennlinie der Solarzelle unter einem Sonnensimulator aufgenommen, die MEMS-Balken im Kraft-Weg-Test geprüft und Strömungstests mit Tracer-Partikeln am Mikrofluidikmischer durchgeführt (Details in den Modulen unten)
+- <span class="who me">Ich</span> **Sicherheit:** in vollständiger Reinraum-Schutzausrüstung für KOH und andere gefährliche chemische Schritte gearbeitet
+- <span class="who shared">Gemeinsam</span> **Bericht:** Mitautorin des technischen Berichts unter Dr. Javier Izquierdo Reyes und Dr. Arnoldo Salazar Soto
+
 <!-- DESIGN-AT-A-GLANCE:START -->
 <style>
   .dag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; margin: 1rem 0 1.25rem; }
@@ -51,7 +82,7 @@ tools: ["Fotolithografie", "PECVD/PVD", "Ätzen", "MEMS"]
   details.writeup > summary + * { margin-top: 0.5rem; }
 </style>
 
-## Auf einen Blick
+## Auf einen Blick {#design-at-a-glance}
 
 <div class="dag-grid">
   <figure class="dag-fig"><img data-zoomable src="{{ 'assets/img/mit-solar-cell-probe.jpg' | relative_url }}" alt="Solarzelle unter der Messspitze" loading="lazy"><figcaption>Solarzelle unter der Messspitze</figcaption></figure>
@@ -70,19 +101,12 @@ tools: ["Fotolithografie", "PECVD/PVD", "Ätzen", "MEMS"]
 </table>
 <!-- DESIGN-AT-A-GLANCE:END -->
 
-<details class="writeup" markdown="1" open>
-<summary>Vollständige technische Beschreibung</summary>
+<details class="writeup" id="full-write-up" markdown="1">
+<summary>Vollständige technische Beschreibung lesen <span class="wu-time">≈ 3 min</span></summary>
 
 **Aufgabe**
 
 Drei Bauelemente in einer Woche durch den vollständigen Mikrofertigungszyklus bringen: Dünnschichtabscheidung, Strukturübertragung, Ätzen und Freilegen, Aufbau und Funktionstest. In jedem Modul mussten Prozessparameter (Rezept, Belichtungsenergie, Schichtdicke) gewählt und das Ergebnis im Mikromaßstab geprüft werden, bevor es zum nächsten Schritt ging.
-
-**Mein Beitrag**
-
-- **Fertigung:** Dünnschichtabscheidung, Fotolithografie sowie Nass- und Trockenätzschritte in allen drei Modulen im Zweierteam durchgeführt
-- **Physische Validierung und Charakterisierung aller Bauelemente:** Schichtdicke per Ellipsometrie gemessen, die IV-Kennlinie der Solarzelle unter einem Sonnensimulator aufgenommen, die MEMS-Balken im Kraft-Weg-Test geprüft und Strömungstests mit Tracer-Partikeln am Mikrofluidikmischer durchgeführt (Details in den Modulen unten)
-- **Sicherheit:** in vollständiger Reinraum-Schutzausrüstung für KOH und andere gefährliche chemische Schritte gearbeitet
-- **Bericht:** Mitautorin des technischen Berichts unter Dr. Javier Izquierdo Reyes und Dr. Arnoldo Salazar Soto
 
 **Im Reinraum**
 
@@ -166,6 +190,9 @@ _Was es gezeigt hat._
 **Kontext:** MIT.nano, Cambridge, USA — einwöchiger Reinraum-Intensivkurs, Halbleiterfertigung (Okt. 2025).
 **Stack:** LPCVD/PECVD, Fotolithografie, RIE/KOH-Nassätzen, PDMS-Softlithografie, Reinraumprotokolle (Klasse 100/1K/10K)
 
-<div class="back-to-projects" style="margin: 3rem 0 1rem; text-align: center">
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/de/projects/#extracurricular' | relative_url }}">← Zurück zu den Projekten</a>
-</div>
+<nav class="pj-next" aria-label="Alle Projekte">
+  <a class="pj-p" href="{{ '/de/projects/ecovolt-inventory/' | relative_url }}"><small>← Zurück</small>EcoVolt-Inventarsystem</a>
+  <a class="pj-all" href="{{ '/de/projects/#academic' | relative_url }}">Alle Projekte</a>
+  <a class="pj-n" href="{{ '/de/projects/orza-digital-twin/' | relative_url }}"><small>Weiter →</small>ORZA-Tech-Digitaler-Zwilling</a>
+</nav>
+<script src="{{ '/assets/js/project-nav.js' | relative_url }}" defer></script>

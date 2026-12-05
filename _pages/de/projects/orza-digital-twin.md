@@ -41,6 +41,67 @@ tools: ["TIA Portal", "S7-1500", "WinCC", "Process Simulate", "UR5", "Cognex"]
   <figure class="oz-fig"><video src="{{ 'assets/img/orza-general-dt.mp4' | relative_url }}" poster="{{ 'assets/img/orza-general-dt-poster.jpg' | relative_url }}" controls preload="metadata" playsinline></video><figcaption>Rundgang mit Erklärung (auf Englisch): ein Teil wird ausgeschleust, die CNC-Zelle arbeitet in Process Simulate, und es wird erklärt, wie HMI und SPS-Logik mit der Simulation zusammenlaufen.</figcaption></figure>
 </div>
 
+<!-- PROJECT-SNAPSHOT:START -->
+<link rel="stylesheet" href="{{ '/assets/styles/project-snapshot.css' | relative_url }}">
+
+<nav class="pj-toc" aria-label="Auf dieser Seite"><span>Auf dieser Seite</span><a href="#overview">Überblick</a><a href="#how-it-works">Funktionsweise</a><a href="#my-contribution">Mein Beitrag</a><a href="#design-at-a-glance">Konstruktionsentscheidungen</a><a href="#full-write-up">Vollständige Beschreibung · 6 min</a></nav>
+
+<div class="snap" id="overview">
+  <p class="snap-h">Projektüberblick</p>
+  <div class="snap-4">
+    <div><h4>Problem</h4><p>Eine flexible CNC-Fertigungszelle vollständig in Software in Betrieb nehmen, ohne physische SPS, Roboter oder AGVs (ORZA-Tech-Challenge).</p></div><div><h4>Meine Rolle</h4><p>Meine Station, die CNC-Fräszelle: das komplette Kontaktplanprogramm, ihr digitaler Zwilling, UR5-Integration, WinCC-HMI, SCADA und CAM.</p></div><div><h4>Ergebnis</h4><p>Vollständige Zyklen inklusive Nacharbeit und Ausschuss; der Demolauf fertigte 11 Teile, alle i. O.</p></div>
+    <div><h4>Werkzeuge</h4><div class="snap-chips"><span>TIA Portal</span><span>S7-1500</span><span>PLCSIM Advanced</span><span>Process Simulate</span><span>UR5 VRC</span><span>Cognex</span><span>WinCC</span><span>SOLIDWORKS CAM</span></div></div>
+  </div>
+  <div class="snap-kpis">
+    <div class="snap-kpi"><b>35</b><span>Schritte in der SPS-Schrittkette, ohne Timer</span></div><div class="snap-kpi"><b>11 / 11</b><span>Teile i. O. im Demolauf</span></div><div class="snap-kpi"><b>≈ 12,8 min</b><span>Bearbeitungszyklus von Teil P2</span></div><div class="snap-kpi"><b>0</b><span>physische Hardware: 100 % virtuell</span></div>
+  </div>
+</div>
+
+## Kreislauf der virtuellen Inbetriebnahme {#how-it-works}
+
+<div class="arch">
+  <div class="arch-col">
+    <h4>Steuerung</h4>
+    <div class="arch-box">Virtuelle S7-1500<small>Kontaktplan in PLCSIM Advanced</small></div>
+    <div class="arch-box">WinCC-HMI<small>Automatik- und Handbetrieb</small></div>
+    <div class="arch-box">Feldsensor<small>Modbus TCP in C#</small></div>
+  </div>
+  <div class="arch-arrow" aria-hidden="true"></div>
+  <div class="arch-core">
+    <b>Zwilling in Process Simulate</b>
+    Jeder Aktor und Sensor<br>auf SPS-E/A abgebildet
+    <div class="arch-box">UR5-Roboter<small>Virtual Robot Controller, digitaler Handshake</small></div>
+    <div class="arch-box">Cognex-Prüfung<small>i. O., Nacharbeit oder Ausschuss</small></div>
+  </div>
+  <div class="arch-arrow" aria-hidden="true"></div>
+  <div class="arch-col">
+    <h4>Anlage &amp; Daten</h4>
+    <div class="arch-box">CNC-Fräsen von Teil P2<small>sechs Werkzeuge, G-Code</small></div>
+    <div class="arch-box">Qualitätsrouting<small>nächstes Förderband per SPS</small></div>
+    <div class="arch-box">SCADA<small>Ausbeute, Ausschuss, Micro-OEE</small></div>
+    <div class="arch-box">Montagestation<small>S7-GET/PUT mit Alarm</small></div>
+  </div>
+</div>
+<p class="arch-note">Signale fließen in beide Richtungen: Der Zwilling meldet jeden Sensor an die SPS zurück, die erst weiterschaltet, wenn die Anlage bestätigt.</p>
+<!-- PROJECT-SNAPSHOT:END -->
+
+## Mein Beitrag — CNC-Fräszelle (Station 3) {#my-contribution}
+
+- <span class="who me">Ich</span> **SPS-Programm (Kern der Challenge):** das vollständige Kontaktplanprogramm in TIA Portal für eine virtuelle S7-1500 in PLCSIM Advanced: Schrittkette mit 35 Schritten, Verriegelungen, Sicherheitsstopp, Handbetrieb, Qualitätsweiche, Rezepte, KPIs und Protokollierung
+- <span class="who me">Ich</span> **Digitaler Zwilling:** meine Zelle in Process Simulate (Lieferantenregal mit Pneumatikzylinder, AGV, zwei Förderbänder, drei UR5-Roboter, CNC-Fräsmaschine und Prüfkamera), jeder Aktor und Sensor auf SPS-E/A abgebildet
+- <span class="who me">Ich</span> **Roboterintegration:** ein UR5 im Modus Virtual Robot Controller mit eigenem PolyScope-Programm, über einen digitalen Handshake mit der SPS synchronisiert
+- <span class="who me">Ich</span> **HMI und SCADA:** die WinCC-Bedienbilder der Zelle und das anlagenweite KPI-Bild
+- <span class="who me">Ich</span> **Bearbeitung:** das SOLIDWORKS-CAM-Modell von Teil P2 und eine satzweise Analyse seines G-Codes
+- <span class="who me">Ich</span> **Kommunikation:** ein Modbus-TCP-Feldsensor in C# und die S7-GET/PUT-Verbindung zur Montagestation, mit Alarm bei Verbindungsabbruch
+- <span class="who me">Ich</span> **Layoutkonzept:** das leiterförmige Layout des Gesamtsystems vorgeschlagen
+
+<span class="who team">Team</span> Das Team hat das vollständige Layout in Process Simulate aufgebaut und die drei PCs über einen Ethernet-Switch integriert.
+
+<div class="oz-grid">
+  <figure class="oz-fig"><img data-zoomable src="{{ 'assets/img/orza-layout-top.jpg' | relative_url }}" alt="Draufsicht auf das Zellenlayout"><figcaption>Draufsicht auf den Linienbetrieb in Process Simulate: Förderbänder, AGV-Fahrweg, CNC-Zellen und Roboter.</figcaption></figure>
+  <figure class="oz-fig"><img data-zoomable src="{{ 'assets/img/orza-cnc-station.jpg' | relative_url }}" alt="CNC-Station mit UR5-Robotern"><figcaption>CNC-Station: Zwei UR5-Roboter be- und entladen die Fräsmaschine und zeigen das Teil der Kamera.</figcaption></figure>
+</div>
+
 <!-- DESIGN-AT-A-GLANCE:START -->
 <style>
   .dag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; margin: 1rem 0 1.25rem; }
@@ -55,7 +116,7 @@ tools: ["TIA Portal", "S7-1500", "WinCC", "Process Simulate", "UR5", "Cognex"]
   details.writeup > summary + * { margin-top: 0.5rem; }
 </style>
 
-## Konstruktion auf einen Blick
+## Konstruktion auf einen Blick {#design-at-a-glance}
 
 <div class="dag-grid">
   <figure class="dag-fig"><img data-zoomable src="{{ 'assets/img/orza-layout-iso.jpg' | relative_url }}" alt="Zellenlayout in Process Simulate" loading="lazy"><figcaption>Zellenlayout in Process Simulate</figcaption></figure>
@@ -75,8 +136,8 @@ tools: ["TIA Portal", "S7-1500", "WinCC", "Process Simulate", "UR5", "Cognex"]
 </table>
 <!-- DESIGN-AT-A-GLANCE:END -->
 
-<details class="writeup" markdown="1" open>
-<summary>Vollständige technische Beschreibung</summary>
+<details class="writeup" id="full-write-up" markdown="1">
+<summary>Vollständige technische Beschreibung lesen <span class="wu-time">≈ 6 min</span></summary>
 
 **Aufgabe**
 
@@ -85,23 +146,6 @@ Einen virtuellen digitalen Zwilling einer flexiblen Fertigungszelle entwerfen, u
 <div class="oz-grid">
   <figure class="oz-fig"><img data-zoomable src="{{ 'assets/img/orza-workflow.png' | relative_url }}" alt="Ablauf der Fertigungszelle"><figcaption>Materialfluss: Lieferant, Transport, CNC-Bearbeitung, Qualitätsprüfung (gut, Nacharbeit oder Ausschuss), Montage und Lager.</figcaption></figure>
   <figure class="oz-fig"><img data-zoomable src="{{ 'assets/img/orza-network.jpg' | relative_url }}" alt="Netzwerkdiagramm der drei Arbeitsplätze"><figcaption>Reales Netzwerk: drei Arbeitsplätze an einem Ethernet-Switch, jeder mit Process Simulate, einem VMware-Tecnomatix-Server, einem Modbus-Sensor und einer PLCSIM-Advanced-Instanz.</figcaption></figure>
-</div>
-
-**Mein Beitrag — CNC-Fräszelle (Station 3)**
-
-- **SPS-Programm (Kern der Challenge):** das vollständige Kontaktplanprogramm in TIA Portal für eine virtuelle S7-1500 in PLCSIM Advanced: Schrittkette mit 35 Schritten, Verriegelungen, Sicherheitsstopp, Handbetrieb, Qualitätsweiche, Rezepte, KPIs und Protokollierung
-- **Digitaler Zwilling:** meine Zelle in Process Simulate (Lieferantenregal mit Pneumatikzylinder, AGV, zwei Förderbänder, drei UR5-Roboter, CNC-Fräsmaschine und Prüfkamera), jeder Aktor und Sensor auf SPS-E/A abgebildet
-- **Roboterintegration:** ein UR5 im Modus Virtual Robot Controller mit eigenem PolyScope-Programm, über einen digitalen Handshake mit der SPS synchronisiert
-- **HMI und SCADA:** die WinCC-Bedienbilder der Zelle und das anlagenweite KPI-Bild
-- **Bearbeitung:** das SOLIDWORKS-CAM-Modell von Teil P2 und eine satzweise Analyse seines G-Codes
-- **Kommunikation:** ein Modbus-TCP-Feldsensor in C# und die S7-GET/PUT-Verbindung zur Montagestation, mit Alarm bei Verbindungsabbruch
-- **Layoutkonzept:** das leiterförmige Layout des Gesamtsystems vorgeschlagen
-
-Das Team hat das vollständige Layout in Process Simulate aufgebaut und die drei PCs über einen Ethernet-Switch integriert.
-
-<div class="oz-grid">
-  <figure class="oz-fig"><img data-zoomable src="{{ 'assets/img/orza-layout-top.jpg' | relative_url }}" alt="Draufsicht auf das Zellenlayout"><figcaption>Draufsicht auf den Linienbetrieb in Process Simulate: Förderbänder, AGV-Fahrweg, CNC-Zellen und Roboter.</figcaption></figure>
-  <figure class="oz-fig"><img data-zoomable src="{{ 'assets/img/orza-cnc-station.jpg' | relative_url }}" alt="CNC-Station mit UR5-Robotern"><figcaption>CNC-Station: Zwei UR5-Roboter be- und entladen die Fräsmaschine und zeigen das Teil der Kamera.</figcaption></figure>
 </div>
 
 **SPS-Programm**
@@ -215,6 +259,9 @@ Eine vollständige Prüfung, eigenständig an einem reflektierenden Antistatikbe
 
 **Stack:** Tecnomatix Process Simulate · TIA Portal, S7-1500, PLCSIM Advanced, Kontaktplan · WinCC Runtime Advanced · URSim / PolyScope (UR5 VRC), physischer UR5e · S7 GET/PUT, Modbus TCP · C# (Modbus-Simulator) · SOLIDWORKS CAM (Fräsen und Drehen), G-Code (G71/G72, G82/G83, G41/G43, G96/G97) · Cognex In-Sight (PatMax RedLine, FindCircle, Caliper, ReadIDMax, OCRMax)
 
-<div class="back-to-projects" style="margin: 3rem 0 1rem; text-align: center">
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/de/projects/#academic' | relative_url }}">← Zurück zu den Projekten</a>
-</div>
+<nav class="pj-next" aria-label="Alle Projekte">
+  <a class="pj-p" href="{{ '/de/projects/mit-nano-fabrication/' | relative_url }}"><small>← Zurück</small>MIT.nano-Mikrofertigung</a>
+  <a class="pj-all" href="{{ '/de/projects/#academic' | relative_url }}">Alle Projekte</a>
+  <a class="pj-n" href="{{ '/de/projects/scara-robot/' | relative_url }}"><small>Weiter →</small>SCARA-Pick-and-Place-Roboter</a>
+</nav>
+<script src="{{ '/assets/js/project-nav.js' | relative_url }}" defer></script>
