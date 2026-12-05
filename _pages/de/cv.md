@@ -62,18 +62,52 @@ toc:
   .cv-bar i { display: block; height: 100%; background: var(--global-theme-color); border-radius: 999px; }
   @media (max-width: 760px) { .cv-lang { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 760px) { .cv-top, .cv-proj, .cv-skills, .cv-two { grid-template-columns: minmax(0, 1fr); } .cv-card > .cv-head { flex-wrap: wrap; } }
+  .cv-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .8rem 0 0; }
+  .cv-chips span { font-size: .8rem; font-weight: 600; padding: .2rem .7rem; border-radius: 999px; border: 1px solid rgba(128,128,128,.4); }
+  .cv-chips span.hi { border-color: var(--global-theme-color); color: var(--global-theme-color); }
+  .cv-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; margin: 0 0 1.5rem; }
+  .cv-kpi { border: 1px solid rgba(128,128,128,.3); border-radius: 12px; padding: .75rem .9rem; }
+  .cv-kpi b { display: block; font-size: 1.5rem; line-height: 1.1; color: var(--global-theme-color); }
+  .cv-kpi span { font-size: .8rem; line-height: 1.35; opacity: .85; }
+  .cv-steps { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; margin: .7rem 0 .2rem; font-size: .8rem; }
+  .cv-steps span { padding: .2rem .6rem; border-radius: 6px; background: rgba(128,128,128,.1); }
+  .cv-steps span b { color: var(--global-theme-color); margin-right: .25rem; font-family: "Roboto Mono", ui-monospace, monospace; font-weight: 600; }
+  .cv-steps span.now { background: var(--global-theme-color); color: var(--global-bg-color); }
+  .cv-steps span.now b { color: inherit; }
+  .cv-steps i { opacity: .5; font-style: normal; }
+  .cv-card details { margin: .2rem 0 .6rem; font-size: .93rem; }
+  .cv-card details summary { cursor: pointer; font-weight: 600; color: var(--global-theme-color); }
+  .cv-pub { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 1.1rem; padding: 1rem 1.1rem; margin-bottom: 1rem; align-items: start; }
+  .cv-pub img { width: 100%; height: auto; border-radius: 8px; border: 1px solid rgba(128,128,128,.3); }
+  .cv-pub .cv-what { color: var(--global-theme-color); font-size: 1.02rem; line-height: 1.35; }
+  .cv-pub .cv-auth { font-size: .9rem; margin: .3rem 0 .15rem; }
+  .cv-pub .pc-btns { margin-top: .6rem; }
+  .cv-pub .pc-btn { font-size: .85rem; padding: .35rem .8rem; }
+  .cv-pub-sub { font-size: .9rem; margin: .2rem 0 1rem; opacity: .85; }
+  .cv-lead { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .cv-lead .pc-card { padding: .85rem 1rem; }
+  .cv-lead .cv-what { color: var(--global-theme-color); font-size: .95rem; }
+  .cv-lead p { font-size: .88rem; margin: .3rem 0 0; }
+  @media (max-width: 760px) { .cv-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cv-pub, .cv-lead { grid-template-columns: minmax(0, 1fr); } .cv-pub img { max-width: 220px; } }
 </style>
 <div class="cv-top">
   <div>
     <p class="cv-name">Lebenslauf</p>
     <p class="cv-label">Studentin der Elektrotechnik &amp; Mechatronik — Embedded Systems, Elektronik, Regelung &amp; Automatisierung</p>
-    <p class="cv-summary">Mechatronik-Studentin im DHIK-Doppelabschluss zwischen dem Tecnológico de Monterrey (Mexiko) und der Hochschule Zittau/Görlitz (Deutschland) mit Vertiefung Elektrotechnik. Erfahrung in Embedded Systems (Platinenentwurf, ESP32/FreeRTOS-Firmware, CAN/SPI/I2C/UART), modellbasierter Regelung (MATLAB/Simulink/Simscape, PID) und industrieller Automatisierung (Siemens TIA Portal, Allen-Bradley, digitale Zwillinge mit Process Simulate und Cobots von Universal Robots) sowie im Testen und Charakterisieren elektronischer Hardware im Labor. Verfügbar für Praktika und Bachelorarbeiten in Deutschland ab März 2027 (Vollzeit, bis zu 6 Monate).</p>
+    <p class="cv-summary">Mechatronik-Studentin im DHIK-Doppelabschluss (Tecnológico de Monterrey × Hochschule Zittau/Görlitz) mit Schwerpunkt Embedded Systems, Platinenentwurf, Regelung und Automatisierung. Ich baue Hardware, die sich in der Praxis bewährt: Telemetrie für den Shell Eco-marathon, Bauelemente im Reinraum des MIT.nano und eine CNC-Zelle als digitaler Zwilling.</p>
+    <div class="cv-chips"><span><i class="fa-solid fa-location-dot"></i> Zittau, Deutschland</span><span class="hi"><i class="fa-regular fa-calendar"></i> Verfügbar ab Feb./März 2027</span><span>Praktikum</span><span>Werkstudentin</span><span>Bachelorarbeit</span><span>Vollzeit, bis zu 6 Monate</span></div>
   </div>
   <div class="cv-dl">
     <p><strong>Vollständiger Lebenslauf (PDF)</strong><br><span style="opacity:.8">Verfügbar ab Februar/März 2027</span></p>
     <a class="pc-btn primary" href="{{ '/assets/pdf/CV_Paulina_DE.pdf' | relative_url }}?v=20261109" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i> Lebenslauf (Deutsch)</a>
     <a class="pc-btn" href="{{ '/assets/pdf/CV_Paulina_EN.pdf' | relative_url }}?v=20261109" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i> CV (English)</a>
   </div>
+</div>
+<div class="cv-kpis">
+  <div class="cv-kpi"><b>2×</b><span>Shell Eco-marathon Data &amp; Telemetry Award (1. Platz 2025, 2. Platz 2026)</span></div>
+  <div class="cv-kpi"><b>IEEE</b><span>Fachartikel bei SAIBOT 2026, vorgestellt im Nov. 2026</span></div>
+  <div class="cv-kpi"><b>MIT.nano</b><span>Intensivkurs Halbleiterfertigung, Okt. 2025</span></div>
+  <div class="cv-kpi"><b>14</b><span>technische Zertifikate (Siemens, SOLIDWORKS, MathWorks…)</span></div>
 </div>
 <h2 class="pc-h cv-h"><i class="fa-solid fa-graduation-cap"></i> Studium</h2>
 <div class="cv-tl">
@@ -93,8 +127,10 @@ toc:
 <h2 class="pc-h cv-h"><i class="fa-solid fa-briefcase"></i> Praktische Erfahrung</h2>
 <div class="pc-card cv-card">
   <div class="cv-head"><div><div class="cv-what"><a href="{{ '/de/projects/ecovolt-telemetry/#my-contribution' | relative_url }}">Teamkapitänin, Leiterin Elektronik &amp; Mentorin</a></div><div class="cv-where">Elektro-Rennteam EcoVolt CCM (Shell Eco-marathon) · Mexiko-Stadt, Mexiko</div></div><div class="cv-when">08/2023 – 08/2026</div></div>
+  <div class="cv-steps"><span><b>2023</b>Mitglied Elektronik &amp; Design</span><i>→</i><span><b>2024</b>Co-Leiterin Elektronik</span><i>→</i><span><b>2025</b>Teamkapitänin</span><i>→</i><span class="now"><b>2026</b>Mentorin</span></div>
   <p style="margin:.4rem 0 0;font-size:.93rem">Leitung und Betreuung eines interdisziplinären Teams mit über 30 Mitgliedern in Mechanik, Elektrik, Telemetrie und Datenanalyse für den Shell Eco-marathon Americas, Brazil und United States 2025–2026, mit einem energieeffizienten Elektrofahrzeug, das ca. 200 km/kWh bei ca. 28 km/h erreichte.</p>
-  <ul><li>Telemetrie-Platinen in Altium Designer entwickelt (Schaltplan, Layout, Stückliste) — die Platine Brazil 2025, Hauptbeitrag zu US 2026 und Mitentwicklung von Brazil 2026 — und am Fahrzeug in Betrieb genommen und debuggt</li><li>Den eigenen Motorcontroller über CAN (inkl. Transceiver-Schaltung) an das Telemetriesystem angebunden und ESP32-Firmware in C++ mit SPI-, I2C-, UART- und SD-Treibern geschrieben, die Strom, Spannung und GPS-Position in Echtzeit aufzeichnet</li><li>Einen bidirektionalen Shunt-Stromsensor mit INA240 vom selbst geätzten Prototyp zur gefertigten Platine entwickelt, mit Oszilloskop und Multimeter verifiziert</li><li>Messungen am BLDC-Antrieb durchgeführt und an den Übertragungsfunktionen seiner Strom- und Drehzahlregelkreise in MATLAB/Simulink mitgearbeitet</li><li>Transistoren sowie Z-, Schottky- und Gleichrichterdioden im Labor charakterisiert, um die Bauteile eines Superkondensator-Energiespeichers auszuwählen</li><li>Im Team einen HiL-Prüfstand in Python aufgebaut (realer Fahrmotor und Fahrsimulator), der mit Messdaten zeigt, dass konstantes Gasgeben effizienter ist als Pulse-and-Glide</li><li>Cockpit-Layout und Sitzposition mit einer RULA-Ergonomieanalyse validiert (virtuelles Menschmodell in Tecnomatix Process Simulate), als Beitrag zum Vehicle Design Award 2026</li><li>Ein QR-Inventarsystem für Werkzeug und Schutzausrüstung vorgeschlagen und die erste Version in Python/OpenCV programmiert (QR-Erzeugung, automatische Erkennung, Scan-Protokoll), um Material bei Wettbewerben zu verfolgen</li></ul>
+  <ul><li>Telemetrie-Platinen in Altium Designer entwickelt (Schaltplan, Layout, Stückliste) — die Platine Brazil 2025, Hauptbeitrag zu US 2026 und Mitentwicklung von Brazil 2026 — und am Fahrzeug in Betrieb genommen und debuggt</li><li>Einen bidirektionalen Shunt-Stromsensor mit INA240 vom selbst geätzten Prototyp zur gefertigten Platine entwickelt, mit Oszilloskop und Multimeter verifiziert</li><li>Den eigenen Motorcontroller über CAN (inkl. Transceiver-Schaltung) an das Telemetriesystem angebunden und die ESP32-Firmware in C++ mit SPI-, I2C-, UART- und SD-Treibern mitentwickelt, die Strom, Spannung und GPS-Position in Echtzeit aufzeichnet</li><li>Im Team einen HiL-Prüfstand in Python aufgebaut (realer Fahrmotor und Fahrsimulator), der mit Messdaten zeigt, dass konstantes Gasgeben effizienter ist als Pulse-and-Glide</li></ul>
+  <details><summary>4 weitere anzeigen</summary><ul><li>Messungen am BLDC-Antrieb durchgeführt und an den Übertragungsfunktionen seiner Strom- und Drehzahlregelkreise in MATLAB/Simulink mitgearbeitet</li><li>Transistoren sowie Z-, Schottky- und Gleichrichterdioden im Labor charakterisiert, um die Bauteile eines Superkondensator-Energiespeichers auszuwählen</li><li>Cockpit-Layout und Sitzposition mit einer RULA-Ergonomieanalyse validiert (virtuelles Menschmodell in Tecnomatix Process Simulate), als Beitrag zum Vehicle Design Award 2026</li><li>Ein QR-Inventarsystem für Werkzeug und Schutzausrüstung vorgeschlagen und die erste Version in Python/OpenCV programmiert (QR-Erzeugung, automatische Erkennung, Scan-Protokoll), um Material bei Wettbewerben zu verfolgen</li></ul></details>
   <a class="pc-btn" href="{{ '/projects/ecovolt-telemetry/#my-contribution' | relative_url }}"><i class="fa-solid fa-arrow-right"></i> Zum Projekt</a>
 </div>
 <div class="pc-card cv-card">
@@ -102,6 +138,22 @@ toc:
   <ul><li>Praktische Fertigung von Bauelementen (Halbleiter, Solarzellen, Mikrofluidik) mit Dünnschichtabscheidung (PECVD/PVD) und chemischem Ätzen</li><li>Fotolithografie- und Charakterisierungsprozesse in Reinräumen der Klassen 100/1K/10K unter strengen Sicherheitsprotokollen durchgeführt</li><li>Die gefertigten Bauelemente charakterisiert: IV-Kennlinie der Solarzelle, Kraft-Weg-Test des MEMS-Biegebalkens und Strömungstests des Mikrofluidikmischers</li></ul>
   <a class="pc-btn" href="{{ '/projects/mit-nano-fabrication/' | relative_url }}"><i class="fa-solid fa-arrow-right"></i> Zum Projekt</a>
 </div>
+<h2 class="pc-h cv-h"><i class="fa-solid fa-file-lines"></i> <a href="{{ '/de/publications/' | relative_url }}">Publikationen <span class="cv-h-arrow">→</span></a></h2>
+<div class="pc-card cv-pub">
+  <img data-zoomable src="{{ 'assets/img/paper-cover.jpg' | relative_url }}" alt="Autoren des SAIBOT-2026-Fachartikels mit dem EcoVolt-Fahrzeug">
+  <div>
+    <span class="pc-badge">IEEE SAIBOT 2026 · Vorgestellt</span>
+    <div class="cv-what" style="margin-top:.45rem">Real-Time Telemetry and Computational Intelligence Pipeline for Energy-Efficient Driving of an Electric Eco-Marathon Vehicle</div>
+    <div class="cv-auth"><strong>P. L. Ruíz-Servín</strong>, J. D. González-Fernández, A. Flores-Mendoza, J. Izquierdo-Reyes</div>
+    <div class="cv-where">IEEE Latin American School on Computational Intelligence and Robotics · 25.–27. Nov. 2026 · Jiutepec, Morelos, Mexiko</div>
+    <div class="pc-btns">
+      <a class="pc-btn primary" href="{{ '/de/publications/' | relative_url }}"><i class="fa-solid fa-arrow-right"></i> Zum Fachartikel</a>
+      <a class="pc-btn" href="{{ '/assets/img/cert-saibot-2026.jpg' | relative_url }}" target="_blank" rel="noopener"><i class="fa-solid fa-award"></i> Zertifikat</a>
+      <a class="pc-btn" href="{{ '/de/projects/ecovolt-telemetry/' | relative_url }}"><i class="fa-solid fa-car"></i> Zugehöriges Projekt</a>
+    </div>
+  </div>
+</div>
+<p class="cv-pub-sub"><strong>Technischer Bericht:</strong> Micro/Nanofabrication Processing Technology, MIT.nano, Okt. 2025 (Mitautorin) · <a href="{{ '/de/projects/mit-nano-fabrication/' | relative_url }}">Zum Projekt →</a></p>
 <h2 class="pc-h cv-h"><i class="fa-solid fa-diagram-project"></i> Projekte</h2>
 <div class="cv-proj">
   <div class="pc-card cv-card">
@@ -128,6 +180,12 @@ toc:
     <ul><li>Die vollständige SolidWorks-Baugruppe erstellt; Bewegungsstudien in NX und statische Studien in SolidWorks durchgeführt (max. Durchbiegung des Arms 0,28 mm); die Kippkurvenscheibe konstruiert und 3D-gedruckt (≥30° Kippwinkel bei ≥25° gefordert)</li><li>Eine Platine zur Signalaufbereitung der Wägezelle ohne HX711 entworfen (Wheatstone-Brücke, OPV-Stufen, RC-Tiefpass), die 0–5 kg linear auf 0–3 V für den ESP32-ADC abbildet</li><li>Motorkupplung und Pleuel aus Aluminium gedreht und gefräst; Rahmen mit <strong>über 100 kg</strong> belastet, in der Abschlussvorführung 7 kg getragen (5 kg gefordert)</li></ul>
     <a class="pc-btn" href="{{ '/projects/agv-platform/' | relative_url }}"><i class="fa-solid fa-arrow-right"></i> Zum Projekt</a>
   </div>
+</div>
+<h2 class="pc-h cv-h"><i class="fa-solid fa-people-group"></i> <a href="{{ '/de/achievements/' | relative_url }}#leadership">Führung &amp; Engagement <span class="cv-h-arrow">→</span></a></h2>
+<div class="cv-lead">
+  <div class="pc-card"><div class="cv-when">Jun. 2024 – Jun. 2026</div><div class="cv-what">Peer Mentor</div><div class="cv-where">Tecnológico de Monterrey</div><p>Begleitung von Studierenden im ersten Jahr beim Einstieg ins Campusleben und ins Tec21-Modell; 96-stündiges Programm Mentoría entre Pares.</p></div>
+  <div class="pc-card"><div class="cv-when">Apr. 2025 – Mai 2026</div><div class="cv-what">Vizepräsidentin Finanzen</div><div class="cv-where">SAIMT, Fachschaft Mechatronik</div><p>Sponsoren gewonnen und das Budget der Integrationsveranstaltungen für das 1. bis 7. Semester verwaltet.</p></div>
+  <div class="pc-card"><div class="cv-when">Feb. 2026</div><div class="cv-what">Podiumsteilnehmerin, Frauen &amp; Mädchen in der Wissenschaft</div><div class="cv-where">Ingenia, Tecnológico de Monterrey</div><p>Rednerin im Panel der STEM-Studentinnen zum Internationalen Tag der Frauen und Mädchen in der Wissenschaft.</p></div>
 </div>
 <h2 class="pc-h cv-h"><i class="fa-solid fa-screwdriver-wrench"></i> Kenntnisse</h2>
 <div class="cv-skills">
