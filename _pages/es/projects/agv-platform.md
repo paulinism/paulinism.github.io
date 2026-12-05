@@ -42,6 +42,45 @@ tools: ["SolidWorks", "NX", "Impresión 3D", "Maquinado", "Celda de carga"]
   <figure class="agv-fig"><img data-zoomable src="{{ 'assets/img/agv-final-build.jpg' | relative_url }}" alt="Mesa final con báscula de celda de carga y electrónica sobre la charola"><figcaption>Versión final: báscula con celda de carga y electrónica sobre la charola, base soldada.</figcaption></figure>
 </div>
 
+<!-- PROJECT-SNAPSHOT:START -->
+<link rel="stylesheet" href="{{ '/assets/styles/project-snapshot.css' | relative_url }}">
+
+<nav class="pj-toc" aria-label="En esta página"><span>En esta página</span><a href="#overview">Resumen</a><a href="#how-it-works">Cómo funciona</a><a href="#my-contribution">Mi aporte</a><a href="#design-at-a-glance">Decisiones de diseño</a><a href="#full-write-up">Descripción completa · 4 min</a></nav>
+
+<div class="snap" id="overview">
+  <p class="snap-h">Resumen del proyecto</p>
+  <div class="snap-4">
+    <div><h4>Problema</h4><p>Subir, pesar y descargar una carga de 1–5 kg transportada por un AGV seguidor de línea, con al menos 25° de inclinación y sin un HX711 comercial.</p></div><div><h4>Mi rol</h4><p>Diseño mecánico y la placa de la celda de carga con el equipo de cinco, más soldadura MIG; el maquinado en torno y fresa de las piezas de aluminio lo hice yo.</p></div><div><h4>Resultado</h4><p>Estructura probada con más de 100 kg; cargó 7 kg en la demo final, 40 % más de lo requerido.</p></div>
+    <div><h4>Herramientas</h4><div class="snap-chips"><span>SolidWorks</span><span>Siemens NX</span><span>ESP32</span><span>Amplificadores operacionales</span><span>Torno y fresa</span><span>Impresión 3D</span></div></div>
+  </div>
+  <div class="snap-kpis">
+    <div class="snap-kpi"><b>&gt; 100 kg</b><span>prueba de carga de la estructura</span></div><div class="snap-kpi"><b>7 kg</b><span>de carga vs 5 kg requeridos</span></div><div class="snap-kpi"><b>≥ 30°</b><span>de inclinación diseñada vs 25° requeridos</span></div><div class="snap-kpi"><b>0.28 mm</b><span>deflexión máx. del brazo (estudio estático)</span></div>
+  </div>
+</div>
+
+## Cadena de medición de la celda de carga {#how-it-works}
+
+<div class="flow-row"><div class="flow"><div class="flow-step">Celda de carga<small>puente de Wheatstone, milivolts</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Amplificador diferencial</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Amplificador no inversor</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Filtro RC pasa bajas</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step end">ADC del ESP32<small>0–5 kg → 0–3 V, lineal</small></div></div></div>
+<p class="arch-note">Hecha sin HX711: nuestra placa de amplificación lleva la señal del puente al rango de 3.3 V del ADC.</p>
+<!-- PROJECT-SNAPSHOT:END -->
+
+## Mi aporte {#my-contribution}
+
+- <span class="who shared">Compartido</span> **Diseño mecánico y fabricación:** el ensamble de la mesa; remodelé, validé e imprimí en 3D la leva de inclinación; hice estudios de movimiento del mecanismo; soldadura MIG
+- <span class="who shared">Compartido</span> **Electrónica:** la placa de medición de la celda de carga en placa fenólica (puente de Wheatstone → amplificadores → filtro pasa bajas → ADC)
+- <span class="who me">Yo</span> **Embebidos:** propuse repartir el control entre tres ESP32; programé la pantalla LCD de 16×2; puse en marcha el accionamiento a pasos de la elevación
+- <span class="who me">Yo</span> **Manufactura:** torneé y fresé el acoplamiento del motor y la biela de aluminio
+
+<div class="agv-grid">
+  <figure class="agv-fig photo tall"><img data-zoomable src="{{ 'assets/img/agv-lathe-2.jpg' | relative_url }}" alt="Paulina trabajando en el torno"><figcaption>Torneando una pieza, con el lector digital del torno.</figcaption></figure>
+  <figure class="agv-fig clip tall">
+    <video src="{{ 'assets/img/agv-coupler.mp4' | relative_url }}" autoplay loop muted playsinline controls></video>
+    <figcaption>Acoplamiento de aluminio maquinado, montado en el motor NEMA 17 de la elevación.</figcaption>
+  </figure>
+</div>
+
+<span class="who team">Equipo</span> Mis compañeros se encargaron del firmware de control del AGV y de la mesa, la calibración de la báscula y la soldadura de la base.
+
 <!-- DESIGN-AT-A-GLANCE:START -->
 <style>
   .dag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; margin: 1rem 0 1.25rem; }
@@ -56,7 +95,7 @@ tools: ["SolidWorks", "NX", "Impresión 3D", "Maquinado", "Celda de carga"]
   details.writeup > summary + * { margin-top: 0.5rem; }
 </style>
 
-## El diseño de un vistazo
+## El diseño de un vistazo {#design-at-a-glance}
 
 <div class="dag-grid">
   <figure class="dag-fig"><img data-zoomable src="{{ 'assets/img/agv-loadcell-circuit.png' | relative_url }}" alt="Circuito amplificador de la celda de carga" loading="lazy"><figcaption>Circuito amplificador de la celda de carga</figcaption></figure>
@@ -76,29 +115,12 @@ tools: ["SolidWorks", "NX", "Impresión 3D", "Maquinado", "Celda de carga"]
 </table>
 <!-- DESIGN-AT-A-GLANCE:END -->
 
-<details class="writeup" markdown="1" open>
-<summary>Descripción técnica completa</summary>
+<details class="writeup" id="full-write-up" markdown="1">
+<summary>Leer la descripción técnica completa <span class="wu-time">≈ 4 min</span></summary>
 
 **Reto**
 
 Construir una mesa de tijera que eleve, pese y descargue una carga de 1–5 kg, transportada entre estaciones por un AGV seguidor de línea. Dos restricciones definieron el diseño: la inclinación de descarga debía llegar a ≥25° y la celda de carga debía leerse sin un acondicionador comercial (no se permitía el HX711).
-
-**Mi aporte**
-
-- **Diseño mecánico:** hice el ensamble completo de la mesa; remodelé, validé e imprimí en 3D la leva de volteo; realicé los estudios de movimiento del mecanismo
-- **Electrónica:** hice el PCB de la cadena de medición de la celda de carga (puente de Wheatstone → amplificadores → filtro pasa bajas → ADC)
-- **Embebidos:** propuse repartir el control entre tres ESP32; programé la pantalla LCD de 16×2; puse en marcha el accionamiento a pasos de la elevación
-- **Manufactura:** torneé y fresé el acoplamiento del motor y la biela de aluminio
-
-<div class="agv-grid">
-  <figure class="agv-fig photo tall"><img data-zoomable src="{{ 'assets/img/agv-lathe-2.jpg' | relative_url }}" alt="Paulina trabajando en el torno"><figcaption>Torneando una pieza, con el lector digital del torno.</figcaption></figure>
-  <figure class="agv-fig clip tall">
-    <video src="{{ 'assets/img/agv-coupler.mp4' | relative_url }}" autoplay loop muted playsinline controls></video>
-    <figcaption>Acoplamiento de aluminio maquinado, montado en el motor NEMA 17 de la elevación.</figcaption>
-  </figure>
-</div>
-
-Mis compañeros se encargaron del firmware de control del AGV y de la mesa, la calibración de la báscula y la soldadura de la base.
 
 **Diseño y simulación**
 
@@ -178,6 +200,9 @@ El circuito de acondicionamiento de la celda de carga (amplificador diferencial,
 **Resultado:** mesa de tijera funcional, 40 × 30 × 76 cm, base probada con >100 kg.
 **Stack:** SolidWorks, Siemens NX, ESP32/ESP-IDF, acondicionamiento con amplificadores operacionales, PCB propio, impresión FDM, torno/fresadora
 
-<div class="back-to-projects" style="margin: 3rem 0 1rem; text-align: center">
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/es/projects/#academic' | relative_url }}">← Volver a proyectos</a>
-</div>
+<nav class="pj-next" aria-label="Todos los proyectos">
+  <a class="pj-p" href="{{ '/es/projects/endress-viscosity/' | relative_url }}"><small>← Anterior</small>Estación de viscosidad Endress+Hauser</a>
+  <a class="pj-all" href="{{ '/es/projects/#academic' | relative_url }}">Todos los proyectos</a>
+  <a class="pj-n" href="{{ '/es/projects/ecovolt-telemetry/' | relative_url }}"><small>Siguiente →</small>Sistema de telemetría EcoVolt</a>
+</nav>
+<script src="{{ '/assets/js/project-nav.js' | relative_url }}" defer></script>

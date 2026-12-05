@@ -38,6 +38,37 @@ tools: ["Fotolitografía", "PECVD/PVD", "Grabado", "MEMS"]
   <figure class="mit-fig"><img data-zoomable src="{{ 'assets/img/mit-group-cleanroom.jpg' | relative_url }}" alt="La generación con trajes de cuarto limpio"><figcaption>La generación con trajes de cuarto limpio antes de entrar al laboratorio.</figcaption></figure>
 </div>
 
+<!-- PROJECT-SNAPSHOT:START -->
+<link rel="stylesheet" href="{{ '/assets/styles/project-snapshot.css' | relative_url }}">
+
+<nav class="pj-toc" aria-label="En esta página"><span>En esta página</span><a href="#overview">Resumen</a><a href="#how-it-works">Cómo funciona</a><a href="#my-contribution">Mi aporte</a><a href="#design-at-a-glance">Decisiones de diseño</a><a href="#full-write-up">Descripción completa · 4 min</a></nav>
+
+<div class="snap" id="overview">
+  <p class="snap-h">Resumen del proyecto</p>
+  <div class="snap-4">
+    <div><h4>Problema</h4><p>Llevar tres dispositivos por el ciclo completo de microfabricación en una semana, en cuartos limpios clase 100/1K/10K.</p></div><div><h4>Mi rol</h4><p>Fabricación y caracterización de los tres dispositivos en un equipo de dos; coautora del informe técnico.</p></div><div><h4>Resultado</h4><p>Celda solar con eficiencia de 15.87 %, vigas MEMS que resistieron una carga de 4 mg y un mezclador microfluídico funcional.</p></div>
+    <div><h4>Herramientas</h4><div class="snap-chips"><span>Fotolitografía</span><span>LPCVD / PECVD</span><span>Sputtering</span><span>RIE</span><span>Grabado con KOH</span><span>Elipsometría</span><span>Curva IV</span></div></div>
+  </div>
+  <div class="snap-kpis">
+    <div class="snap-kpi"><b>15.87 %</b><span>eficiencia de conversión de la celda solar</span></div><div class="snap-kpi"><b>0.60 V</b><span>voltaje de circuito abierto</span></div><div class="snap-kpi"><b>3</b><span>dispositivos funcionales</span></div><div class="snap-kpi"><b>1 semana</b><span>de la oblea virgen a la prueba</span></div>
+  </div>
+</div>
+
+## Flujo de proceso {#how-it-works}
+
+<div class="flow-row"><h4>Celda solar</h4><div class="flow"><div class="flow-step">Recubrimiento de SiN<small>80 vs 100 nm</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Fotolitografía + RIE<small>contactos frontales</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Sputtering de Ti/Al</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Corte</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step end">IV bajo iluminación<small>eficiencia 15.87 %</small></div></div></div>
+<div class="flow-row"><h4>Cantilevers MEMS</h4><div class="flow"><div class="flow-step">Limpieza RCA</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">SiN de bajo esfuerzo<small>~1.2 µm</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Exposición<small>~130 mJ/cm²</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Grabado con SF₆</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Liberación con KOH</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step end">Prueba de fuerza<small>carga de 4 mg</small></div></div></div>
+<div class="flow-row"><h4>Mezclador microfluídico</h4><div class="flow"><div class="flow-step">Molde maestro de SU-8</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Moldeo en PDMS</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Unión a vidrio por plasma</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step end">Prueba de flujo con partículas trazadoras</div></div></div>
+<p class="arch-note">Cada paso se revisó a microescala antes de pasar al siguiente.</p>
+<!-- PROJECT-SNAPSHOT:END -->
+
+## Mi aporte {#my-contribution}
+
+- <span class="who shared">Compartido</span> **Fabricación:** realicé los pasos de depósito de películas delgadas, fotolitografía y grabado húmedo y seco en los tres módulos, en un equipo de dos personas
+- <span class="who me">Yo</span> **Validación física y caracterización de todos los dispositivos:** medí el espesor del recubrimiento por elipsometría, obtuve la curva IV de la celda solar con un simulador solar, probé las vigas MEMS en fuerza–desplazamiento e hice pruebas de flujo con partículas trazadoras en el mezclador microfluídico (detalles en cada módulo)
+- <span class="who me">Yo</span> **Seguridad:** trabajé con equipo de protección completo de cuarto limpio en los pasos con KOH y otros químicos peligrosos
+- <span class="who shared">Compartido</span> **Informe:** coescribí el informe técnico bajo la supervisión del Dr. Javier Izquierdo Reyes y el Dr. Arnoldo Salazar Soto
+
 <!-- DESIGN-AT-A-GLANCE:START -->
 <style>
   .dag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; margin: 1rem 0 1.25rem; }
@@ -52,7 +83,7 @@ tools: ["Fotolitografía", "PECVD/PVD", "Grabado", "MEMS"]
   details.writeup > summary + * { margin-top: 0.5rem; }
 </style>
 
-## El diseño de un vistazo
+## El diseño de un vistazo {#design-at-a-glance}
 
 <div class="dag-grid">
   <figure class="dag-fig"><img data-zoomable src="{{ 'assets/img/mit-solar-cell-probe.jpg' | relative_url }}" alt="Celda solar bajo la punta de medición" loading="lazy"><figcaption>Celda solar bajo la punta de medición</figcaption></figure>
@@ -71,19 +102,12 @@ tools: ["Fotolitografía", "PECVD/PVD", "Grabado", "MEMS"]
 </table>
 <!-- DESIGN-AT-A-GLANCE:END -->
 
-<details class="writeup" markdown="1" open>
-<summary>Descripción técnica completa</summary>
+<details class="writeup" id="full-write-up" markdown="1">
+<summary>Leer la descripción técnica completa <span class="wu-time">≈ 4 min</span></summary>
 
 **Reto**
 
 Llevar tres dispositivos por el ciclo completo de microfabricación en una semana: depósito de películas delgadas, transferencia de patrones, grabado y liberación, empaquetado y pruebas funcionales. Cada módulo requería elegir parámetros de proceso (receta, energía de exposición, espesor de película) y verificar el resultado a microescala antes de pasar al siguiente paso.
-
-**Mi aporte**
-
-- **Fabricación:** realicé los pasos de depósito de películas delgadas, fotolitografía y grabado húmedo y seco en los tres módulos, en un equipo de dos personas
-- **Validación física y caracterización de todos los dispositivos:** medí el espesor del recubrimiento por elipsometría, obtuve la curva IV de la celda solar con un simulador solar, probé las vigas MEMS en fuerza–desplazamiento e hice pruebas de flujo con partículas trazadoras en el mezclador microfluídico (detalles en cada módulo)
-- **Seguridad:** trabajé con equipo de protección completo de cuarto limpio en los pasos con KOH y otros químicos peligrosos
-- **Informe:** coescribí el informe técnico bajo la supervisión del Dr. Javier Izquierdo Reyes y el Dr. Arnoldo Salazar Soto
 
 **En el cuarto limpio**
 
@@ -167,6 +191,9 @@ _Lo que demostró._
 **Contexto:** MIT.nano, Cambridge, EE. UU. — curso intensivo de una semana en cuarto limpio, fabricación de semiconductores (oct. 2025).
 **Stack:** LPCVD/PECVD, fotolitografía, RIE/grabado húmedo con KOH, litografía suave con PDMS, protocolos de cuarto limpio (Clase 100/1K/10K)
 
-<div class="back-to-projects" style="margin: 3rem 0 1rem; text-align: center">
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/es/projects/#extracurricular' | relative_url }}">← Volver a proyectos</a>
-</div>
+<nav class="pj-next" aria-label="Todos los proyectos">
+  <a class="pj-p" href="{{ '/es/projects/ecovolt-inventory/' | relative_url }}"><small>← Anterior</small>Sistema de inventario EcoVolt</a>
+  <a class="pj-all" href="{{ '/es/projects/#academic' | relative_url }}">Todos los proyectos</a>
+  <a class="pj-n" href="{{ '/es/projects/orza-digital-twin/' | relative_url }}"><small>Siguiente →</small>Gemelo digital ORZA Tech</a>
+</nav>
+<script src="{{ '/assets/js/project-nav.js' | relative_url }}" defer></script>

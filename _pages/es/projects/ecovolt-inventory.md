@@ -38,6 +38,37 @@ hide_from_grid: true
   <figure class="inv-fig"><video src="{{ 'assets/img/inv-web-dashboard.mp4' | relative_url }}" poster="{{ 'assets/img/inv-web-dashboard-poster.jpg' | relative_url }}" autoplay muted loop playsinline></video><figcaption>Dashboard del inventario: totales, resumen de estados, artículos que requieren atención y el flujo de exportación a Excel.</figcaption></figure>
 </div>
 
+<!-- PROJECT-SNAPSHOT:START -->
+<link rel="stylesheet" href="{{ '/assets/styles/project-snapshot.css' | relative_url }}">
+
+<nav class="pj-toc" aria-label="En esta página"><span>En esta página</span><a href="#overview">Resumen</a><a href="#how-it-works">Cómo funciona</a><a href="#my-contribution">Mi aporte</a><a href="#design-at-a-glance">Decisiones de diseño</a><a href="#full-write-up">Descripción completa · 5 min</a></nav>
+
+<div class="snap" id="overview">
+  <p class="snap-h">Resumen del proyecto</p>
+  <div class="snap-4">
+    <div><h4>Problema</h4><p>Pasar aduana y controlar decenas de herramientas, equipo de protección y componentes cuando el equipo viaja a competencias internacionales.</p></div><div><h4>Mi rol</h4><p>Propuse el sistema; hice el modelo de datos, el registro en Excel, el piloto en Python/OpenCV y el generador de etiquetas QR; la plataforma web con el equipo.</p></div><div><h4>Resultado</h4><p>En uso en Shell Eco-marathon Brazil 2026: Excel listo para aduana en un clic y lista de préstamos cerrada en minutos.</p></div>
+    <div><h4>Herramientas</h4><div class="snap-chips"><span>Python</span><span>OpenCV</span><span>Excel</span><span>TypeScript</span><span>Códigos QR</span></div></div>
+  </div>
+  <div class="snap-kpis">
+    <div class="snap-kpi"><b>&lt; 80 ms</b><span>por lectura de QR</span></div><div class="snap-kpi"><b>100 %</b><span>de aciertos en la prueba de latencia</span></div><div class="snap-kpi"><b>1 clic</b><span>exportación a Excel lista para aduana</span></div><div class="snap-kpi"><b>3</b><span>etapas: Excel, piloto en Python, web</span></div>
+  </div>
+</div>
+
+## Cómo creció el sistema {#how-it-works}
+
+<div class="flow-row"><div class="flow"><div class="flow-step">Registro en Excel<small>prototipo del modelo de datos</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Piloto en Python/OpenCV<small>5 variantes de imagen, gana la primera lectura</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Plataforma web<small>dashboard, préstamos, etiquetas</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step end">Exportación para aduana<small>Excel en un clic</small></div></div></div>
+<div class="flow-row"><h4>Leer una etiqueta</h4><div class="flow"><div class="flow-step">Foto del QR</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Variantes<small>original, gris, CLAHE, enfocada, 2× más grande</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Decodificar</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Revisar formato del ID<small>EV-######</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step end">Verde o rojo<small>registrado en JSONL</small></div></div></div>
+<p class="arch-note">Un QR puede decodificarse perfecto y aun así traer el texto equivocado, por eso se revisa por separado que sea legible y que sea válido.</p>
+<!-- PROJECT-SNAPSHOT:END -->
+
+## Mi aporte {#my-contribution}
+
+- <span class="who me">Yo</span> **Concepto y modelo de datos:** propuse el sistema y definí qué contiene cada registro del inventario
+- <span class="who me">Yo</span> **Etapa 1 — Registro en Excel:** el primer inventario, con foto, enlace a Drive y una casilla de "etiqueta colocada" para cada artículo
+- <span class="who me">Yo</span> **Etapa 2 — Piloto en Python:** el pipeline en OpenCV que carga una foto, la preprocesa, decodifica el QR, valida el ID, mide la latencia y guarda un respaldo en JSONL
+- <span class="who me">Yo</span> **Generación de QR:** un script en Python que genera las etiquetas
+- <span class="who shared">Compartido</span> **Trabajo compartido:** la plataforma web en TypeScript que reemplazó al piloto, con la base de datos integrada
+
 <!-- DESIGN-AT-A-GLANCE:START -->
 <style>
   .dag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; margin: 1rem 0 1.25rem; }
@@ -52,7 +83,7 @@ hide_from_grid: true
   details.writeup > summary + * { margin-top: 0.5rem; }
 </style>
 
-## El diseño de un vistazo
+## El diseño de un vistazo {#design-at-a-glance}
 
 <div class="dag-grid">
   <figure class="dag-fig"><img data-zoomable src="{{ 'assets/img/inv-excel-prototype.png' | relative_url }}" alt="Etapa 1: registro en Excel (prototipo del modelo de datos)" loading="lazy"><figcaption>Etapa 1: registro en Excel (prototipo del modelo de datos)</figcaption></figure>
@@ -72,20 +103,12 @@ hide_from_grid: true
 </table>
 <!-- DESIGN-AT-A-GLANCE:END -->
 
-<details class="writeup" markdown="1" open>
-<summary>Descripción técnica completa</summary>
+<details class="writeup" id="full-write-up" markdown="1">
+<summary>Leer la descripción técnica completa <span class="wu-time">≈ 5 min</span></summary>
 
 **Reto**
 
 Viajar de México a una competencia internacional implica pasar la aduana con decenas de herramientas, equipo de protección y componentes electrónicos — un proceso que le había costado al equipo tiempo y estrés en ediciones anteriores — y luego no perderles la pista en un paddock muy concurrido. Propuse un inventario con códigos QR con cuatro objetivos: una etiqueta física por artículo, un registro en la base de datos detrás de cada una, préstamos a otros equipos bajo control y cada caja de herramientas localizable de un vistazo. Se construyó en tres etapas y formó parte de la postulación del equipo al Safety Leadership Award.
-
-**Mi aporte**
-
-- **Concepto y modelo de datos:** propuse el sistema y definí qué contiene cada registro del inventario
-- **Etapa 1 — Registro en Excel:** el primer inventario, con foto, enlace a Drive y una casilla de "etiqueta colocada" para cada artículo
-- **Etapa 2 — Piloto en Python:** el pipeline en OpenCV que carga una foto, la preprocesa, decodifica el QR, valida el ID, mide la latencia y guarda un respaldo en JSONL
-- **Generación de QR:** un script en Python que genera las etiquetas
-- **Con el equipo:** la plataforma web en TypeScript que reemplazó al piloto, con la base de datos integrada
 
 **Etapa 1 — Registro en Excel**
 
@@ -169,6 +192,9 @@ Presentamos el sistema al equipo de seguridad del evento en el paddock como part
 **Contexto:** EcoVolt CCM, Shell Eco-marathon (logística del paddock), 2025–2026; parte de la postulación del equipo al Safety Leadership Award.
 **Stack:** Python, OpenCV, NumPy, Matplotlib, JSONL · plataforma web en TypeScript, base de datos Convex · Excel · etiquetas QR
 
-<div class="back-to-projects" style="margin: 3rem 0 1rem; text-align: center">
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/es/projects/#extracurricular' | relative_url }}">← Volver a proyectos</a>
-</div>
+<nav class="pj-next" aria-label="Todos los proyectos">
+  <a class="pj-p" href="{{ '/es/projects/ecovolt-telemetry/' | relative_url }}"><small>← Anterior</small>Sistema de telemetría EcoVolt</a>
+  <a class="pj-all" href="{{ '/es/projects/#academic' | relative_url }}">Todos los proyectos</a>
+  <a class="pj-n" href="{{ '/es/projects/mit-nano-fabrication/' | relative_url }}"><small>Siguiente →</small>Microfabricación MIT.nano</a>
+</nav>
+<script src="{{ '/assets/js/project-nav.js' | relative_url }}" defer></script>
