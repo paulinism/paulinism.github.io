@@ -82,7 +82,7 @@ tools: ["Fotolithografie", "PECVD/PVD", "Ätzen", "MEMS"]
   details.writeup > summary + * { margin-top: 0.5rem; }
 </style>
 
-## Auf einen Blick
+## Auf einen Blick {#design-at-a-glance}
 
 <div class="dag-grid">
   <figure class="dag-fig"><img data-zoomable src="{{ 'assets/img/mit-solar-cell-probe.jpg' | relative_url }}" alt="Solarzelle unter der Messspitze" loading="lazy"><figcaption>Solarzelle unter der Messspitze</figcaption></figure>

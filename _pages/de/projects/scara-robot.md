@@ -170,7 +170,7 @@ tools: ["ESP32", "Altium", "Python", "YOLOv11n", "OpenCV", "MATLAB/Simulink", "S
   details.writeup > summary + * { margin-top: 0.5rem; }
 </style>
 
-## Konstruktion auf einen Blick
+## Konstruktion auf einen Blick {#design-at-a-glance}
 
 <div class="dag-grid">
   <figure class="dag-fig"><img data-zoomable src="{{ 'assets/img/scara-cad.png' | relative_url }}" alt="CAD-Modell (4 DoF)" loading="lazy"><figcaption>CAD-Modell (4 DoF)</figcaption></figure>

@@ -82,7 +82,7 @@ context: "2025–2026"
   details.writeup > summary + * { margin-top: 0.5rem; }
 </style>
 
-## Auf einen Blick
+## Auf einen Blick {#design-at-a-glance}
 
 <div class="dag-grid">
   <figure class="dag-fig"><img data-zoomable src="{{ 'assets/img/inv-excel-prototype.png' | relative_url }}" alt="Stufe 1: Excel-Register (Prototyp des Datenmodells)" loading="lazy"><figcaption>Stufe 1: Excel-Register (Prototyp des Datenmodells)</figcaption></figure>

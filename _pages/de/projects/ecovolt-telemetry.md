@@ -126,7 +126,7 @@ Co-Leiterin Elektronik und Ersatzfahrerin (2024–25), Teamkapitänin, Leiterin 
   details.writeup > summary + * { margin-top: 0.5rem; }
 </style>
 
-## Konstruktion auf einen Blick
+## Konstruktion auf einen Blick {#design-at-a-glance}
 
 <div class="dag-grid">
   <figure class="dag-fig"><img data-zoomable src="{{ 'assets/img/tel-pcb-us26-render.jpg' | relative_url }}" alt="Platine US 2026, Altium 3D" loading="lazy"><figcaption>Platine US 2026, Altium 3D</figcaption></figure>

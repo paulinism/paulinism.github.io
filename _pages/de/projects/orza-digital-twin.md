@@ -116,7 +116,7 @@ tools: ["TIA Portal", "S7-1500", "WinCC", "Process Simulate", "UR5", "Cognex"]
   details.writeup > summary + * { margin-top: 0.5rem; }
 </style>
 
-## Konstruktion auf einen Blick
+## Konstruktion auf einen Blick {#design-at-a-glance}
 
 <div class="dag-grid">
   <figure class="dag-fig"><img data-zoomable src="{{ 'assets/img/orza-layout-iso.jpg' | relative_url }}" alt="Zellenlayout in Process Simulate" loading="lazy"><figcaption>Zellenlayout in Process Simulate</figcaption></figure>

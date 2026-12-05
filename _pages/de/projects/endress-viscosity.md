@@ -108,7 +108,7 @@ tools: ["Altium", "OPV", "ESP32", "LabVIEW", "OpenPLC"]
   details.writeup > summary + * { margin-top: 0.5rem; }
 </style>
 
-## Konstruktion auf einen Blick
+## Konstruktion auf einen Blick {#design-at-a-glance}
 
 <div class="dag-grid">
   <figure class="dag-fig"><img data-zoomable src="{{ 'assets/img/visc-opamp-board.jpg' | relative_url }}" alt="OPV-Platine, aufgebaut und verdrahtet" loading="lazy"><figcaption>OPV-Platine, aufgebaut und verdrahtet</figcaption></figure>

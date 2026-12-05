@@ -95,7 +95,7 @@ tools: ["SolidWorks", "NX", "3D-Druck", "Zerspanung", "Wägezelle"]
   details.writeup > summary + * { margin-top: 0.5rem; }
 </style>
 
-## Konstruktion auf einen Blick
+## Konstruktion auf einen Blick {#design-at-a-glance}
 
 <div class="dag-grid">
   <figure class="dag-fig"><img data-zoomable src="{{ 'assets/img/agv-loadcell-circuit.png' | relative_url }}" alt="Verstärkerschaltung der Wägezelle" loading="lazy"><figcaption>Verstärkerschaltung der Wägezelle</figcaption></figure>
