@@ -122,8 +122,8 @@ tools: ["ESP32", "Altium", "Python", "YOLOv11n", "OpenCV", "MATLAB/Simulink", "S
     <div class="ik-modes" role="group" aria-label="Kinematics mode"><button type="button" data-ik-mode="ik" aria-pressed="true">Inverse</button><button type="button" data-ik-mode="fk" aria-pressed="false">Forward</button></div>
     <h4 data-ik="title">Inverse kinematics: target → joint angles</h4>
     <div class="ik-sliders">
-      <label>&theta;<sub>1</sub> shoulder <input type="range" min="-180" max="180" step="1" value="0" data-ik-slider="t1"></label>
-      <label>&theta;<sub>2</sub> elbow <input type="range" min="-150" max="150" step="1" value="0" data-ik-slider="t2"></label>
+      <label><span>&theta;<sub>1</sub> shoulder</span> <input type="range" min="-180" max="180" step="1" value="0" data-ik-slider="t1"></label>
+      <label><span>&theta;<sub>2</sub> elbow</span> <input type="range" min="-150" max="150" step="1" value="0" data-ik-slider="t2"></label>
     </div>
     <dl>
       <dt>Gripper x</dt><dd data-ik="x">–</dd>
