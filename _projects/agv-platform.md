@@ -111,7 +111,7 @@ tools: ["SolidWorks", "NX", "3D printing", "Machining", "Load cell"]
 </table>
 <!-- DESIGN-AT-A-GLANCE:END -->
 
-<details class="writeup" id="full-write-up" markdown="1">
+<details class="writeup" id="full-write-up" markdown="1" open>
 <summary>Read the full technical write-up <span class="wu-time">≈ 3 min</span></summary>
 
 **Challenge**

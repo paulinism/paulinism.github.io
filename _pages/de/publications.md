@@ -99,7 +99,9 @@ description: Konferenzbeitrag und technische Berichte.
   </div>
 </div>
 
-<div class="page-nav" style="display: flex; justify-content: space-between; gap: 1rem; margin: 3rem 0 1rem">
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/de/achievements/' | relative_url }}">← Zurück: Auszeichnungen</a>
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/de/repositories/' | relative_url }}">Weiter: Repositorien →</a>
-</div>
+<link rel="stylesheet" href="{{ '/assets/styles/page-nav.css' | relative_url }}">
+<nav class="pj-next" aria-label="Weitere Seiten">
+  <a class="pj-p" href="{{ '/de/achievements/' | relative_url }}"><small>← Zurück</small>Auszeichnungen</a>
+  <a class="pj-all" href="{{ '/de/' | relative_url }}">Startseite</a>
+  <a class="pj-n" href="{{ '/de/repositories/' | relative_url }}"><small>Weiter →</small>Repositorien</a>
+</nav>

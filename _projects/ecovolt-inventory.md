@@ -99,7 +99,7 @@ context: "2025–2026"
 </table>
 <!-- DESIGN-AT-A-GLANCE:END -->
 
-<details class="writeup" id="full-write-up" markdown="1">
+<details class="writeup" id="full-write-up" markdown="1" open>
 <summary>Read the full technical write-up <span class="wu-time">≈ 4 min</span></summary>
 
 **Challenge**

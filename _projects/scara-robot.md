@@ -186,7 +186,7 @@ tools: ["ESP32", "Altium", "Python", "YOLOv11n", "OpenCV", "MATLAB/Simulink", "S
 </table>
 <!-- DESIGN-AT-A-GLANCE:END -->
 
-<details class="writeup" id="full-write-up" markdown="1">
+<details class="writeup" id="full-write-up" markdown="1" open>
 <summary>Read the full technical write-up <span class="wu-time">≈ 6 min</span></summary>
 
 **Challenge**

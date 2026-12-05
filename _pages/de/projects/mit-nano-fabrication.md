@@ -101,7 +101,7 @@ tools: ["Fotolithografie", "PECVD/PVD", "Ätzen", "MEMS"]
 </table>
 <!-- DESIGN-AT-A-GLANCE:END -->
 
-<details class="writeup" id="full-write-up" markdown="1">
+<details class="writeup" id="full-write-up" markdown="1" open>
 <summary>Vollständige technische Beschreibung lesen <span class="wu-time">≈ 3 min</span></summary>
 
 **Aufgabe**

@@ -375,7 +375,9 @@ Use the arrows, your keyboard (← →), swipe on mobile, or tap a thumbnail.
   })();
 </script>
 
-<div class="page-nav" style="display: flex; justify-content: space-between; gap: 1rem; margin: 3rem 0 1rem">
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/projects/' | relative_url }}">← Previous: Projects</a>
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/publications/' | relative_url }}">Next: Publications →</a>
-</div>
+<link rel="stylesheet" href="{{ '/assets/styles/page-nav.css' | relative_url }}">
+<nav class="pj-next" aria-label="More pages">
+  <a class="pj-p" href="{{ '/projects/' | relative_url }}"><small>← Previous</small>Projects</a>
+  <a class="pj-all" href="{{ '/' | relative_url }}">Home</a>
+  <a class="pj-n" href="{{ '/publications/' | relative_url }}"><small>Next →</small>Publications</a>
+</nav>

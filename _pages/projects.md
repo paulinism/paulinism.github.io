@@ -129,7 +129,9 @@ horizontal: false
 </a>
 </div>
 
-<div class="page-nav" style="display: flex; justify-content: space-between; gap: 1rem; margin: 3rem 0 1rem">
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/' | relative_url }}">← Previous: About</a>
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/achievements/' | relative_url }}">Next: Achievements →</a>
-</div>
+<link rel="stylesheet" href="{{ '/assets/styles/page-nav.css' | relative_url }}">
+<nav class="pj-next" aria-label="More pages">
+  <a class="pj-p" href="{{ '/' | relative_url }}"><small>← Previous</small>About</a>
+  <span aria-hidden="true"></span>
+  <a class="pj-n" href="{{ '/achievements/' | relative_url }}"><small>Next →</small>Achievements</a>
+</nav>

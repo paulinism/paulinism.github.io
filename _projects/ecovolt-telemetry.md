@@ -146,7 +146,7 @@ Electronics Co-Lead and reserve driver (2024–25), Team Captain, Telemetry Lead
 </table>
 <!-- DESIGN-AT-A-GLANCE:END -->
 
-<details class="writeup" id="full-write-up" markdown="1">
+<details class="writeup" id="full-write-up" markdown="1" open>
 <summary>Read the full technical write-up <span class="wu-time">≈ 8 min</span></summary>
 
 **Challenge**

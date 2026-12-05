@@ -64,7 +64,9 @@ description: Auf der Suche nach einem Pflichtpraktikum und einer Abschlussarbeit
   </div>
 </div>
 
-<div class="page-nav" style="display: flex; justify-content: space-between; gap: 1rem; margin: 3rem 0 1rem">
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/de/cv/' | relative_url }}">← Zurück: Lebenslauf</a>
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/de/' | relative_url }}">← Zurück zu Über mich</a>
-</div>
+<link rel="stylesheet" href="{{ '/assets/styles/page-nav.css' | relative_url }}">
+<nav class="pj-next" aria-label="Weitere Seiten">
+  <a class="pj-p" href="{{ '/de/cv/' | relative_url }}"><small>← Zurück</small>Lebenslauf</a>
+  <span aria-hidden="true"></span>
+  <a class="pj-n" href="{{ '/de/' | relative_url }}"><small>Weiter →</small>Über mich</a>
+</nav>

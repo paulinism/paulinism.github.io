@@ -147,7 +147,7 @@ Co-Leiterin Elektronik und Ersatzfahrerin (2024–25), Teamkapitänin, Leiterin 
 </table>
 <!-- DESIGN-AT-A-GLANCE:END -->
 
-<details class="writeup" id="full-write-up" markdown="1">
+<details class="writeup" id="full-write-up" markdown="1" open>
 <summary>Vollständige technische Beschreibung lesen <span class="wu-time">≈ 7 min</span></summary>
 
 **Aufgabe**

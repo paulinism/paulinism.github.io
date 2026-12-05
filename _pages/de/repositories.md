@@ -72,7 +72,9 @@ description: Ausgewählte Repositorien.
 </div>
 <div class="pc-btns" style="justify-content:center; margin-top:1.5rem;"><a class="pc-btn" href="https://github.com/paulinism" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Alle Repositorien auf GitHub</a></div>
 
-<div class="page-nav" style="display: flex; justify-content: space-between; gap: 1rem; margin: 3rem 0 1rem">
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/de/publications/' | relative_url }}">← Zurück: Publikationen</a>
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/de/cv/' | relative_url }}">Weiter: Lebenslauf →</a>
-</div>
+<link rel="stylesheet" href="{{ '/assets/styles/page-nav.css' | relative_url }}">
+<nav class="pj-next" aria-label="Weitere Seiten">
+  <a class="pj-p" href="{{ '/de/publications/' | relative_url }}"><small>← Zurück</small>Publikationen</a>
+  <a class="pj-all" href="{{ '/de/' | relative_url }}">Startseite</a>
+  <a class="pj-n" href="{{ '/de/cv/' | relative_url }}"><small>Weiter →</small>Lebenslauf</a>
+</nav>

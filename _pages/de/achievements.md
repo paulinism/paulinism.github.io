@@ -374,7 +374,9 @@ Mit den Pfeilen, der Tastatur (← →), per Wischen auf dem Handy oder durch Ti
   })();
 </script>
 
-<div class="page-nav" style="display: flex; justify-content: space-between; gap: 1rem; margin: 3rem 0 1rem">
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/de/projects/' | relative_url }}">← Zurück: Projekte</a>
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/de/publications/' | relative_url }}">Weiter: Publikationen →</a>
-</div>
+<link rel="stylesheet" href="{{ '/assets/styles/page-nav.css' | relative_url }}">
+<nav class="pj-next" aria-label="Weitere Seiten">
+  <a class="pj-p" href="{{ '/de/projects/' | relative_url }}"><small>← Zurück</small>Projekte</a>
+  <a class="pj-all" href="{{ '/de/' | relative_url }}">Startseite</a>
+  <a class="pj-n" href="{{ '/de/publications/' | relative_url }}"><small>Weiter →</small>Publikationen</a>
+</nav>

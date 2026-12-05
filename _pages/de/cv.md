@@ -147,7 +147,9 @@ toc:
 </div>
 <h2 class="pc-h cv-h"><i class="fa-solid fa-language"></i> Sprachen</h2>
 <div class="cv-lang"><div class="pc-card"><strong>Spanisch</strong><span>Muttersprache</span><div class="cv-bar"><i style="width:100%"></i></div></div><div class="pc-card"><strong>Englisch</strong><span>Sehr gut (C1)</span><div class="cv-bar"><i style="width:85%"></i></div></div><div class="pc-card"><strong>Französisch</strong><span>Gut (B1)</span><div class="cv-bar"><i style="width:55%"></i></div></div><div class="pc-card"><strong>Deutsch</strong><span>Gut (B1)</span><div class="cv-bar"><i style="width:55%"></i></div></div></div>
-<div class="page-nav" style="display: flex; justify-content: space-between; gap: 1rem; margin: 3rem 0 1rem">
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/de/repositories/' | relative_url }}">← Zurück: Repositorien</a>
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/de/contact/' | relative_url }}">Weiter: Kontakt →</a>
-</div>
+<link rel="stylesheet" href="{{ '/assets/styles/page-nav.css' | relative_url }}">
+<nav class="pj-next" aria-label="Weitere Seiten">
+  <a class="pj-p" href="{{ '/de/repositories/' | relative_url }}"><small>← Zurück</small>Repositorien</a>
+  <a class="pj-all" href="{{ '/de/' | relative_url }}">Startseite</a>
+  <a class="pj-n" href="{{ '/de/contact/' | relative_url }}"><small>Weiter →</small>Kontakt</a>
+</nav>

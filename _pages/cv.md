@@ -148,7 +148,9 @@ toc:
 </div>
 <h2 class="pc-h cv-h"><i class="fa-solid fa-language"></i> Languages</h2>
 <div class="cv-lang"><div class="pc-card"><strong>Spanish</strong><span>Native</span><div class="cv-bar"><i style="width:100%"></i></div></div><div class="pc-card"><strong>English</strong><span>Fluent (C1)</span><div class="cv-bar"><i style="width:85%"></i></div></div><div class="pc-card"><strong>French</strong><span>Intermediate (B1)</span><div class="cv-bar"><i style="width:55%"></i></div></div><div class="pc-card"><strong>German</strong><span>Intermediate (B1)</span><div class="cv-bar"><i style="width:55%"></i></div></div></div>
-<div class="page-nav" style="display: flex; justify-content: space-between; gap: 1rem; margin: 3rem 0 1rem">
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/repositories/' | relative_url }}">← Previous: Repositories</a>
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/contact/' | relative_url }}">Next: Contact →</a>
-</div>
+<link rel="stylesheet" href="{{ '/assets/styles/page-nav.css' | relative_url }}">
+<nav class="pj-next" aria-label="More pages">
+  <a class="pj-p" href="{{ '/repositories/' | relative_url }}"><small>← Previous</small>Repositories</a>
+  <a class="pj-all" href="{{ '/' | relative_url }}">Home</a>
+  <a class="pj-n" href="{{ '/contact/' | relative_url }}"><small>Next →</small>Contact</a>
+</nav>

@@ -73,7 +73,9 @@ nav_order: 4
 </div>
 <div class="pc-btns" style="justify-content:center; margin-top:1.5rem;"><a class="pc-btn" href="https://github.com/paulinism" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> All repositories on GitHub</a></div>
 
-<div class="page-nav" style="display: flex; justify-content: space-between; gap: 1rem; margin: 3rem 0 1rem">
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/publications/' | relative_url }}">← Previous: Publications</a>
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/cv/' | relative_url }}">Next: CV →</a>
-</div>
+<link rel="stylesheet" href="{{ '/assets/styles/page-nav.css' | relative_url }}">
+<nav class="pj-next" aria-label="More pages">
+  <a class="pj-p" href="{{ '/publications/' | relative_url }}"><small>← Previous</small>Publications</a>
+  <a class="pj-all" href="{{ '/' | relative_url }}">Home</a>
+  <a class="pj-n" href="{{ '/cv/' | relative_url }}"><small>Next →</small>CV</a>
+</nav>

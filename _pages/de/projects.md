@@ -128,7 +128,9 @@ horizontal: false
 </a>
 </div>
 
-<div class="page-nav" style="display: flex; justify-content: space-between; gap: 1rem; margin: 3rem 0 1rem">
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/de/' | relative_url }}">← Zurück: Über mich</a>
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/de/achievements/' | relative_url }}">Weiter: Auszeichnungen →</a>
-</div>
+<link rel="stylesheet" href="{{ '/assets/styles/page-nav.css' | relative_url }}">
+<nav class="pj-next" aria-label="Weitere Seiten">
+  <a class="pj-p" href="{{ '/de/' | relative_url }}"><small>← Zurück</small>Über mich</a>
+  <span aria-hidden="true"></span>
+  <a class="pj-n" href="{{ '/de/achievements/' | relative_url }}"><small>Weiter →</small>Auszeichnungen</a>
+</nav>

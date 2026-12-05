@@ -277,7 +277,9 @@ latest_posts:
   <a class="hm-tile hm-wide" href="/de/projects/ecovolt-telemetry/#driver-ergonomics-vehicle-design-award"><img src="/assets/img/home/award-us26.jpg" alt="Shell Eco-marathon United States 2026" loading="lazy"><span class="hm-cap"><strong>Shell Eco-marathon US 2026</strong>Vehicle Design Award &amp; 2. Platz Data &amp; Telemetry</span></a>
 </div>
 
-<div class="page-nav" style="display: flex; justify-content: space-between; gap: 1rem; margin: 3rem 0 1rem">
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/de/contact/' | relative_url }}">← Kontakt</a>
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/de/projects/' | relative_url }}">Alle Projekte →</a>
-</div>
+<link rel="stylesheet" href="{{ '/assets/styles/page-nav.css' | relative_url }}">
+<nav class="pj-next" aria-label="Weitere Seiten">
+  <a class="pj-p" href="{{ '/de/contact/' | relative_url }}"><small>← Zurück</small>Kontakt</a>
+  <span aria-hidden="true"></span>
+  <a class="pj-n" href="{{ '/de/projects/' | relative_url }}"><small>Weiter →</small>Projekte</a>
+</nav>

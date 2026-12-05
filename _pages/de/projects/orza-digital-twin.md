@@ -136,7 +136,7 @@ tools: ["TIA Portal", "S7-1500", "WinCC", "Process Simulate", "UR5", "Cognex"]
 </table>
 <!-- DESIGN-AT-A-GLANCE:END -->
 
-<details class="writeup" id="full-write-up" markdown="1">
+<details class="writeup" id="full-write-up" markdown="1" open>
 <summary>Vollständige technische Beschreibung lesen <span class="wu-time">≈ 6 min</span></summary>
 
 **Aufgabe**
