@@ -46,7 +46,7 @@ tools: ["SolidWorks", "NX", "3D printing", "Machining", "Load cell"]
 <div class="snap" id="overview">
   <p class="snap-h">Project snapshot</p>
   <div class="snap-4">
-    <div><h4>Problem</h4><p>Raise, weigh and dump a 1–5 kg load carried by a line-following AGV, with at least 25° tilt and no off-the-shelf HX711.</p></div><div><h4>My role</h4><p>Mechanical design and electronics in a team of five: lift assembly, cam, motion studies, load-cell PCB and machined parts.</p></div><div><h4>Result</h4><p>Frame load-tested above 100 kg; carried 7 kg at the final demo, 40 % above the requirement.</p></div>
+    <div><h4>Problem</h4><p>Raise, weigh and dump a 1–5 kg load carried by a line-following AGV, with at least 25° tilt and no off-the-shelf HX711.</p></div><div><h4>My role</h4><p>Mechanical design and the load-cell board with the team of five, plus MIG welding; I machined the aluminum parts on the lathe and mill.</p></div><div><h4>Result</h4><p>Frame load-tested above 100 kg; carried 7 kg at the final demo, 40 % above the requirement.</p></div>
     <div><h4>Tools</h4><div class="snap-chips"><span>SolidWorks</span><span>Siemens NX</span><span>ESP32</span><span>Op-amps</span><span>Lathe &amp; mill</span><span>3D printing</span></div></div>
   </div>
   <div class="snap-kpis">
@@ -57,13 +57,13 @@ tools: ["SolidWorks", "NX", "3D printing", "Machining", "Load cell"]
 ## Load-cell signal chain {#how-it-works}
 
 <div class="flow-row"><div class="flow"><div class="flow-step">Load cell<small>Wheatstone bridge, millivolts</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Differential amplifier</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Non-inverting amplifier</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">RC low-pass filter</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step end">ESP32 ADC<small>0–5 kg → 0–3 V, linear</small></div></div></div>
-<p class="arch-note">Built without an HX711: my own amplifier board brings the bridge signal into the 3.3 V ADC range.</p>
+<p class="arch-note">Built without an HX711: our amplifier board brings the bridge signal into the 3.3 V ADC range.</p>
 <!-- PROJECT-SNAPSHOT:END -->
 
 ## My contribution {#my-contribution}
 
-- <span class="who me">Me</span> **Mechanical design:** built the full assembly of the lift; remodeled, validated, and 3D-printed the tilting cam; ran motion studies of the mechanism
-- <span class="who me">Me</span> **Electronics:** built the PCB for the load-cell measurement chain (Wheatstone bridge → amplifiers → low-pass filter → ADC)
+- <span class="who shared">Shared</span> **Mechanical design & fabrication:** the lift assembly; remodeled, validated and 3D-printed the tilting cam; ran motion studies of the mechanism; MIG welding
+- <span class="who shared">Shared</span> **Electronics:** the load-cell measurement board on phenolic copper-clad board (Wheatstone bridge → amplifiers → low-pass filter → ADC)
 - <span class="who me">Me</span> **Embedded:** proposed splitting control across three ESP32s; programmed the 16×2 LCD; brought up the stepper lift drive
 - <span class="who me">Me</span> **Manufacturing:** turned and milled the aluminum motor coupler and the connecting rod
 
