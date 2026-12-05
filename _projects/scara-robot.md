@@ -37,7 +37,9 @@ tools: ["ESP32", "Altium", "Python", "YOLOv11n", "OpenCV", "MATLAB/Simulink", "S
 <!-- PROJECT-SNAPSHOT:START -->
 <link rel="stylesheet" href="{{ '/assets/styles/project-snapshot.css' | relative_url }}">
 
-<div class="snap">
+<nav class="pj-toc" aria-label="On this page"><span>On this page</span><a href="#overview">Overview</a><a href="#how-it-works">How it works</a><a href="#my-contribution">My contribution</a><a href="#design-at-a-glance">Design decisions</a><a href="#full-write-up">Full write-up · 9 min</a></nav>
+
+<div class="snap" id="overview">
   <p class="snap-h">Project snapshot</p>
   <div class="snap-4">
     <div><h4>Problem</h4><p>Sort flat pieces of five shapes and four colours inside a 25 cm workspace, with no human help.</p></div><div><h4>My role</h4><p>Computer vision, YOLO training, control PCB, and kinematics and PID in MATLAB/Simulink, in a team of four.</p></div><div><h4>Result</h4><p>5 of 6 pieces picked and placed correctly in the final demo, at about 14 s per cycle.</p></div>
@@ -48,7 +50,7 @@ tools: ["ESP32", "Altium", "Python", "YOLOv11n", "OpenCV", "MATLAB/Simulink", "S
   </div>
 </div>
 
-## From camera to gripper
+## From camera to gripper {#how-it-works}
 
 <div class="arch">
   <div class="arch-col">
@@ -72,88 +74,6 @@ tools: ["ESP32", "Altium", "Python", "YOLOv11n", "OpenCV", "MATLAB/Simulink", "S
   </div>
 </div>
 <p class="arch-note">Each detected piece travels from the PC to the robot as one MQTT message.</p>
-<!-- PROJECT-SNAPSHOT:END -->
-
-<!-- DESIGN-AT-A-GLANCE:START -->
-<style>
-  .dag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; margin: 1rem 0 1.25rem; }
-  .dag-fig { margin: 0; border: 1px solid rgba(128,128,128,.25); border-radius: 10px; overflow: hidden; }
-  .dag-fig img { display: block; width: 100%; height: 190px; object-fit: contain; background: rgba(128,128,128,.06); }
-  .dag-fig figcaption { padding: .4rem .6rem; font-size: .78rem; line-height: 1.3; opacity: .85; border-top: 1px solid rgba(128,128,128,.2); }
-  .dag-table { width: 100%; border-collapse: collapse; font-size: .9rem; margin: .5rem 0 1rem; }
-  .dag-table th, .dag-table td { border: 1px solid rgba(128,128,128,.3); padding: .45rem .6rem; vertical-align: top; text-align: left; }
-  .dag-table th { background: rgba(128,128,128,.08); }
-  details.writeup { margin: 1.5rem 0; border: 1px solid rgba(128,128,128,.3); border-radius: 10px; padding: .6rem 1rem; }
-  details.writeup > summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; margin-bottom: 1.25rem; }
-  details.writeup > summary + * { margin-top: 0.5rem; }
-</style>
-
-## Design at a glance
-
-<div class="dag-grid">
-  <figure class="dag-fig"><img data-zoomable src="{{ 'assets/img/scara-cad.png' | relative_url }}" alt="CAD model (4 DoF)" loading="lazy"><figcaption>CAD model (4 DoF)</figcaption></figure>
-  <figure class="dag-fig"><img data-zoomable src="{{ 'assets/img/scara-workspace.png' | relative_url }}" alt="Reachable workspace 50&ndash;250 mm" loading="lazy"><figcaption>Reachable workspace 50&ndash;250 mm</figcaption></figure>
-  <figure class="dag-fig"><img data-zoomable src="{{ 'assets/img/scara-pcb-3d.png' | relative_url }}" alt="Control PCB, 3D view (Altium)" loading="lazy"><figcaption>Control PCB, 3D view (Altium)</figcaption></figure>
-  <figure class="dag-fig"><img data-zoomable src="{{ 'assets/img/scara-cv-detection.jpg' | relative_url }}" alt="Shape/colour detection" loading="lazy"><figcaption>Shape/colour detection</figcaption></figure>
-</div>
-
-**Design decisions, from first principles**
-
-<table class="dag-table">
-  <tr><th>Decision</th><th>Engineering reasoning</th><th>Result</th></tr>
-  <tr><td>All joint axes vertical</td><td>Decouples the problem: planar position from shoulder and elbow, height from the Z stage; inverse kinematics in closed form with the law of cosines</td><td>Forward kinematics mean error 4.0 mm, inverse 6.9 mm</td></tr>
-  <tr><td>L1 = 150 mm, L2 = 110 mm</td><td>Annular workspace from |L1&minus;L2| to L1+L2 covers the 25 cm task radius</td><td>Reachable area 50&ndash;250 mm from the base</td></tr>
-  <tr><td>Steppers on J1/J2, absolute encoder on the wrist, limit-switch homing</td><td>Steppers give position without feedback, so accuracy depends on a correct home reference</td><td>Homing identified as the main error source</td></tr>
-  <tr><td>YOLOv11n on top of the HSV pipeline</td><td>HSV thresholds shift with lighting; a trained detector is more robust</td><td>mAP@0.5 = 0.72; 5 of 6 parts sorted, ~14 s/cycle</td></tr>
-</table>
-<!-- DESIGN-AT-A-GLANCE:END -->
-
-<details class="writeup" markdown="1" open>
-<summary>Full technical write-up</summary>
-
-**Challenge**
-
-Identify, pick and place flat pieces that differ in shape, colour and orientation inside a 25 cm-radius workspace, and sort each one into its designated area without human intervention. The pieces come in five shapes (square, circle, triangle, cross, pentagon) and four colours. The arm has two revolute joints driven by NEMA 17 steppers (shoulder and elbow), a lead-screw vertical stage driven by a DC motor with encoder, a wrist closed around an AS5600 absolute encoder and a servo gripper, built in PETG with aluminium bars. Design and Development of Robots, Tec de Monterrey, team of four.
-
-**My contribution**
-
-- **Computer vision:** the classical OpenCV pipeline (edge detection, HSV segmentation, shape classification, grip angle) and its integration with the robot over MQTT
-- **Pixel-to-robot coordinates:** the ArUco homography that converts image pixels into robot millimetres
-- **Machine learning:** the YOLOv11n workflow: automatic pre-annotation, dataset split, training and evaluation
-- **PCB design:** the single-layer control board in Altium Designer (ESP32, stepper and DC drivers, encoders, power distribution)
-- **Kinematics & control:** my own forward and inverse kinematics in MATLAB (each member derived them individually) and PID joint control in Simulink; with the team, Simulink and Simscape Multibody models of the gantry robot
-- **With the team:** breadboard prototype, motor and driver selection, and the homing sensors — the Z-axis limit switch and the AS5600 on the wrist, validated against known reference angles; the MQTT link between the vision host, the broker and the ESP32; co-author of the robot datasheet
-
-Teammates built the C++ kinematics and firmware architecture on the ESP32, the MATLAB App Designer HMI, the final Simscape model of the SCARA and the mechanical structure.
-
-**Computer vision**
-
-A smartphone mounted 500 mm above the workspace, optical axis vertical, streams to the PC; a script captures one frame at 1280 × 720 px. Four ArUco markers at known corners of a 562 × 562 mm area define a homography from image pixels to robot millimetres.
-
-<div class="sc-grid">
-  <figure class="sc-fig tall"><img data-zoomable src="{{ 'assets/img/scara-camera.jpg' | relative_url }}" alt="Overhead camera setup"><figcaption>Overhead camera 500 mm above the workspace, with the ArUco markers at the corners.</figcaption></figure>
-  <figure class="sc-fig"><img data-zoomable src="{{ 'assets/img/scara-cv-homography.jpg' | relative_url }}" alt="ArUco markers detected for the homography"><figcaption>ArUco detection: the marker centroids (red) define the pixel-to-millimetre homography.</figcaption></figure>
-</div>
-
-The classical pipeline builds an edge map (Gaussian blur, Laplacian, Otsu), segments each colour in HSV (red needs two hue ranges because hue wraps around) and splits touching pieces with a watershed. Shapes are classified by solidity, convexity deficit and circularity: the cross is caught first because it is the only non-convex piece, and the others are decided by a vote of `approxPolyDP` at three tolerances. The grip angle comes from the minimum-area rectangle, adjusted to each shape's symmetry so the wrist turns as little as possible, and every piece is published over MQTT as `shape, colour, x, y, angle`.
-
-<div class="sc-grid">
-  <figure class="sc-fig"><img data-zoomable src="{{ 'assets/img/scara-cv-detection.jpg' | relative_url }}" alt="Classified shapes on the workspace"><figcaption>Final detection: each piece labelled with its ID, shape and colour.</figcaption></figure>
-  <figure class="sc-fig"><img data-zoomable src="{{ 'assets/img/scara-cv-grip.jpg' | relative_url }}" alt="Grip angles overlaid on the workspace"><figcaption>Grip angles computed for each piece, using its symmetry to minimise wrist travel.</figcaption></figure>
-</div>
-
-Because HSV thresholds are sensitive to lighting and to close colours, I trained a YOLOv11n detector on images of the real workspace (16 classes, 80/20 split, 50 epochs). The classical pipeline pre-annotated every image, so labelling took about 30 minutes instead of 3–4 hours. The model reached mAP@0.5 = 0.72; the weakest classes were the crosses, which had only 62–94 examples against 1,580 for the blue square — the class imbalance, not the model, is the main limit.
-
-<div class="sc-grid">
-  <figure class="sc-fig"><img data-zoomable src="{{ 'assets/img/scara-yolo-preannot.jpg' | relative_url }}" alt="Training image of the workspace"><figcaption>Training image captured on the real workspace, with pieces in varied positions, orientations and colours.</figcaption></figure>
-  <figure class="sc-fig"><img data-zoomable src="{{ 'assets/img/scara-yolo-loss.png' | relative_url }}" alt="YOLOv11n loss and mAP curves"><figcaption>Training and validation losses and mAP over 50 epochs.</figcaption></figure>
-  <figure class="sc-fig"><img data-zoomable src="{{ 'assets/img/scara-yolo-confusion.png' | relative_url }}" alt="Normalised confusion matrix"><figcaption>Normalised confusion matrix: green pieces are recognised best, crosses worst.</figcaption></figure>
-</div>
-
-**Kinematics & mechanism**
-
-All four joint axes are vertical, so the problem splits cleanly: the planar position depends only on the shoulder and elbow, the height only on the vertical stage, and the tool angle is the sum of the three rotations. Forward kinematics chain four Denavit–Hartenberg transforms; inverse kinematics use the law of cosines for the two-link arm (L1 = 150 mm, L2 = 110 mm), give an elbow-up and an elbow-down solution and keep the one closest to the current pose. A target is reachable only between 50 and 250 mm from the base.
-
 <style>
   .ik { border: 1px solid rgba(128,128,128,.3); border-radius: 12px; padding: 1rem; margin: 1.25rem 0 1.75rem; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.2rem; align-items: center; }
   .ik svg { width: 100%; height: auto; max-height: 440px; touch-action: manipulation; cursor: crosshair; user-select: none; }
@@ -204,6 +124,101 @@ All four joint axes are vertical, so the problem splits cleanly: the planar posi
   </div>
 </div>
 <script src="{{ '/assets/js/scara-ik.js' | relative_url }}" defer></script>
+<!-- PROJECT-SNAPSHOT:END -->
+
+## My contribution {#my-contribution}
+
+- <span class="who me">Me</span> **Computer vision:** the classical OpenCV pipeline (edge detection, HSV segmentation, shape classification, grip angle) and its integration with the robot over MQTT
+- <span class="who me">Me</span> **Pixel-to-robot coordinates:** the ArUco homography that converts image pixels into robot millimetres
+- <span class="who me">Me</span> **Machine learning:** the YOLOv11n workflow: automatic pre-annotation, dataset split, training and evaluation
+- <span class="who me">Me</span> **PCB design:** the single-layer control board in Altium Designer (ESP32, stepper and DC drivers, encoders, power distribution)
+- <span class="who me">Me</span> **Kinematics & control:** my own forward and inverse kinematics in MATLAB (each member derived them individually) and PID joint control in Simulink; with the team, Simulink and Simscape Multibody models of the gantry robot
+- <span class="who team">Team</span> **Shared work:** breadboard prototype, motor and driver selection, and the homing sensors — the Z-axis limit switch and the AS5600 on the wrist, validated against known reference angles; the MQTT link between the vision host, the broker and the ESP32; co-author of the robot datasheet
+
+<span class="who team">Team</span> Teammates built the C++ kinematics and firmware architecture on the ESP32, the MATLAB App Designer HMI, the final Simscape model of the SCARA and the mechanical structure.
+
+<!-- DESIGN-AT-A-GLANCE:START -->
+<style>
+  .dag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; margin: 1rem 0 1.25rem; }
+  .dag-fig { margin: 0; border: 1px solid rgba(128,128,128,.25); border-radius: 10px; overflow: hidden; }
+  .dag-fig img { display: block; width: 100%; height: 190px; object-fit: contain; background: rgba(128,128,128,.06); }
+  .dag-fig figcaption { padding: .4rem .6rem; font-size: .78rem; line-height: 1.3; opacity: .85; border-top: 1px solid rgba(128,128,128,.2); }
+  .dag-table { width: 100%; border-collapse: collapse; font-size: .9rem; margin: .5rem 0 1rem; }
+  .dag-table th, .dag-table td { border: 1px solid rgba(128,128,128,.3); padding: .45rem .6rem; vertical-align: top; text-align: left; }
+  .dag-table th { background: rgba(128,128,128,.08); }
+  .pj-toc { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .5rem; margin: 1.25rem 0 0; font-size: .85rem; }
+  .pj-toc span { font-weight: 800; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; opacity: .65; margin-right: .2rem; }
+  .pj-toc a { padding: .2rem .7rem; border-radius: 999px; border: 1px solid rgba(128,128,128,.4); text-decoration: none; }
+  .pj-toc a:hover { border-color: var(--global-theme-color); }
+  .who { display: inline-block; font-size: .68rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; padding: .05rem .45rem; border-radius: 4px; margin-right: .35rem; vertical-align: .1em; }
+  .who.me { background: var(--global-theme-color); color: var(--global-bg-color); }
+  .who.team { border: 1px solid rgba(128,128,128,.6); opacity: .85; }
+  .wu-time { font-weight: 500; font-size: .85rem; opacity: .65; margin-left: .4rem; }
+  .pj-next { display: grid; grid-template-columns: 1fr auto 1fr; gap: .8rem; align-items: center; margin: 3rem 0 1rem; }
+  .pj-next a { border: 1px solid rgba(128,128,128,.35); border-radius: 10px; padding: .6rem .9rem; text-decoration: none; font-size: .9rem; line-height: 1.3; }
+  .pj-next a small { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .6; }
+  .pj-next .pj-all { text-align: center; }
+  .pj-next .pj-n { text-align: right; }
+  @media (max-width: 640px) { .pj-next { grid-template-columns: 1fr 1fr; } .pj-next .pj-all { grid-column: 1 / -1; order: 3; } }
+  details.writeup { margin: 1.5rem 0; border: 1px solid rgba(128,128,128,.3); border-radius: 10px; padding: .6rem 1rem; }
+  details.writeup > summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; margin-bottom: 1.25rem; }
+  details.writeup > summary + * { margin-top: 0.5rem; }
+</style>
+
+## Design at a glance
+
+<div class="dag-grid">
+  <figure class="dag-fig"><img data-zoomable src="{{ 'assets/img/scara-cad.png' | relative_url }}" alt="CAD model (4 DoF)" loading="lazy"><figcaption>CAD model (4 DoF)</figcaption></figure>
+  <figure class="dag-fig"><img data-zoomable src="{{ 'assets/img/scara-workspace.png' | relative_url }}" alt="Reachable workspace 50&ndash;250 mm" loading="lazy"><figcaption>Reachable workspace 50&ndash;250 mm</figcaption></figure>
+  <figure class="dag-fig"><img data-zoomable src="{{ 'assets/img/scara-pcb-3d.png' | relative_url }}" alt="Control PCB, 3D view (Altium)" loading="lazy"><figcaption>Control PCB, 3D view (Altium)</figcaption></figure>
+  <figure class="dag-fig"><img data-zoomable src="{{ 'assets/img/scara-cv-detection.jpg' | relative_url }}" alt="Shape/colour detection" loading="lazy"><figcaption>Shape/colour detection</figcaption></figure>
+</div>
+
+**Design decisions, from first principles**
+
+<table class="dag-table">
+  <tr><th>Decision</th><th>Engineering reasoning</th><th>Result</th></tr>
+  <tr><td>All joint axes vertical</td><td>Decouples the problem: planar position from shoulder and elbow, height from the Z stage; inverse kinematics in closed form with the law of cosines</td><td>Forward kinematics mean error 4.0 mm, inverse 6.9 mm</td></tr>
+  <tr><td>L1 = 150 mm, L2 = 110 mm</td><td>Annular workspace from |L1&minus;L2| to L1+L2 covers the 25 cm task radius</td><td>Reachable area 50&ndash;250 mm from the base</td></tr>
+  <tr><td>Steppers on J1/J2, absolute encoder on the wrist, limit-switch homing</td><td>Steppers give position without feedback, so accuracy depends on a correct home reference</td><td>Homing identified as the main error source</td></tr>
+  <tr><td>YOLOv11n on top of the HSV pipeline</td><td>HSV thresholds shift with lighting; a trained detector is more robust</td><td>mAP@0.5 = 0.72; 5 of 6 parts sorted, ~14 s/cycle</td></tr>
+</table>
+<!-- DESIGN-AT-A-GLANCE:END -->
+
+<details class="writeup" id="full-write-up" markdown="1">
+<summary>Read the full technical write-up <span class="wu-time">≈ 9 min</span></summary>
+
+**Challenge**
+
+Identify, pick and place flat pieces that differ in shape, colour and orientation inside a 25 cm-radius workspace, and sort each one into its designated area without human intervention. The pieces come in five shapes (square, circle, triangle, cross, pentagon) and four colours. The arm has two revolute joints driven by NEMA 17 steppers (shoulder and elbow), a lead-screw vertical stage driven by a DC motor with encoder, a wrist closed around an AS5600 absolute encoder and a servo gripper, built in PETG with aluminium bars. Design and Development of Robots, Tec de Monterrey, team of four.
+
+**Computer vision**
+
+A smartphone mounted 500 mm above the workspace, optical axis vertical, streams to the PC; a script captures one frame at 1280 × 720 px. Four ArUco markers at known corners of a 562 × 562 mm area define a homography from image pixels to robot millimetres.
+
+<div class="sc-grid">
+  <figure class="sc-fig tall"><img data-zoomable src="{{ 'assets/img/scara-camera.jpg' | relative_url }}" alt="Overhead camera setup"><figcaption>Overhead camera 500 mm above the workspace, with the ArUco markers at the corners.</figcaption></figure>
+  <figure class="sc-fig"><img data-zoomable src="{{ 'assets/img/scara-cv-homography.jpg' | relative_url }}" alt="ArUco markers detected for the homography"><figcaption>ArUco detection: the marker centroids (red) define the pixel-to-millimetre homography.</figcaption></figure>
+</div>
+
+The classical pipeline builds an edge map (Gaussian blur, Laplacian, Otsu), segments each colour in HSV (red needs two hue ranges because hue wraps around) and splits touching pieces with a watershed. Shapes are classified by solidity, convexity deficit and circularity: the cross is caught first because it is the only non-convex piece, and the others are decided by a vote of `approxPolyDP` at three tolerances. The grip angle comes from the minimum-area rectangle, adjusted to each shape's symmetry so the wrist turns as little as possible, and every piece is published over MQTT as `shape, colour, x, y, angle`.
+
+<div class="sc-grid">
+  <figure class="sc-fig"><img data-zoomable src="{{ 'assets/img/scara-cv-detection.jpg' | relative_url }}" alt="Classified shapes on the workspace"><figcaption>Final detection: each piece labelled with its ID, shape and colour.</figcaption></figure>
+  <figure class="sc-fig"><img data-zoomable src="{{ 'assets/img/scara-cv-grip.jpg' | relative_url }}" alt="Grip angles overlaid on the workspace"><figcaption>Grip angles computed for each piece, using its symmetry to minimise wrist travel.</figcaption></figure>
+</div>
+
+Because HSV thresholds are sensitive to lighting and to close colours, I trained a YOLOv11n detector on images of the real workspace (16 classes, 80/20 split, 50 epochs). The classical pipeline pre-annotated every image, so labelling took about 30 minutes instead of 3–4 hours. The model reached mAP@0.5 = 0.72; the weakest classes were the crosses, which had only 62–94 examples against 1,580 for the blue square — the class imbalance, not the model, is the main limit.
+
+<div class="sc-grid">
+  <figure class="sc-fig"><img data-zoomable src="{{ 'assets/img/scara-yolo-preannot.jpg' | relative_url }}" alt="Training image of the workspace"><figcaption>Training image captured on the real workspace, with pieces in varied positions, orientations and colours.</figcaption></figure>
+  <figure class="sc-fig"><img data-zoomable src="{{ 'assets/img/scara-yolo-loss.png' | relative_url }}" alt="YOLOv11n loss and mAP curves"><figcaption>Training and validation losses and mAP over 50 epochs.</figcaption></figure>
+  <figure class="sc-fig"><img data-zoomable src="{{ 'assets/img/scara-yolo-confusion.png' | relative_url }}" alt="Normalised confusion matrix"><figcaption>Normalised confusion matrix: green pieces are recognised best, crosses worst.</figcaption></figure>
+</div>
+
+**Kinematics & mechanism**
+
+All four joint axes are vertical, so the problem splits cleanly: the planar position depends only on the shoulder and elbow, the height only on the vertical stage, and the tool angle is the sum of the three rotations. Forward kinematics chain four Denavit–Hartenberg transforms; inverse kinematics use the law of cosines for the two-link arm (L1 = 150 mm, L2 = 110 mm), give an elbow-up and an elbow-down solution and keep the one closest to the current pose. A target is reachable only between 50 and 250 mm from the base.
 
 <div class="sc-grid">
   <figure class="sc-fig"><img data-zoomable src="{{ 'assets/img/scara-cad.png' | relative_url }}" alt="CAD model of the SCARA robot"><figcaption>CAD model of the robot.</figcaption></figure>
@@ -271,6 +286,9 @@ The vision host, the ESP32 and the HMI never talk directly: they publish and sub
 
 **Stack:** Python, OpenCV, NumPy, Ultralytics YOLOv11n, LabelImg · ESP32, C++ (ESP-IDF, PlatformIO), FreeRTOS · MQTT (Mosquitto), I²C · Altium Designer · MATLAB, Simulink, Simscape Multibody
 
-<div class="back-to-projects" style="margin: 3rem 0 1rem; text-align: center">
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/projects/#academic' | relative_url }}">← Back to projects</a>
-</div>
+<nav class="pj-next" aria-label="More projects">
+  <a class="pj-p" href="{{ '/projects/orza-digital-twin/' | relative_url }}"><small>← Previous</small>ORZA Tech digital twin</a>
+  <a class="pj-all" href="{{ '/projects/#academic' | relative_url }}">All projects</a>
+  <a class="pj-n" href="{{ '/projects/endress-viscosity/' | relative_url }}"><small>Next →</small>Endress+Hauser viscosity station</a>
+</nav>
+<script src="{{ '/assets/js/project-nav.js' | relative_url }}" defer></script>
