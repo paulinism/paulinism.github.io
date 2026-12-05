@@ -56,6 +56,65 @@ tools: ["Altium", "ESP32", "C/C++", "CAN", "MQTT", "Python"]
   <figure class="tel-fig photo"><img data-zoomable src="{{ 'assets/img/tel-award-2025.jpg' | relative_url }}" alt="Data and Telemetry Award, Shell Eco-marathon Americas 2025"><figcaption>1.er lugar, Data &amp; Telemetry Award — Shell Eco-marathon Americas 2025.</figcaption></figure>
 </div>
 
+<!-- PROJECT-SNAPSHOT:START -->
+<link rel="stylesheet" href="{{ '/assets/styles/project-snapshot.css' | relative_url }}">
+
+<nav class="pj-toc" aria-label="En esta página"><span>En esta página</span><a href="#overview">Resumen</a><a href="#how-it-works">Cómo funciona</a><a href="#my-contribution">Mi aporte</a><a href="#design-at-a-glance">Decisiones de diseño</a><a href="#full-write-up">Descripción completa · 9 min</a></nav>
+
+<div class="snap" id="overview">
+  <p class="snap-h">Resumen del proyecto</p>
+  <div class="snap-4">
+    <div><h4>Problema</h4><p>El equipo no tenía telemetría: no había forma de ver qué hacía el tren motriz en pista ni de elegir una estrategia de manejo con datos.</p></div><div><h4>Mi rol</h4><p>Líder de PCB en tres generaciones de placas, firmware con el equipo; capitana y líder de telemetría 2025–26.</p></div><div><h4>Resultado</h4><p>Datos en vivo para el pit y el piloto, cada vuelta guardada en SD, y el 1.º y 2.º lugar del Data &amp; Telemetry Award.</p></div>
+    <div><h4>Herramientas</h4><div class="snap-chips"><span>Altium</span><span>ESP32-C5</span><span>C/C++</span><span>CAN</span><span>MQTT</span><span>MATLAB</span><span>Python</span></div></div>
+  </div>
+  <div class="snap-kpis">
+    <div class="snap-kpi"><b>1.º y 2.º</b><span>Data &amp; Telemetry Award, 2025 y 2026</span></div><div class="snap-kpi"><b>1 kHz</b><span>registro de corriente en microSD</span></div><div class="snap-kpi"><b>~80 s</b><span>reserva con supercapacitores tras un corte</span></div><div class="snap-kpi"><b>14.1 %</b><span>diferencia de eficiencia medida: acelerador constante vs pulse-and-glide</span></div>
+  </div>
+</div>
+
+## Arquitectura del sistema (placa US 2026) {#how-it-works}
+
+<div class="arch">
+  <div class="arch-col">
+    <h4>Sensado</h4>
+    <div class="arch-box">Corriente del motor<small>INA240A1 + shunt de 5 m&Omega;</small></div>
+    <div class="arch-box">Voltaje de batería<small>divisor de voltaje</small></div>
+    <div class="arch-box">Posición<small>GPS NEO-6M</small></div>
+    <div class="arch-box">Aceleración<small>IMU MPU6050</small></div>
+    <div class="arch-box">Entradas del piloto<small>ADC ADS1115</small></div>
+  </div>
+  <div class="arch-arrow" aria-hidden="true"></div>
+  <div class="arch-core">
+    <b>ESP32-C5</b>
+    Firmware en C/C++<br>SPI · I&sup2;C · UART · CAN (TWAI)
+    <div class="arch-box">Controlador del motor<small>bidireccional por CAN</small></div>
+    <div class="arch-box">Reserva con supercapacitores<small>sigue registrando ~80 s tras un corte</small></div>
+  </div>
+  <div class="arch-arrow" aria-hidden="true"></div>
+  <div class="arch-col">
+    <h4>Salidas</h4>
+    <div class="arch-box">Tarjeta microSD<small>registro a 1 kHz, se escribe primero</small></div>
+    <div class="arch-box">Wi-Fi, antena en el parabrisas<small>MQTT al dashboard del pit</small></div>
+    <div class="arch-box">Pantalla del piloto<small>valores en vivo en la cabina</small></div>
+    <div class="arch-box">Análisis de estrategia<small>mapas de pista en MATLAB, simulador</small></div>
+  </div>
+</div>
+<p class="arch-note">Ruta de datos de la placa US 2026. Las placas anteriores usaban un módulo de corriente de efecto Hall y un ESP32.</p>
+<!-- PROJECT-SNAPSHOT:END -->
+
+## Mi aporte {#my-contribution}
+
+Colíder de electrónica y piloto de reserva (2024–25), capitana del equipo, líder de telemetría y piloto principal (2025–26) y mentora (2026).
+
+- <span class="who me">Yo</span> **Diseño de PCB:** el breakout de medición de corriente con INA240 y la placa de telemetría de Brazil 2025; principal contribuidora en la placa de US 2026 y codiseñadora de la revisión de Brazil 2026
+- <span class="who me">Yo</span> **Medición de corriente:** el sensor bidireccional con shunt, desde un prototipo grabado a mano hasta una placa fabricada
+- <span class="who shared">Compartido</span> **Firmware:** CAN con el controlador de motor propio del equipo (incluido el circuito transceptor), drivers de tarjeta SD, SPI, I²C y UART, adquisición de corriente y voltaje
+- <span class="who shared">Compartido</span> **GPS:** configuré el receptor NEO-6M en u-blox u-center
+- <span class="who shared">Compartido</span> **Pantalla del piloto y análisis de pista:** definí lo que ve el piloto; reconstrucción 3D en MATLAB de los circuitos de Indianápolis y Río de Janeiro a partir de datos GPS
+- <span class="who shared">Compartido</span> **Trabajo compartido:** supervisé el módulo de supercapacitores (construido por José Diego González), el análisis de datos en Altair, las pruebas en el banco con simulador y los requisitos de la plataforma web
+
+<span class="who team">Equipo</span> Mis compañeros construyeron la plataforma web y los dashboards; la revisión de hardware de Brazil 2026 la dirigió José Diego González bajo mi supervisión.
+
 <!-- DESIGN-AT-A-GLANCE:START -->
 <style>
   .dag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; margin: 1rem 0 1.25rem; }
@@ -70,7 +129,7 @@ tools: ["Altium", "ESP32", "C/C++", "CAN", "MQTT", "Python"]
   details.writeup > summary + * { margin-top: 0.5rem; }
 </style>
 
-## El diseño de un vistazo
+## El diseño de un vistazo {#design-at-a-glance}
 
 <div class="dag-grid">
   <figure class="dag-fig"><img data-zoomable src="{{ 'assets/img/tel-pcb-us26-render.jpg' | relative_url }}" alt="Placa US 2026, Altium 3D" loading="lazy"><figcaption>Placa US 2026, Altium 3D</figcaption></figure>
@@ -91,27 +150,12 @@ tools: ["Altium", "ESP32", "C/C++", "CAN", "MQTT", "Python"]
 </table>
 <!-- DESIGN-AT-A-GLANCE:END -->
 
-<details class="writeup" markdown="1" open>
-<summary>Descripción técnica completa</summary>
+<details class="writeup" id="full-write-up" markdown="1">
+<summary>Leer la descripción técnica completa <span class="wu-time">≈ 9 min</span></summary>
 
 **Reto**
 
 En Shell Eco-marathon los equipos compiten por eficiencia energética, no por velocidad: gana quien recorre la distancia con menos energía. Dos cosas deciden el resultado — cómo usa el piloto el acelerador y si el equipo puede ver lo que está haciendo el tren motriz. Cuando entré al equipo de electrónica, EcoVolt CCM no tenía telemetría. Los objetivos: medir el voltaje de la batería y la corriente bidireccional del motor, además de posición, aceleración y las entradas del piloto; sacar los datos de un auto de fibra de carbono en movimiento; no perder nunca los datos de una corrida; y convertir los datos en decisiones de manejo.
-
-<a id="my-contribution"></a>
-
-**Mi aporte**
-
-Colíder de electrónica y piloto de reserva (2024–25), capitana del equipo, líder de telemetría y piloto principal (2025–26) y mentora (2026).
-
-- **Diseño de PCB:** el breakout de medición de corriente con INA240 y la placa de telemetría de Brazil 2025; principal contribuidora en la placa de US 2026 y codiseñadora de la revisión de Brazil 2026
-- **Medición de corriente:** el sensor bidireccional con shunt, desde un prototipo grabado a mano hasta una placa fabricada
-- **Firmware:** CAN con el controlador de motor propio del equipo (incluido el circuito transceptor), drivers de tarjeta SD, SPI, I²C y UART, adquisición de corriente y voltaje
-- **GPS:** configuré el receptor NEO-6M en u-blox u-center
-- **Pantalla del piloto y análisis de pista:** definí lo que ve el piloto; reconstrucción 3D en MATLAB de los circuitos de Indianápolis y Río de Janeiro a partir de datos GPS
-- **Con otros:** supervisé el módulo de supercapacitores (construido por José Diego González), el análisis de datos en Altair, las pruebas en el banco con simulador y los requisitos de la plataforma web
-
-Mis compañeros construyeron la plataforma web y los dashboards; la revisión de hardware de Brazil 2026 la dirigió José Diego González bajo mi supervisión.
 
 **Hardware eléctrico del vehículo**
 
@@ -288,6 +332,9 @@ Construí en Process Simulate un modelo virtual del piloto con mis propias medid
 **Resultado:** 1.er lugar (2025) y 2.º lugar (2026), Data & Telemetry Award; Mención honorífica, Altair Global Student Contest 2025.
 **Stack:** Altium Designer, ESP32-C3/C5, C++, INA240, ADS1115, CAN (TWAI), SPI, I²C, UART, MQTT, u-blox u-center, MATLAB, Altair AI Studio, pruebas en banco con Assetto Corsa
 
-<div class="back-to-projects" style="margin: 3rem 0 1rem; text-align: center">
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/es/projects/#extracurricular' | relative_url }}">← Volver a proyectos</a>
-</div>
+<nav class="pj-next" aria-label="Todos los proyectos">
+  <a class="pj-p" href="{{ '/es/projects/agv-platform/' | relative_url }}"><small>← Anterior</small>Plataforma AGV de elevación y pesaje</a>
+  <a class="pj-all" href="{{ '/es/projects/#academic' | relative_url }}">Todos los proyectos</a>
+  <a class="pj-n" href="{{ '/es/projects/ecovolt-inventory/' | relative_url }}"><small>Siguiente →</small>Sistema de inventario EcoVolt</a>
+</nav>
+<script src="{{ '/assets/js/project-nav.js' | relative_url }}" defer></script>

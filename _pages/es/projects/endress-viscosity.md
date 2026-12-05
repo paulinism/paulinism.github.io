@@ -41,6 +41,59 @@ tools: ["Altium", "Amp. operacionales", "ESP32", "LabVIEW", "OpenPLC"]
   <figure class="vis-fig full"><img data-zoomable src="{{ 'assets/img/visc-system-test.jpg' | relative_url }}" alt="Sistema integrado durante la presentación final"><figcaption>Construcción: sistema integrado presentado como prototipo final, con relevadores, paro de emergencia, bomba de agua, clasificación de recipientes, motores a pasos, motor DC con encoder, sensores infrarrojos y bandas transportadoras para mover los recipientes.</figcaption></figure>
 </div>
 
+<!-- PROJECT-SNAPSHOT:START -->
+<link rel="stylesheet" href="{{ '/assets/styles/project-snapshot.css' | relative_url }}">
+
+<nav class="pj-toc" aria-label="En esta página"><span>En esta página</span><a href="#overview">Resumen</a><a href="#how-it-works">Cómo funciona</a><a href="#my-contribution">Mi aporte</a><a href="#design-at-a-glance">Decisiones de diseño</a><a href="#full-write-up">Descripción completa · 5 min</a></nav>
+
+<div class="snap" id="overview">
+  <p class="snap-h">Resumen del proyecto</p>
+  <div class="snap-4">
+    <div><h4>Problema</h4><p>Medir viscosidad sin un viscosímetro comercial, dentro de un ciclo automático que identifica, mide, diluye (±10 %) y clasifica cada muestra.</p></div><div><h4>Mi rol</h4><p>Líder de PCB y embebidos en un equipo de cuatro: las tres placas en Altium, la cadena de acondicionamiento de señal y el firmware del ESP32 con un compañero.</p></div><div><h4>Resultado</h4><p>252 cP y 1676 cP separados de forma confiable en una ventana de 6 mV, en una demo integrada con Endress+Hauser.</p></div>
+    <div><h4>Herramientas</h4><div class="snap-chips"><span>Altium</span><span>Amplificadores operacionales</span><span>Multisim</span><span>ESP32</span><span>LabVIEW</span><span>PLC</span></div></div>
+  </div>
+  <div class="snap-kpis">
+    <div class="snap-kpi"><b>× 400</b><span>ganancia en dos etapas (×100, ×4)</span></div><div class="snap-kpi"><b>6 mV</b><span>ventana de señal a 30 RPM</span></div><div class="snap-kpi"><b>252 vs 1676 cP</b><span>separados de forma confiable</span></div><div class="snap-kpi"><b>3</b><span>placas diseñadas, 2 fabricadas por JLCPCB</span></div>
+  </div>
+</div>
+
+## Cadena de medición de la señal {#how-it-works}
+
+<div class="arch">
+  <div class="arch-col">
+    <h4>Sensado y acondicionamiento</h4>
+    <div class="arch-box">Motor del husillo<small>30 RPM constantes, PID apagado</small></div>
+    <div class="arch-box">Shunt de 1 &Omega;<small>61–67 mV</small></div>
+    <div class="arch-box">Placa de op-amps<small>×100 y luego ×4 (≈ 400)</small></div>
+    <div class="arch-box">Convertidor de nivel<small>de 5 V a 3.3 V</small></div>
+  </div>
+  <div class="arch-arrow" aria-hidden="true"></div>
+  <div class="arch-core">
+    <b>ESP32 maestro</b>
+    ADC y filtro de promedio móvil<br>rutinas de homing y medición
+    <div class="arch-box">Etiqueta de color<small>leída por I&sup2;C</small></div>
+    <div class="arch-box">ESP32 esclavo<small>enlace UART</small></div>
+  </div>
+  <div class="arch-arrow" aria-hidden="true"></div>
+  <div class="arch-col">
+    <h4>Salidas</h4>
+    <div class="arch-box">HMI en LabVIEW<small>por Bluetooth</small></div>
+    <div class="arch-box">Bomba, ventilador, buzzer<small>controlados por la placa esclava</small></div>
+    <div class="arch-box">Estaciones PLC<small>alimentación y clasificación</small></div>
+  </div>
+</div>
+<p class="arch-note">La fricción viscosa aumenta el par del motor, y el par es proporcional a la corriente: el shunt convierte eso en voltaje.</p>
+<!-- PROJECT-SNAPSHOT:END -->
+
+## Mi aporte {#my-contribution}
+
+- <span class="who me">Yo</span> **Diseño de PCB:** diseñé las tres placas de la estación de medición en Altium Designer — las placas maestra y esclava con ESP32 (dos capas, ancho de pistas según IPC-2221, fabricadas por JLCPCB) y la placa de amplificadores operacionales para medir la viscosidad, que armé en placa fenólica de cobre para poder depurar y ajustar el circuito
+- <span class="who shared">Compartido</span> **Acondicionamiento de señal:** codesarrollé la cadena de medición de corriente (shunt de 1 Ω, amplificación de dos etapas con UA741, ganancia de unas 400×), la simulé a 61 mA y 67 mA y la verifiqué en nuestro propio PCB
+- <span class="who shared">Compartido</span> **Embebidos** (codesarrollado con un compañero): rutinas de homing y medición, filtrado de promedio móvil de la señal de corriente, lectura de la etiqueta de color por I²C, enlace Bluetooth con la HMI en LabVIEW, UART entre los dos ESP32 y la canción que toca el buzzer de la placa esclava mientras se mueven los motores (se detiene durante las revisiones de vaso, color y viscosidad)
+- <span class="who shared">Compartido</span> **PLC y manufactura:** coconstruí las bandas transportadoras, coprogramé la lógica ladder y coloqué y calibré los sensores FC-51
+
+<span class="who team">Equipo</span> Mis compañeros se encargaron del diseño mecánico de las estaciones, el diseño de la secuencia del PLC y la HMI en LabVIEW.
+
 <!-- DESIGN-AT-A-GLANCE:START -->
 <style>
   .dag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; margin: 1rem 0 1.25rem; }
@@ -55,7 +108,7 @@ tools: ["Altium", "Amp. operacionales", "ESP32", "LabVIEW", "OpenPLC"]
   details.writeup > summary + * { margin-top: 0.5rem; }
 </style>
 
-## El diseño de un vistazo
+## El diseño de un vistazo {#design-at-a-glance}
 
 <div class="dag-grid">
   <figure class="dag-fig"><img data-zoomable src="{{ 'assets/img/visc-opamp-board.jpg' | relative_url }}" alt="Placa de amplificadores operacionales armada y cableada" loading="lazy"><figcaption>Placa de amplificadores operacionales armada y cableada</figcaption></figure>
@@ -75,21 +128,12 @@ tools: ["Altium", "Amp. operacionales", "ESP32", "LabVIEW", "OpenPLC"]
 </table>
 <!-- DESIGN-AT-A-GLANCE:END -->
 
-<details class="writeup" markdown="1" open>
-<summary>Descripción técnica completa</summary>
+<details class="writeup" id="full-write-up" markdown="1">
+<summary>Leer la descripción técnica completa <span class="wu-time">≈ 5 min</span></summary>
 
 **Reto**
 
 Automatizar un ciclo completo de manejo de fluidos: identificar una muestra por su etiqueta de color, medir su viscosidad, diluirla a un objetivo (±10 %) y luego clasificarla. Dos restricciones definieron el diseño: la viscosidad debía inferirse a partir de la corriente del motor del husillo, sin viscosímetro comercial, y el control se repartió entre estaciones con PLC (suministro y clasificación) y una estación con ESP32 (medición), que se comunican entre sí.
-
-**Mi aporte**
-
-- **Diseño de PCB:** diseñé las tres placas de la estación de medición en Altium Designer — las placas maestra y esclava con ESP32 (dos capas, ancho de pistas según IPC-2221, fabricadas por JLCPCB) y la placa de amplificadores operacionales para medir la viscosidad, que armé en placa fenólica de cobre para poder depurar y ajustar el circuito
-- **Acondicionamiento de señal:** codesarrollé la cadena de medición de corriente (shunt de 1 Ω, amplificación de dos etapas con UA741, ganancia de unas 400×), la simulé a 61 mA y 67 mA y la verifiqué en nuestro propio PCB
-- **Embebidos** (codesarrollado con un compañero): rutinas de homing y medición, filtrado de promedio móvil de la señal de corriente, lectura de la etiqueta de color por I²C, enlace Bluetooth con la HMI en LabVIEW, UART entre los dos ESP32 y la canción que toca el buzzer de la placa esclava mientras se mueven los motores (se detiene durante las revisiones de vaso, color y viscosidad)
-- **PLC y manufactura:** coconstruí las bandas transportadoras, coprogramé la lógica ladder y coloqué y calibré los sensores FC-51
-
-Mis compañeros se encargaron del diseño mecánico de las estaciones, el diseño de la secuencia del PLC y la HMI en LabVIEW.
 
 **Integración**
 
@@ -168,6 +212,9 @@ La idea original de clasificación (un motor a pasos con tornillo y resorte, com
   <figure class="vis-fig full"><img data-zoomable src="{{ 'assets/img/visc-endress-visit.jpg' | relative_url }}" alt="El equipo en Endress+Hauser"><figcaption>El equipo en Endress+Hauser, frente a su instrumentación de procesos.</figcaption></figure>
 </div>
 
-<div class="back-to-projects" style="margin: 3rem 0 1rem; text-align: center">
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/es/projects/#academic' | relative_url }}">← Volver a proyectos</a>
-</div>
+<nav class="pj-next" aria-label="Todos los proyectos">
+  <a class="pj-p" href="{{ '/es/projects/scara-robot/' | relative_url }}"><small>← Anterior</small>Robot SCARA pick-and-place</a>
+  <a class="pj-all" href="{{ '/es/projects/#academic' | relative_url }}">Todos los proyectos</a>
+  <a class="pj-n" href="{{ '/es/projects/agv-platform/' | relative_url }}"><small>Siguiente →</small>Plataforma AGV de elevación y pesaje</a>
+</nav>
+<script src="{{ '/assets/js/project-nav.js' | relative_url }}" defer></script>

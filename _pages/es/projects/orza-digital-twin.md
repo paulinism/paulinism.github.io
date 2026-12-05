@@ -41,6 +41,67 @@ tools: ["TIA Portal", "S7-1500", "WinCC", "Process Simulate", "UR5", "Cognex"]
   <figure class="oz-fig"><video src="{{ 'assets/img/orza-general-dt.mp4' | relative_url }}" poster="{{ 'assets/img/orza-general-dt-poster.jpg' | relative_url }}" controls preload="metadata" playsinline></video><figcaption>Recorrido narrado: desecho de una pieza, la celda CNC funcionando en Process Simulate y una explicación de cómo la HMI y la lógica del PLC trabajan junto con la simulación.</figcaption></figure>
 </div>
 
+<!-- PROJECT-SNAPSHOT:START -->
+<link rel="stylesheet" href="{{ '/assets/styles/project-snapshot.css' | relative_url }}">
+
+<nav class="pj-toc" aria-label="En esta página"><span>En esta página</span><a href="#overview">Resumen</a><a href="#how-it-works">Cómo funciona</a><a href="#my-contribution">Mi aporte</a><a href="#design-at-a-glance">Decisiones de diseño</a><a href="#full-write-up">Descripción completa · 7 min</a></nav>
+
+<div class="snap" id="overview">
+  <p class="snap-h">Resumen del proyecto</p>
+  <div class="snap-4">
+    <div><h4>Problema</h4><p>Poner en marcha una celda de manufactura CNC flexible totalmente en software, sin PLCs, robots ni AGVs físicos (reto ORZA Tech).</p></div><div><h4>Mi rol</h4><p>Mi estación, la celda de fresado CNC: el programa ladder completo, su gemelo digital, la integración del UR5, la HMI en WinCC, el SCADA y el CAM.</p></div><div><h4>Resultado</h4><p>Ciclos completos con ramas de retrabajo y desecho; la corrida de demostración produjo 11 piezas, todas OK.</p></div>
+    <div><h4>Herramientas</h4><div class="snap-chips"><span>TIA Portal</span><span>S7-1500</span><span>PLCSIM Advanced</span><span>Process Simulate</span><span>UR5 VRC</span><span>Cognex</span><span>WinCC</span><span>SOLIDWORKS CAM</span></div></div>
+  </div>
+  <div class="snap-kpis">
+    <div class="snap-kpi"><b>35</b><span>pasos en la secuencia del PLC, sin temporizadores</span></div><div class="snap-kpi"><b>11 / 11</b><span>piezas OK en la corrida de demostración</span></div><div class="snap-kpi"><b>≈ 12.8 min</b><span>ciclo de maquinado de la pieza P2</span></div><div class="snap-kpi"><b>0</b><span>hardware físico: 100 % virtual</span></div>
+  </div>
+</div>
+
+## Ciclo de puesta en marcha virtual {#how-it-works}
+
+<div class="arch">
+  <div class="arch-col">
+    <h4>Control</h4>
+    <div class="arch-box">S7-1500 virtual<small>programa ladder en PLCSIM Advanced</small></div>
+    <div class="arch-box">HMI en WinCC<small>modo automático y manual</small></div>
+    <div class="arch-box">Sensor de campo<small>Modbus TCP en C#</small></div>
+  </div>
+  <div class="arch-arrow" aria-hidden="true"></div>
+  <div class="arch-core">
+    <b>Gemelo en Process Simulate</b>
+    Cada actuador y sensor<br>mapeado a E/S del PLC
+    <div class="arch-box">Robots UR5<small>Virtual Robot Controller, handshake digital</small></div>
+    <div class="arch-box">Inspección Cognex<small>OK, retrabajo o desecho</small></div>
+  </div>
+  <div class="arch-arrow" aria-hidden="true"></div>
+  <div class="arch-col">
+    <h4>Planta y datos</h4>
+    <div class="arch-box">Fresado CNC de la pieza P2<small>seis herramientas, código G</small></div>
+    <div class="arch-box">Ruteo por calidad<small>el PLC elige la siguiente banda</small></div>
+    <div class="arch-box">SCADA<small>rendimiento, desecho, Micro OEE</small></div>
+    <div class="arch-box">Estación de ensamble<small>enlace S7 GET/PUT con alarma</small></div>
+  </div>
+</div>
+<p class="arch-note">Las señales van en ambos sentidos: el gemelo reporta cada sensor al PLC, que solo avanza cuando la planta confirma.</p>
+<!-- PROJECT-SNAPSHOT:END -->
+
+## Mi aporte — celda de fresado CNC (estación 3) {#my-contribution}
+
+- <span class="who me">Yo</span> **Programa del PLC (el núcleo del reto):** el programa ladder completo en TIA Portal para un S7-1500 virtual en PLCSIM Advanced: secuencia de 35 pasos, enclavamientos, paro de seguridad, modo manual, ruteo por calidad, recetas, KPIs y registro
+- <span class="who me">Yo</span> **Gemelo digital:** mi celda en Process Simulate (rack del proveedor con actuador neumático, AGV, dos transportadores, tres robots UR5, fresadora CNC y cámara de inspección), con cada actuador y sensor mapeado a las E/S del PLC
+- <span class="who me">Yo</span> **Integración del robot:** un UR5 en modo Virtual Robot Controller que ejecuta su propio programa en PolyScope, sincronizado con el PLC mediante un handshake digital
+- <span class="who me">Yo</span> **HMI y SCADA:** las pantallas de operador en WinCC de la celda y la pantalla de KPIs de toda la planta
+- <span class="who me">Yo</span> **Maquinado:** el modelo en SOLIDWORKS CAM de la pieza P2 y un análisis bloque por bloque de su código G
+- <span class="who me">Yo</span> **Comunicación:** un sensor de campo Modbus TCP en C# y el enlace S7 GET/PUT con la estación de ensamble, con una alarma si el enlace falla
+- <span class="who me">Yo</span> **Concepto del layout:** propuse el layout tipo escalera del sistema completo
+
+<span class="who team">Equipo</span> El equipo construyó el layout completo en Process Simulate e integró las tres PC en un switch Ethernet.
+
+<div class="oz-grid">
+  <figure class="oz-fig"><img data-zoomable src="{{ 'assets/img/orza-layout-top.jpg' | relative_url }}" alt="Vista superior del layout de la celda"><figcaption>Vista superior de la operación de la línea en Process Simulate: transportadores, trayectoria del AGV, celdas CNC y robots.</figcaption></figure>
+  <figure class="oz-fig"><img data-zoomable src="{{ 'assets/img/orza-cnc-station.jpg' | relative_url }}" alt="Estación CNC con robots UR5"><figcaption>Estación CNC: dos robots UR5 cargan y descargan la fresadora y presentan la pieza a la cámara.</figcaption></figure>
+</div>
+
 <!-- DESIGN-AT-A-GLANCE:START -->
 <style>
   .dag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; margin: 1rem 0 1.25rem; }
@@ -55,7 +116,7 @@ tools: ["TIA Portal", "S7-1500", "WinCC", "Process Simulate", "UR5", "Cognex"]
   details.writeup > summary + * { margin-top: 0.5rem; }
 </style>
 
-## El diseño de un vistazo
+## El diseño de un vistazo {#design-at-a-glance}
 
 <div class="dag-grid">
   <figure class="dag-fig"><img data-zoomable src="{{ 'assets/img/orza-layout-iso.jpg' | relative_url }}" alt="Layout de la celda en Process Simulate" loading="lazy"><figcaption>Layout de la celda en Process Simulate</figcaption></figure>
@@ -75,8 +136,8 @@ tools: ["TIA Portal", "S7-1500", "WinCC", "Process Simulate", "UR5", "Cognex"]
 </table>
 <!-- DESIGN-AT-A-GLANCE:END -->
 
-<details class="writeup" markdown="1" open>
-<summary>Descripción técnica completa</summary>
+<details class="writeup" id="full-write-up" markdown="1">
+<summary>Leer la descripción técnica completa <span class="wu-time">≈ 7 min</span></summary>
 
 **Reto**
 
@@ -85,23 +146,6 @@ Diseñar, implementar y validar un gemelo digital virtual de una celda de manufa
 <div class="oz-grid">
   <figure class="oz-fig"><img data-zoomable src="{{ 'assets/img/orza-workflow.png' | relative_url }}" alt="Flujo de trabajo de la celda de manufactura"><figcaption>Flujo de material: proveedor, transporte, maquinado CNC, inspección de calidad (aprobada, retrabajo o desecho), ensamble y almacén.</figcaption></figure>
   <figure class="oz-fig"><img data-zoomable src="{{ 'assets/img/orza-network.jpg' | relative_url }}" alt="Diagrama de red de las tres estaciones de trabajo"><figcaption>Red real: tres estaciones de trabajo en un switch Ethernet, cada una con Process Simulate, un servidor Tecnomatix en VMware, un sensor Modbus y una instancia de PLCSIM Advanced.</figcaption></figure>
-</div>
-
-**Mi aporte — celda de fresado CNC (estación 3)**
-
-- **Programa del PLC (el núcleo del reto):** el programa ladder completo en TIA Portal para un S7-1500 virtual en PLCSIM Advanced: secuencia de 35 pasos, enclavamientos, paro de seguridad, modo manual, ruteo por calidad, recetas, KPIs y registro
-- **Gemelo digital:** mi celda en Process Simulate (rack del proveedor con actuador neumático, AGV, dos transportadores, tres robots UR5, fresadora CNC y cámara de inspección), con cada actuador y sensor mapeado a las E/S del PLC
-- **Integración del robot:** un UR5 en modo Virtual Robot Controller que ejecuta su propio programa en PolyScope, sincronizado con el PLC mediante un handshake digital
-- **HMI y SCADA:** las pantallas de operador en WinCC de la celda y la pantalla de KPIs de toda la planta
-- **Maquinado:** el modelo en SOLIDWORKS CAM de la pieza P2 y un análisis bloque por bloque de su código G
-- **Comunicación:** un sensor de campo Modbus TCP en C# y el enlace S7 GET/PUT con la estación de ensamble, con una alarma si el enlace falla
-- **Concepto del layout:** propuse el layout tipo escalera del sistema completo
-
-El equipo construyó el layout completo en Process Simulate e integró las tres PC en un switch Ethernet.
-
-<div class="oz-grid">
-  <figure class="oz-fig"><img data-zoomable src="{{ 'assets/img/orza-layout-top.jpg' | relative_url }}" alt="Vista superior del layout de la celda"><figcaption>Vista superior de la operación de la línea en Process Simulate: transportadores, trayectoria del AGV, celdas CNC y robots.</figcaption></figure>
-  <figure class="oz-fig"><img data-zoomable src="{{ 'assets/img/orza-cnc-station.jpg' | relative_url }}" alt="Estación CNC con robots UR5"><figcaption>Estación CNC: dos robots UR5 cargan y descargan la fresadora y presentan la pieza a la cámara.</figcaption></figure>
 </div>
 
 **Programa del PLC**
@@ -215,6 +259,9 @@ Una inspección completa que construí por mi cuenta sobre una bolsa antiestáti
 
 **Stack:** Tecnomatix Process Simulate · TIA Portal, S7-1500, PLCSIM Advanced, lógica ladder · WinCC Runtime Advanced · URSim / PolyScope (UR5 VRC), UR5e físico · S7 GET/PUT, Modbus TCP · C# (simulador Modbus) · SOLIDWORKS CAM (fresado y torneado), código G (G71/G72, G82/G83, G41/G43, G96/G97) · Cognex In-Sight (PatMax RedLine, FindCircle, Caliper, ReadIDMax, OCRMax)
 
-<div class="back-to-projects" style="margin: 3rem 0 1rem; text-align: center">
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/es/projects/#academic' | relative_url }}">← Volver a proyectos</a>
-</div>
+<nav class="pj-next" aria-label="Todos los proyectos">
+  <a class="pj-p" href="{{ '/es/projects/mit-nano-fabrication/' | relative_url }}"><small>← Anterior</small>Microfabricación MIT.nano</a>
+  <a class="pj-all" href="{{ '/es/projects/#academic' | relative_url }}">Todos los proyectos</a>
+  <a class="pj-n" href="{{ '/es/projects/scara-robot/' | relative_url }}"><small>Siguiente →</small>Robot SCARA pick-and-place</a>
+</nav>
+<script src="{{ '/assets/js/project-nav.js' | relative_url }}" defer></script>
