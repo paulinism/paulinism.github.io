@@ -53,6 +53,65 @@ tools: ["Altium", "ESP32", "C/C++", "CAN", "MQTT", "Python"]
   <figure class="tel-fig photo"><img data-zoomable src="{{ 'assets/img/tel-award-2025.jpg' | relative_url }}" alt="Data and Telemetry Award, Shell Eco-marathon Americas 2025"><figcaption>1. Platz, Data &amp; Telemetry Award — Shell Eco-marathon Americas 2025.</figcaption></figure>
 </div>
 
+<!-- PROJECT-SNAPSHOT:START -->
+<link rel="stylesheet" href="{{ '/assets/styles/project-snapshot.css' | relative_url }}">
+
+<nav class="pj-toc" aria-label="Auf dieser Seite"><span>Auf dieser Seite</span><a href="#overview">Überblick</a><a href="#how-it-works">Funktionsweise</a><a href="#my-contribution">Mein Beitrag</a><a href="#design-at-a-glance">Konstruktionsentscheidungen</a><a href="#full-write-up">Vollständige Beschreibung · 7 min</a></nav>
+
+<div class="snap" id="overview">
+  <p class="snap-h">Projektüberblick</p>
+  <div class="snap-4">
+    <div><h4>Problem</h4><p>Das Team hatte keine Telemetrie: kein Einblick, was der Antrieb auf der Strecke tat, und keine Daten, um eine Fahrstrategie zu wählen.</p></div><div><h4>Meine Rolle</h4><p>PCB-Leitung und Firmware für drei Platinengenerationen; Teamkapitänin und Leiterin Telemetrie 2025–26.</p></div><div><h4>Ergebnis</h4><p>Live-Daten für Box und Fahrer, jede Fahrt auf SD gespeichert, und der 1. und 2. Platz beim Data &amp; Telemetry Award.</p></div>
+    <div><h4>Werkzeuge</h4><div class="snap-chips"><span>Altium</span><span>ESP32-C5</span><span>C/C++</span><span>CAN</span><span>MQTT</span><span>MATLAB</span><span>Python</span></div></div>
+  </div>
+  <div class="snap-kpis">
+    <div class="snap-kpi"><b>1. &amp; 2.</b><span>Data &amp; Telemetry Award, 2025 und 2026</span></div><div class="snap-kpi"><b>1 kHz</b><span>Stromaufzeichnung auf microSD</span></div><div class="snap-kpi"><b>~80 s</b><span>Superkondensator-Reserve nach Stromausfall</span></div><div class="snap-kpi"><b>14,1 %</b><span>gemessener Effizienzunterschied: konstantes Gas vs. Pulse-and-Glide</span></div>
+  </div>
+</div>
+
+## Systemarchitektur (Platine US 2026) {#how-it-works}
+
+<div class="arch">
+  <div class="arch-col">
+    <h4>Sensorik</h4>
+    <div class="arch-box">Motorstrom<small>INA240A1 + 5-m&Omega;-Shunt</small></div>
+    <div class="arch-box">Batteriespannung<small>Spannungsteiler</small></div>
+    <div class="arch-box">Position<small>GPS NEO-6M</small></div>
+    <div class="arch-box">Beschleunigung<small>IMU MPU6050</small></div>
+    <div class="arch-box">Fahrereingaben<small>ADC ADS1115</small></div>
+  </div>
+  <div class="arch-arrow" aria-hidden="true"></div>
+  <div class="arch-core">
+    <b>ESP32-C5</b>
+    Firmware in C/C++<br>SPI · I&sup2;C · UART · CAN (TWAI)
+    <div class="arch-box">Motorcontroller<small>bidirektional über CAN</small></div>
+    <div class="arch-box">Superkondensator-Reserve<small>zeichnet nach Stromausfall ~80 s weiter auf</small></div>
+  </div>
+  <div class="arch-arrow" aria-hidden="true"></div>
+  <div class="arch-col">
+    <h4>Ausgänge</h4>
+    <div class="arch-box">microSD-Karte<small>1-kHz-Log, wird zuerst geschrieben</small></div>
+    <div class="arch-box">WLAN, Antenne an der Scheibe<small>MQTT zum Box-Dashboard</small></div>
+    <div class="arch-box">Fahreranzeige<small>Live-Werte im Cockpit</small></div>
+    <div class="arch-box">Strategieanalyse<small>Streckenkarten in MATLAB, Simulator-Schleife</small></div>
+  </div>
+</div>
+<p class="arch-note">Datenpfad der Platine US 2026. Frühere Platinen nutzten ein Hall-Effekt-Strommodul und einen ESP32.</p>
+<!-- PROJECT-SNAPSHOT:END -->
+
+## Mein Beitrag {#my-contribution}
+
+Co-Leiterin Elektronik und Ersatzfahrerin (2024–25), Teamkapitänin, Leiterin Telemetrie und Hauptfahrerin (2025–26) sowie Mentorin (2026).
+
+- <span class="who me">Ich</span> **Platinenentwurf:** das INA240-Strommessmodul und die Telemetrie-Platine Brazil 2025; Hauptbeitrag zur Platine US 2026 und Mitentwicklerin der Revision Brazil 2026
+- <span class="who me">Ich</span> **Strommessung:** der bidirektionale Shunt-Sensor, vom selbst geätzten Prototyp bis zur gefertigten Platine
+- <span class="who me">Ich</span> **Firmware:** CAN zum eigenen Motorcontroller (inkl. Transceiver-Schaltung), Treiber für SD-Karte, SPI, I²C und UART, Strom- und Spannungserfassung
+- <span class="who me">Ich</span> **GPS:** den Empfänger NEO-6M in u-blox u-center konfiguriert
+- <span class="who me">Ich</span> **Fahreranzeige & Streckenanalyse:** festgelegt, was der Fahrer sieht; 3D-Rekonstruktion der Strecken in Indianapolis und Rio de Janeiro aus GPS-Daten in MATLAB
+- <span class="who shared">Gemeinsam</span> **Gemeinsame Arbeit:** Betreuung des Superkondensator-Moduls (gebaut von José Diego González), der Datenanalyse in Altair, der Simulator-Prüfstandstests und der Anforderungen an die Webplattform
+
+<span class="who team">Team</span> Teammitglieder haben die Webplattform und die Dashboards gebaut; die Hardware-Revision Brazil 2026 wurde von José Diego González unter meiner Betreuung geleitet.
+
 <!-- DESIGN-AT-A-GLANCE:START -->
 <style>
   .dag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; margin: 1rem 0 1.25rem; }
@@ -88,27 +147,12 @@ tools: ["Altium", "ESP32", "C/C++", "CAN", "MQTT", "Python"]
 </table>
 <!-- DESIGN-AT-A-GLANCE:END -->
 
-<details class="writeup" markdown="1" open>
-<summary>Vollständige technische Beschreibung</summary>
+<details class="writeup" id="full-write-up" markdown="1">
+<summary>Vollständige technische Beschreibung lesen <span class="wu-time">≈ 7 min</span></summary>
 
 **Aufgabe**
 
 Beim Shell Eco-marathon zählt Energieeffizienz, nicht Geschwindigkeit: Es gewinnt, wer die Strecke mit der wenigsten Energie zurücklegt. Zwei Dinge entscheiden das Ergebnis — wie der Fahrer das Gaspedal nutzt und ob das Team sieht, was der Antriebsstrang tut. Als ich ins Elektronikteam kam, hatte EcoVolt CCM keine Telemetrie. Die Ziele: Batteriespannung und bidirektionalen Motorstrom sowie Position, Beschleunigung und Fahrereingaben messen; die Daten aus einem fahrenden Kohlefaserfahrzeug übertragen; nie die Daten eines Laufs verlieren; und aus Daten Fahrentscheidungen machen.
-
-<a id="my-contribution"></a>
-
-**Mein Beitrag**
-
-Co-Leiterin Elektronik und Ersatzfahrerin (2024–25), Teamkapitänin, Leiterin Telemetrie und Hauptfahrerin (2025–26) sowie Mentorin (2026).
-
-- **Platinenentwurf:** das INA240-Strommessmodul und die Telemetrie-Platine Brazil 2025; Hauptbeitrag zur Platine US 2026 und Mitentwicklerin der Revision Brazil 2026
-- **Strommessung:** der bidirektionale Shunt-Sensor, vom selbst geätzten Prototyp bis zur gefertigten Platine
-- **Firmware:** CAN zum eigenen Motorcontroller (inkl. Transceiver-Schaltung), Treiber für SD-Karte, SPI, I²C und UART, Strom- und Spannungserfassung
-- **GPS:** den Empfänger NEO-6M in u-blox u-center konfiguriert
-- **Fahreranzeige & Streckenanalyse:** festgelegt, was der Fahrer sieht; 3D-Rekonstruktion der Strecken in Indianapolis und Rio de Janeiro aus GPS-Daten in MATLAB
-- **Mit anderen:** Betreuung des Superkondensator-Moduls (gebaut von José Diego González), der Datenanalyse in Altair, der Simulator-Prüfstandstests und der Anforderungen an die Webplattform
-
-Teammitglieder haben die Webplattform und die Dashboards gebaut; die Hardware-Revision Brazil 2026 wurde von José Diego González unter meiner Betreuung geleitet.
 
 **Elektrische Fahrzeughardware**
 
@@ -285,6 +329,9 @@ Bevor die CAD-Arbeit begann, habe ich in Process Simulate ein virtuelles Fahrerm
 **Ergebnis:** 1. Platz (2025) und 2. Platz (2026), Data & Telemetry Award; Honorable Mention, Altair Global Student Contest 2025.
 **Stack:** Altium Designer, ESP32-C3/C5, C++, INA240, ADS1115, CAN (TWAI), SPI, I²C, UART, MQTT, u-blox u-center, MATLAB, Altair AI Studio, Prüfstandstests mit Assetto Corsa
 
-<div class="back-to-projects" style="margin: 3rem 0 1rem; text-align: center">
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/de/projects/#extracurricular' | relative_url }}">← Zurück zu den Projekten</a>
-</div>
+<nav class="pj-next" aria-label="Alle Projekte">
+  <a class="pj-p" href="{{ '/de/projects/agv-platform/' | relative_url }}"><small>← Zurück</small>AGV-Hub- und Wiegeplattform</a>
+  <a class="pj-all" href="{{ '/de/projects/#academic' | relative_url }}">Alle Projekte</a>
+  <a class="pj-n" href="{{ '/de/projects/ecovolt-inventory/' | relative_url }}"><small>Weiter →</small>EcoVolt-Inventarsystem</a>
+</nav>
+<script src="{{ '/assets/js/project-nav.js' | relative_url }}" defer></script>

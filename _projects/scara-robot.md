@@ -37,7 +37,7 @@ tools: ["ESP32", "Altium", "Python", "YOLOv11n", "OpenCV", "MATLAB/Simulink", "S
 <!-- PROJECT-SNAPSHOT:START -->
 <link rel="stylesheet" href="{{ '/assets/styles/project-snapshot.css' | relative_url }}">
 
-<nav class="pj-toc" aria-label="On this page"><span>On this page</span><a href="#overview">Overview</a><a href="#how-it-works">How it works</a><a href="#my-contribution">My contribution</a><a href="#design-at-a-glance">Design decisions</a><a href="#full-write-up">Full write-up · 9 min</a></nav>
+<nav class="pj-toc" aria-label="On this page"><span>On this page</span><a href="#overview">Overview</a><a href="#how-it-works">How it works</a><a href="#my-contribution">My contribution</a><a href="#design-at-a-glance">Design decisions</a><a href="#full-write-up">Full write-up · 6 min</a></nav>
 
 <div class="snap" id="overview">
   <p class="snap-h">Project snapshot</p>
@@ -187,7 +187,7 @@ tools: ["ESP32", "Altium", "Python", "YOLOv11n", "OpenCV", "MATLAB/Simulink", "S
 <!-- DESIGN-AT-A-GLANCE:END -->
 
 <details class="writeup" id="full-write-up" markdown="1">
-<summary>Read the full technical write-up <span class="wu-time">≈ 9 min</span></summary>
+<summary>Read the full technical write-up <span class="wu-time">≈ 6 min</span></summary>
 
 **Challenge**
 

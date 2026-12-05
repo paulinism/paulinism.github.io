@@ -38,6 +38,124 @@ tools: ["ESP32", "Altium", "Python", "YOLOv11n", "OpenCV", "MATLAB/Simulink", "S
   <figure class="sc-fig"><video src="{{ 'assets/img/scara-demo.mp4' | relative_url }}" poster="{{ 'assets/img/scara-demo-poster.jpg' | relative_url }}" autoplay muted loop playsinline></video><figcaption>Abschlusspräsentation: Test des Greifers, Gelenksteuerung über die HMI und über direkte Befehle an den MQTT-Broker sowie Erklärung des Echtzeit-Bildverarbeitungssystems.</figcaption></figure>
 </div>
 
+<!-- PROJECT-SNAPSHOT:START -->
+<link rel="stylesheet" href="{{ '/assets/styles/project-snapshot.css' | relative_url }}">
+
+<nav class="pj-toc" aria-label="Auf dieser Seite"><span>Auf dieser Seite</span><a href="#overview">Überblick</a><a href="#how-it-works">Funktionsweise</a><a href="#my-contribution">Mein Beitrag</a><a href="#design-at-a-glance">Konstruktionsentscheidungen</a><a href="#full-write-up">Vollständige Beschreibung · 6 min</a></nav>
+
+<div class="snap" id="overview">
+  <p class="snap-h">Projektüberblick</p>
+  <div class="snap-4">
+    <div><h4>Problem</h4><p>Flache Teile in fünf Formen und vier Farben in einem Arbeitsraum von 25 cm sortieren, ganz ohne menschliche Hilfe.</p></div><div><h4>Meine Rolle</h4><p>Bildverarbeitung, YOLO-Training, Steuerplatine sowie Kinematik und PID in MATLAB/Simulink, im Viererteam.</p></div><div><h4>Ergebnis</h4><p>5 von 6 Teilen in der Abschlussdemo korrekt gegriffen und abgelegt, mit etwa 14 s pro Zyklus.</p></div>
+    <div><h4>Werkzeuge</h4><div class="snap-chips"><span>Python</span><span>OpenCV</span><span>YOLOv11n</span><span>ESP32</span><span>Altium</span><span>MATLAB/Simulink</span><span>Simscape</span><span>MQTT</span></div></div>
+  </div>
+  <div class="snap-kpis">
+    <div class="snap-kpi"><b>5 / 6</b><span>Teile in der Abschlussdemo sortiert</span></div><div class="snap-kpi"><b>~14 s</b><span>pro Pick-and-Place-Zyklus</span></div><div class="snap-kpi"><b>0,72</b><span>mAP@0,5 des YOLOv11n-Modells</span></div><div class="snap-kpi"><b>30 min</b><span>zum Labeln des Datensatzes statt 3–4 h</span></div>
+  </div>
+</div>
+
+## Von der Kamera zum Greifer {#how-it-works}
+
+<div class="arch">
+  <div class="arch-col">
+    <h4>Bildverarbeitung (PC)</h4>
+    <div class="arch-box">Kamera von oben<small>500 mm darüber, Bild 1280 × 720</small></div>
+    <div class="arch-box">ArUco-Homografie<small>Bildpixel in Robotermillimeter</small></div>
+    <div class="arch-box">OpenCV + YOLOv11n<small>Form, Farbe und Greifwinkel</small></div>
+  </div>
+  <div class="arch-arrow" aria-hidden="true"></div>
+  <div class="arch-core">
+    <b>ESP32-Steuerplatine</b>
+    Meine Altium-Platine<br>C++-Firmware: inverse Kinematik, Referenzfahrt
+    <div class="arch-box">MQTT-Nachricht<small>Form, Farbe, x, y, Winkel</small></div>
+  </div>
+  <div class="arch-arrow" aria-hidden="true"></div>
+  <div class="arch-col">
+    <h4>Roboter</h4>
+    <div class="arch-box">Schulter und Ellbogen<small>Schrittmotoren NEMA 17</small></div>
+    <div class="arch-box">Vertikalachse<small>Gewindespindel, DC-Motor mit Encoder</small></div>
+    <div class="arch-box">Handgelenk und Greifer<small>Encoder AS5600, Servo</small></div>
+  </div>
+</div>
+<p class="arch-note">Jedes erkannte Teil gelangt als eine MQTT-Nachricht vom PC zum Roboter.</p>
+<style>
+  .ik { border: 1px solid rgba(128,128,128,.3); border-radius: 12px; padding: 1rem; margin: 1.25rem 0 1.75rem; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.2rem; align-items: center; }
+  .ik svg { width: 100%; height: auto; max-height: 440px; touch-action: manipulation; cursor: crosshair; user-select: none; }
+  .ik-ring { fill: var(--global-theme-color); fill-opacity: .07; fill-rule: evenodd; stroke: var(--global-theme-color); stroke-opacity: .45; stroke-dasharray: 6 5; stroke-width: 1.5; }
+  .ik-grid line { stroke: rgba(128,128,128,.35); stroke-width: 1; }
+  .ik-grid text { fill: currentColor; opacity: .55; font-size: 12px; }
+  .ik-l1, .ik-l2 { stroke: var(--global-theme-color); stroke-width: 16; stroke-linecap: round; }
+  .ik-l2 { stroke-opacity: .75; }
+  .ik-base { fill: var(--global-text-color); }
+  .ik-elbow, .ik-tool { fill: var(--global-bg-color); stroke: var(--global-text-color); stroke-width: 3; }
+  .ik-target { fill: none; stroke: #2e9e5b; stroke-width: 3; }
+  .ik-out .ik-target { stroke: #d33; }
+  .ik-modes { display: inline-flex; border: 1px solid var(--global-theme-color); border-radius: 999px; overflow: hidden; margin-bottom: .7rem; }
+  .ik-modes button { border: 0; background: none; color: var(--global-theme-color); font-weight: 700; font-size: .82rem; padding: .3rem .9rem; cursor: pointer; }
+  .ik-modes button[aria-pressed="true"] { background: var(--global-theme-color); color: var(--global-bg-color); }
+  .ik-sliders { display: none; margin: 0 0 .7rem; }
+  .ik-sliders label { display: grid; grid-template-columns: 7.5rem 1fr; align-items: center; gap: .5rem; font-size: .88rem; font-weight: 600; margin: 0 0 .35rem; }
+  .ik-sliders input { width: 100%; accent-color: var(--global-theme-color); }
+  #scara-ik[data-mode="fk"] .ik-sliders { display: block; }
+  #scara-ik[data-mode="fk"] [data-ik-action="elbow"] { display: none; }
+  #scara-ik[data-mode="fk"] .ik-target { stroke-dasharray: 4 4; }
+  .ik h4 { font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; opacity: .7; margin: 0 0 .5rem; }
+  .ik dl { display: grid; grid-template-columns: auto 1fr; gap: .25rem .9rem; margin: 0 0 .7rem; font-size: .92rem; }
+  .ik dt { opacity: .7; font-weight: 600; }
+  .ik dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 700; }
+  .ik-status { font-weight: 700; color: #2e9e5b; margin: 0 0 .8rem; }
+  .ik-out .ik-status { color: #d33; }
+  .ik-btns { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .7rem; }
+  .ik-btns button { font-size: .82rem; font-weight: 600; padding: .3rem .8rem; border-radius: 999px; border: 1px solid var(--global-theme-color); background: none; color: var(--global-theme-color); cursor: pointer; }
+  .ik-hint { font-size: .8rem; opacity: .7; margin: 0; line-height: 1.4; }
+  @media (max-width: 760px) { .ik { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<div class="ik" id="scara-ik" data-lang="de">
+  <svg viewBox="-270 -270 540 540" role="img" aria-label="Draufsicht des SCARA-Arms, der ein Ziel mit inverser Kinematik erreicht">
+    <path class="ik-ring" d="M 250 0 A 250 250 0 1 0 -250 0 A 250 250 0 1 0 250 0 Z M 50 0 A 50 50 0 1 1 -50 0 A 50 50 0 1 1 50 0 Z"></path>
+    <g class="ik-grid"><line x1="-260" y1="0" x2="260" y2="0"></line><line x1="0" y1="-260" x2="0" y2="260"></line><text x="200" y="-8">250 mm</text><text x="54" y="-8">50</text></g>
+    <line class="ik-l1" x1="0" y1="0" x2="150" y2="0"></line>
+    <line class="ik-l2" x1="150" y1="0" x2="260" y2="0"></line>
+    <circle class="ik-base" r="14"></circle>
+    <circle class="ik-elbow" r="9" cx="150"></circle>
+    <circle class="ik-tool" r="7" cx="260"></circle>
+    <circle class="ik-target" r="13" cx="180"></circle>
+  </svg>
+  <div>
+    <div class="ik-modes" role="group" aria-label="Kinematik-Modus"><button type="button" data-ik-mode="ik" aria-pressed="true">Invers</button><button type="button" data-ik-mode="fk" aria-pressed="false">Vorwärts</button></div>
+    <h4 data-ik="title">Inverse Kinematik: Ziel → Gelenkwinkel</h4>
+    <div class="ik-sliders">
+      <label><span>&theta;<sub>1</sub> Schulter</span> <input type="range" min="-180" max="180" step="1" value="0" data-ik-slider="t1"></label>
+      <label><span>&theta;<sub>2</sub> Ellbogen</span> <input type="range" min="-150" max="150" step="1" value="0" data-ik-slider="t2"></label>
+    </div>
+    <dl>
+      <dt>Greifer x</dt><dd data-ik="x">–</dd>
+      <dt>Greifer y</dt><dd data-ik="y">–</dd>
+      <dt>Radius</dt><dd data-ik="r">–</dd>
+      <dt>&theta;<sub>1</sub> Schulter</dt><dd data-ik="t1">–</dd>
+      <dt>&theta;<sub>2</sub> Ellbogen</dt><dd data-ik="t2">–</dd>
+    </dl>
+    <p class="ik-status" data-ik="status" aria-live="polite"></p>
+    <div class="ik-btns"><button type="button" data-ik-action="play">Demo anhalten</button><button type="button" data-ik-action="elbow">Ellbogen: oben</button></div>
+    <p class="ik-hint" data-ik="hint"></p>
+    <p class="ik-hint">Maßstäbliche Draufsicht: L<sub>1</sub> = 150 mm, L<sub>2</sub> = 110 mm; Gelenkgrenzen nicht dargestellt.</p>
+  </div>
+</div>
+<script src="{{ '/assets/js/scara-ik.js' | relative_url }}" defer></script>
+<!-- PROJECT-SNAPSHOT:END -->
+
+## Mein Beitrag {#my-contribution}
+
+- <span class="who me">Ich</span> **Bildverarbeitung:** die klassische OpenCV-Pipeline (Kantenerkennung, HSV-Segmentierung, Formklassifikation, Greifwinkel) und ihre Anbindung an den Roboter über MQTT
+- <span class="who me">Ich</span> **Pixel- in Roboterkoordinaten:** die ArUco-Homografie, die Bildpixel in Robotermillimeter umrechnet
+- <span class="who me">Ich</span> **Maschinelles Lernen:** der YOLOv11n-Ablauf: automatische Vorannotation, Aufteilung des Datensatzes, Training und Auswertung
+- <span class="who me">Ich</span> **Platinenentwurf:** die einseitige Steuerplatine in Altium Designer (ESP32, Schrittmotor- und DC-Treiber, Encoder, Spannungsversorgung)
+- <span class="who me">Ich</span> **Kinematik & Regelung:** meine eigene Vorwärts- und inverse Kinematik in MATLAB (jedes Teammitglied hat sie einzeln hergeleitet) und PID-Gelenkregelung in Simulink; im Team Simulink- und Simscape-Multibody-Modelle des Portalroboters
+- <span class="who shared">Gemeinsam</span> **Gemeinsame Arbeit:** Steckbrett-Prototyp, Auswahl von Motoren und Treibern sowie die Referenzsensoren — Endschalter der Z-Achse und AS5600 am Handgelenk, gegen bekannte Referenzwinkel validiert; die MQTT-Verbindung zwischen Bildverarbeitungsrechner, Broker und ESP32; Mitautorin des Roboter-Datenblatts
+
+<span class="who team">Team</span> Teammitglieder haben die C++-Kinematik und die Firmware-Architektur auf dem ESP32, die HMI in MATLAB App Designer, das finale Simscape-Modell des SCARA und die mechanische Struktur erstellt.
+
 <!-- DESIGN-AT-A-GLANCE:START -->
 <style>
   .dag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; margin: 1rem 0 1.25rem; }
@@ -72,23 +190,12 @@ tools: ["ESP32", "Altium", "Python", "YOLOv11n", "OpenCV", "MATLAB/Simulink", "S
 </table>
 <!-- DESIGN-AT-A-GLANCE:END -->
 
-<details class="writeup" markdown="1" open>
-<summary>Vollständige technische Beschreibung</summary>
+<details class="writeup" id="full-write-up" markdown="1">
+<summary>Vollständige technische Beschreibung lesen <span class="wu-time">≈ 6 min</span></summary>
 
 **Aufgabe**
 
 Flache Teile mit unterschiedlicher Form, Farbe und Ausrichtung in einem Arbeitsraum mit 25 cm Radius erkennen, greifen und ablegen und jedes Teil ohne menschlichen Eingriff in seinen Zielbereich sortieren. Es gibt fünf Formen (Quadrat, Kreis, Dreieck, Kreuz, Fünfeck) und vier Farben. Der Arm hat zwei Drehgelenke mit NEMA-17-Schrittmotoren (Schulter und Ellbogen), eine Vertikalachse mit Gewindespindel und DC-Motor mit Encoder, ein Handgelenk mit AS5600-Absolutencoder und einen Servogreifer, gebaut aus PETG mit Aluminiumprofilen. Kurs „Design and Development of Robots“, Tec de Monterrey, Team aus vier Personen.
-
-**Mein Beitrag**
-
-- **Bildverarbeitung:** die klassische OpenCV-Pipeline (Kantenerkennung, HSV-Segmentierung, Formklassifikation, Greifwinkel) und ihre Anbindung an den Roboter über MQTT
-- **Pixel- in Roboterkoordinaten:** die ArUco-Homografie, die Bildpixel in Robotermillimeter umrechnet
-- **Maschinelles Lernen:** der YOLOv11n-Ablauf: automatische Vorannotation, Aufteilung des Datensatzes, Training und Auswertung
-- **Platinenentwurf:** die einseitige Steuerplatine in Altium Designer (ESP32, Schrittmotor- und DC-Treiber, Encoder, Spannungsversorgung)
-- **Kinematik & Regelung:** meine eigene Vorwärts- und inverse Kinematik in MATLAB (jedes Teammitglied hat sie einzeln hergeleitet) und PID-Gelenkregelung in Simulink; im Team Simulink- und Simscape-Multibody-Modelle des Portalroboters
-- **Im Team:** Steckbrett-Prototyp, Auswahl von Motoren und Treibern sowie die Referenzsensoren — Endschalter der Z-Achse und AS5600 am Handgelenk, gegen bekannte Referenzwinkel validiert; die MQTT-Verbindung zwischen Bildverarbeitungsrechner, Broker und ESP32; Mitautorin des Roboter-Datenblatts
-
-Teammitglieder haben die C++-Kinematik und die Firmware-Architektur auf dem ESP32, die HMI in MATLAB App Designer, das finale Simscape-Modell des SCARA und die mechanische Struktur erstellt.
 
 **Bildverarbeitung**
 
@@ -184,6 +291,9 @@ Bildverarbeitungsrechner, ESP32 und HMI kommunizieren nie direkt: Sie veröffent
 
 **Stack:** Python, OpenCV, NumPy, Ultralytics YOLOv11n, LabelImg · ESP32, C++ (ESP-IDF, PlatformIO), FreeRTOS · MQTT (Mosquitto), I²C · Altium Designer · MATLAB, Simulink, Simscape Multibody
 
-<div class="back-to-projects" style="margin: 3rem 0 1rem; text-align: center">
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/de/projects/#academic' | relative_url }}">← Zurück zu den Projekten</a>
-</div>
+<nav class="pj-next" aria-label="Alle Projekte">
+  <a class="pj-p" href="{{ '/de/projects/orza-digital-twin/' | relative_url }}"><small>← Zurück</small>ORZA-Tech-Digitaler-Zwilling</a>
+  <a class="pj-all" href="{{ '/de/projects/#academic' | relative_url }}">Alle Projekte</a>
+  <a class="pj-n" href="{{ '/de/projects/endress-viscosity/' | relative_url }}"><small>Weiter →</small>Endress+Hauser-Viskositätsstation</a>
+</nav>
+<script src="{{ '/assets/js/project-nav.js' | relative_url }}" defer></script>

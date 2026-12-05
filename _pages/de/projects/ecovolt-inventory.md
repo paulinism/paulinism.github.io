@@ -37,6 +37,37 @@ context: "2025–2026"
   <figure class="inv-fig"><video src="{{ 'assets/img/inv-web-dashboard.mp4' | relative_url }}" poster="{{ 'assets/img/inv-web-dashboard-poster.jpg' | relative_url }}" autoplay muted loop playsinline></video><figcaption>Inventar-Dashboard: Gesamtzahlen, Statusübersicht, Gegenstände mit Handlungsbedarf und der Excel-Export.</figcaption></figure>
 </div>
 
+<!-- PROJECT-SNAPSHOT:START -->
+<link rel="stylesheet" href="{{ '/assets/styles/project-snapshot.css' | relative_url }}">
+
+<nav class="pj-toc" aria-label="Auf dieser Seite"><span>Auf dieser Seite</span><a href="#overview">Überblick</a><a href="#how-it-works">Funktionsweise</a><a href="#my-contribution">Mein Beitrag</a><a href="#design-at-a-glance">Konstruktionsentscheidungen</a><a href="#full-write-up">Vollständige Beschreibung · 4 min</a></nav>
+
+<div class="snap" id="overview">
+  <p class="snap-h">Projektüberblick</p>
+  <div class="snap-4">
+    <div><h4>Problem</h4><p>Den Zoll passieren und Dutzende Werkzeuge, Schutzausrüstung und Bauteile im Blick behalten, wenn das Team zu internationalen Wettbewerben reist.</p></div><div><h4>Meine Rolle</h4><p>System vorgeschlagen; Datenmodell, Excel-Register, Python/OpenCV-Pilot und QR-Etikettengenerator gebaut; Webplattform mit dem Team.</p></div><div><h4>Ergebnis</h4><p>Im Einsatz beim Shell Eco-marathon Brazil 2026: zollfertige Excel-Liste mit einem Klick, Ausleihliste in Minuten abgeschlossen.</p></div>
+    <div><h4>Werkzeuge</h4><div class="snap-chips"><span>Python</span><span>OpenCV</span><span>Excel</span><span>TypeScript</span><span>QR-Codes</span></div></div>
+  </div>
+  <div class="snap-kpis">
+    <div class="snap-kpi"><b>&lt; 80 ms</b><span>pro QR-Lesung</span></div><div class="snap-kpi"><b>100 %</b><span>Trefferquote im Latenz-Benchmark</span></div><div class="snap-kpi"><b>1 Klick</b><span>zollfertiger Excel-Export</span></div><div class="snap-kpi"><b>3</b><span>Stufen: Excel, Python-Pilot, Web</span></div>
+  </div>
+</div>
+
+## Wie das System gewachsen ist {#how-it-works}
+
+<div class="flow-row"><div class="flow"><div class="flow-step">Excel-Register<small>Prototyp des Datenmodells</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Python/OpenCV-Pilot<small>5 Bildvarianten, erste Lesung gewinnt</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Webplattform<small>Dashboard, Ausleihe, Etiketten</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step end">Zollexport<small>Excel mit einem Klick</small></div></div></div>
+<div class="flow-row"><h4>Ein Etikett lesen</h4><div class="flow"><div class="flow-step">Foto des QR-Codes</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Varianten<small>Original, Grau, CLAHE, geschärft, 2× vergrößert</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Dekodieren</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">ID-Format prüfen<small>EV-######</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step end">Grün oder Rot<small>in JSONL protokolliert</small></div></div></div>
+<p class="arch-note">Ein QR-Code kann fehlerfrei dekodiert werden und trotzdem den falschen Text enthalten, daher werden „lesbar“ und „gültig“ getrennt geprüft.</p>
+<!-- PROJECT-SNAPSHOT:END -->
+
+## Mein Beitrag {#my-contribution}
+
+- <span class="who me">Ich</span> **Konzept und Datenmodell:** das System vorgeschlagen und festgelegt, was jeder Inventareintrag enthält
+- <span class="who me">Ich</span> **Stufe 1 — Excel-Register:** das erste Inventar, mit Foto, Drive-Link und einem Häkchen „Etikett angebracht“ für jeden Gegenstand
+- <span class="who me">Ich</span> **Stufe 2 — Python-Pilot:** die OpenCV-Pipeline, die ein Foto lädt, vorverarbeitet, den QR-Code dekodiert, die ID prüft, die Latenz misst und eine JSONL-Sicherung führt
+- <span class="who me">Ich</span> **QR-Erzeugung:** ein Python-Skript, das die Etiketten erzeugt
+- <span class="who shared">Gemeinsam</span> **Gemeinsame Arbeit:** die TypeScript-Webplattform, die den Piloten ersetzt hat, mit integrierter Datenbank
+
 <!-- DESIGN-AT-A-GLANCE:START -->
 <style>
   .dag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; margin: 1rem 0 1.25rem; }
@@ -71,20 +102,12 @@ context: "2025–2026"
 </table>
 <!-- DESIGN-AT-A-GLANCE:END -->
 
-<details class="writeup" markdown="1" open>
-<summary>Vollständige technische Beschreibung</summary>
+<details class="writeup" id="full-write-up" markdown="1">
+<summary>Vollständige technische Beschreibung lesen <span class="wu-time">≈ 4 min</span></summary>
 
 **Aufgabe**
 
 Wer von Mexiko zu einem internationalen Wettbewerb reist, muss Dutzende Werkzeuge, Schutzausrüstung und elektronische Bauteile durch den Zoll bringen — ein Prozess, der das Team in früheren Jahren Zeit und Nerven gekostet hatte — und sie danach in einem hektischen Paddock im Blick behalten. Ich habe ein QR-basiertes Inventar mit vier Zielen vorgeschlagen: ein physisches Etikett pro Gegenstand, ein Datenbankeintrag dahinter, Ausleihen an andere Teams unter Kontrolle und jede Werkzeugkiste auf einen Blick auffindbar. Es entstand in drei Stufen und wurde Teil der Bewerbung des Teams für den Safety Leadership Award.
-
-**Mein Beitrag**
-
-- **Konzept und Datenmodell:** das System vorgeschlagen und festgelegt, was jeder Inventareintrag enthält
-- **Stufe 1 — Excel-Register:** das erste Inventar, mit Foto, Drive-Link und einem Häkchen „Etikett angebracht“ für jeden Gegenstand
-- **Stufe 2 — Python-Pilot:** die OpenCV-Pipeline, die ein Foto lädt, vorverarbeitet, den QR-Code dekodiert, die ID prüft, die Latenz misst und eine JSONL-Sicherung führt
-- **QR-Erzeugung:** ein Python-Skript, das die Etiketten erzeugt
-- **Im Team:** die TypeScript-Webplattform, die den Piloten ersetzt hat, mit integrierter Datenbank
 
 **Stufe 1 — Excel-Register**
 
@@ -168,6 +191,9 @@ Wir haben das System dem Safety Team der Veranstaltung im Paddock als Teil der B
 **Kontext:** EcoVolt CCM, Shell Eco-marathon (Paddock-Betrieb), 2025–2026; Teil der Bewerbung des Teams für den Safety Leadership Award.
 **Stack:** Python, OpenCV, NumPy, Matplotlib, JSONL · TypeScript-Webplattform, Convex-Datenbank · Excel · QR-Etiketten
 
-<div class="back-to-projects" style="margin: 3rem 0 1rem; text-align: center">
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/de/projects/#extracurricular' | relative_url }}">← Zurück zu den Projekten</a>
-</div>
+<nav class="pj-next" aria-label="Alle Projekte">
+  <a class="pj-p" href="{{ '/de/projects/ecovolt-telemetry/' | relative_url }}"><small>← Zurück</small>EcoVolt-Telemetriesystem</a>
+  <a class="pj-all" href="{{ '/de/projects/#academic' | relative_url }}">Alle Projekte</a>
+  <a class="pj-n" href="{{ '/de/projects/mit-nano-fabrication/' | relative_url }}"><small>Weiter →</small>MIT.nano-Mikrofertigung</a>
+</nav>
+<script src="{{ '/assets/js/project-nav.js' | relative_url }}" defer></script>

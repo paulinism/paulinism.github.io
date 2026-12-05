@@ -4,6 +4,50 @@
 (function () {
   var root = document.getElementById("scara-ik");
   if (!root) return;
+  var I18N = {
+    en: {
+      ok: "Reachable",
+      inside: "Inside the workspace",
+      out: "Outside the 50–250 mm workspace",
+      tIK: "Inverse kinematics: target → joint angles",
+      tFK: "Forward kinematics: joint angles → position",
+      hIK: "Click or drag on the drawing to move the target. The angles come from the law of cosines; the elbow button switches between the two solutions.",
+      hFK: "Move the sliders to set each joint.",
+      pause: "Pause demo",
+      play: "Play demo",
+      up: "Elbow: up",
+      down: "Elbow: down",
+    },
+    de: {
+      ok: "Erreichbar",
+      inside: "Im Arbeitsraum",
+      out: "Außerhalb des Arbeitsraums (50–250 mm)",
+      tIK: "Inverse Kinematik: Ziel → Gelenkwinkel",
+      tFK: "Vorwärtskinematik: Gelenkwinkel → Position",
+      hIK: "Auf die Zeichnung klicken oder ziehen, um das Ziel zu verschieben. Die Winkel folgen aus dem Kosinussatz; der Ellbogen-Knopf wechselt zwischen den beiden Lösungen.",
+      hFK: "Mit den Schiebereglern jedes Gelenk einstellen.",
+      pause: "Demo anhalten",
+      play: "Demo abspielen",
+      up: "Ellbogen: oben",
+      down: "Ellbogen: unten",
+    },
+    es: {
+      ok: "Alcanzable",
+      inside: "Dentro del área de trabajo",
+      out: "Fuera del área de trabajo (50–250 mm)",
+      tIK: "Cinemática inversa: objetivo → ángulos",
+      tFK: "Cinemática directa: ángulos → posición",
+      hIK: "Haz clic o arrastra sobre el dibujo para mover el objetivo. Los ángulos salen de la ley de cosenos; el botón del codo cambia entre las dos soluciones.",
+      hFK: "Mueve las barras para fijar cada articulación.",
+      pause: "Pausar demo",
+      play: "Reproducir demo",
+      up: "Codo: arriba",
+      down: "Codo: abajo",
+    },
+  };
+  var T = I18N[root.getAttribute("data-lang")] || I18N.en;
+  var EQ =
+    " x = L<sub>1</sub>cos&theta;<sub>1</sub> + L<sub>2</sub>cos(&theta;<sub>1</sub>+&theta;<sub>2</sub>), y = L<sub>1</sub>sin&theta;<sub>1</sub> + L<sub>2</sub>sin(&theta;<sub>1</sub>+&theta;<sub>2</sub>).";
   var L1 = 150,
     L2 = 110,
     RMIN = 50,
@@ -98,7 +142,7 @@
     out.y.textContent = fmt(y, 0) + " mm";
     out.r.textContent = fmt(r, 0) + " mm";
     root.classList.toggle("ik-out", !ok);
-    out.st.textContent = ok ? (mode === "ik" ? "Reachable" : "Inside the workspace") : "Outside the 50–250 mm workspace";
+    out.st.textContent = ok ? (mode === "ik" ? T.ok : T.inside) : T.out;
   }
   function drawIK(x, y) {
     last = [x, y];
@@ -124,15 +168,13 @@
       b.setAttribute("aria-pressed", String(b.getAttribute("data-ik-mode") === m));
     });
     if (m === "ik") {
-      out.title.textContent = "Inverse kinematics: target → joint angles";
-      out.hint.innerHTML =
-        "Click or drag on the drawing to move the target. The angles come from the law of cosines; the elbow button switches between the two solutions.";
+      out.title.textContent = T.tIK;
+      out.hint.innerHTML = T.hIK;
       var p = fk(ang[0], ang[1]);
       drawIK(p[2], p[3]);
     } else {
-      out.title.textContent = "Forward kinematics: joint angles → position";
-      out.hint.innerHTML =
-        "Move the sliders to set each joint. x = L<sub>1</sub>cos&theta;<sub>1</sub> + L<sub>2</sub>cos(&theta;<sub>1</sub>+&theta;<sub>2</sub>), y = L<sub>1</sub>sin&theta;<sub>1</sub> + L<sub>2</sub>sin(&theta;<sub>1</sub>+&theta;<sub>2</sub>).";
+      out.title.textContent = T.tFK;
+      out.hint.innerHTML = T.hFK + EQ;
       drawFK(ang[0], ang[1]);
     }
     if (playing) {
@@ -165,7 +207,7 @@
   }
   function setPlaying(p) {
     playing = p;
-    btnPlay.textContent = p ? "Pause demo" : "Play demo";
+    btnPlay.textContent = p ? T.pause : T.play;
     if (p) {
       from = last.slice();
       t0 = 0;
@@ -204,7 +246,7 @@
   s2.addEventListener("input", onSlide);
   btnElbow.addEventListener("click", function () {
     elbowUp = !elbowUp;
-    btnElbow.textContent = elbowUp ? "Elbow: up" : "Elbow: down";
+    btnElbow.textContent = elbowUp ? T.up : T.down;
     drawIK(last[0], last[1]);
   });
   btnPlay.addEventListener("click", function () {
@@ -222,7 +264,7 @@
       requestAnimationFrame(tick);
     }
   }).observe(root);
-  btnPlay.textContent = playing ? "Pause demo" : "Play demo";
+  btnPlay.textContent = playing ? T.pause : T.play;
   drawIK(demo[0][0], demo[0][1]);
   setMode("ik");
 })();
