@@ -63,18 +63,52 @@ toc:
   .cv-bar i { display: block; height: 100%; background: var(--global-theme-color); border-radius: 999px; }
   @media (max-width: 760px) { .cv-lang { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 760px) { .cv-top, .cv-proj, .cv-skills, .cv-two { grid-template-columns: minmax(0, 1fr); } .cv-card > .cv-head { flex-wrap: wrap; } }
+  .cv-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .8rem 0 0; }
+  .cv-chips span { font-size: .8rem; font-weight: 600; padding: .2rem .7rem; border-radius: 999px; border: 1px solid rgba(128,128,128,.4); }
+  .cv-chips span.hi { border-color: var(--global-theme-color); color: var(--global-theme-color); }
+  .cv-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; margin: 0 0 1.5rem; }
+  .cv-kpi { border: 1px solid rgba(128,128,128,.3); border-radius: 12px; padding: .75rem .9rem; }
+  .cv-kpi b { display: block; font-size: 1.5rem; line-height: 1.1; color: var(--global-theme-color); }
+  .cv-kpi span { font-size: .8rem; line-height: 1.35; opacity: .85; }
+  .cv-steps { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; margin: .7rem 0 .2rem; font-size: .8rem; }
+  .cv-steps span { padding: .2rem .6rem; border-radius: 6px; background: rgba(128,128,128,.1); }
+  .cv-steps span b { color: var(--global-theme-color); margin-right: .25rem; font-family: "Roboto Mono", ui-monospace, monospace; font-weight: 600; }
+  .cv-steps span.now { background: var(--global-theme-color); color: var(--global-bg-color); }
+  .cv-steps span.now b { color: inherit; }
+  .cv-steps i { opacity: .5; font-style: normal; }
+  .cv-card details { margin: .2rem 0 .6rem; font-size: .93rem; }
+  .cv-card details summary { cursor: pointer; font-weight: 600; color: var(--global-theme-color); }
+  .cv-pub { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 1.1rem; padding: 1rem 1.1rem; margin-bottom: 1rem; align-items: start; }
+  .cv-pub img { width: 100%; height: auto; border-radius: 8px; border: 1px solid rgba(128,128,128,.3); }
+  .cv-pub .cv-what { color: var(--global-theme-color); font-size: 1.02rem; line-height: 1.35; }
+  .cv-pub .cv-auth { font-size: .9rem; margin: .3rem 0 .15rem; }
+  .cv-pub .pc-btns { margin-top: .6rem; }
+  .cv-pub .pc-btn { font-size: .85rem; padding: .35rem .8rem; }
+  .cv-pub-sub { font-size: .9rem; margin: .2rem 0 1rem; opacity: .85; }
+  .cv-lead { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .cv-lead .pc-card { padding: .85rem 1rem; }
+  .cv-lead .cv-what { color: var(--global-theme-color); font-size: .95rem; }
+  .cv-lead p { font-size: .88rem; margin: .3rem 0 0; }
+  @media (max-width: 760px) { .cv-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cv-pub, .cv-lead { grid-template-columns: minmax(0, 1fr); } .cv-pub img { max-width: 220px; } }
 </style>
 <div class="cv-top">
   <div>
     <p class="cv-name">Curriculum Vitae</p>
     <p class="cv-label">Electrical &amp; Mechatronics Engineering Student — Embedded Systems, Electronics, Control &amp; Automation</p>
-    <p class="cv-summary">Mechatronics engineering student completing a DHIK double degree between Tecnológico de Monterrey (Mexico) and Hochschule Zittau/Görlitz (Germany), specializing in electrical engineering. Experience spans embedded systems (PCB design, ESP32/FreeRTOS firmware, CAN/SPI/I2C/UART), model-based control (MATLAB/Simulink/Simscape, PID), and industrial automation (Siemens TIA Portal, Allen-Bradley, digital twins with Process Simulate and Universal Robots cobots), plus laboratory testing and characterization of electronic hardware. Available for internships and Bachelor thesis projects in Germany from March 2027 (full-time, up to 6 months).</p>
+    <p class="cv-summary">Mechatronics student in the DHIK double degree (Tecnológico de Monterrey × Hochschule Zittau/Görlitz), focused on embedded systems, PCB design, control and industrial automation. I build hardware that is tested in the real world: telemetry for Shell Eco-marathon, devices in the MIT.nano cleanroom and a digital-twin CNC cell.</p>
+    <div class="cv-chips"><span><i class="fa-solid fa-location-dot"></i> Zittau, Germany</span><span class="hi"><i class="fa-regular fa-calendar"></i> Available Feb/Mar 2027</span><span>Praktikum</span><span>Werkstudent</span><span>Bachelorarbeit</span><span>Full-time, up to 6 months</span></div>
   </div>
   <div class="cv-dl">
     <p><strong>Full CV (PDF)</strong><br><span style="opacity:.8">Available from February/March 2027</span></p>
     <a class="pc-btn primary" href="{{ '/assets/pdf/CV_Paulina_EN.pdf' | relative_url }}?v=20261109" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i> CV (English)</a>
     <a class="pc-btn" href="{{ '/assets/pdf/CV_Paulina_DE.pdf' | relative_url }}?v=20261109" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i> Lebenslauf (Deutsch)</a>
   </div>
+</div>
+<div class="cv-kpis">
+  <div class="cv-kpi"><b>2×</b><span>Shell Eco-marathon Data &amp; Telemetry Award (1st 2025, 2nd 2026)</span></div>
+  <div class="cv-kpi"><b>IEEE</b><span>paper at SAIBOT 2026, presented Nov 2026</span></div>
+  <div class="cv-kpi"><b>MIT.nano</b><span>semiconductor fabrication intensive, Oct 2025</span></div>
+  <div class="cv-kpi"><b>14</b><span>technical certifications (Siemens, SOLIDWORKS, MathWorks…)</span></div>
 </div>
 <h2 class="pc-h cv-h"><i class="fa-solid fa-graduation-cap"></i> Education</h2>
 <div class="cv-tl">
@@ -94,14 +128,38 @@ toc:
 <h2 class="pc-h cv-h"><i class="fa-solid fa-briefcase"></i> Experience</h2>
 <div class="pc-card cv-card">
   <div class="cv-head"><div><div class="cv-what"><a href="{{ '/projects/ecovolt-telemetry/#my-contribution' | relative_url }}">Team Captain, Electronics Lead &amp; Mentor</a></div><div class="cv-where">EcoVolt CCM EV Racing Team (Shell Eco-marathon) · Mexico City, Mexico</div></div><div class="cv-when">Aug 2023 – Aug 2026</div></div>
+  <div class="cv-steps"><span><b>2023</b>Electronics &amp; Design Member</span><i>→</i><span><b>2024</b>Electronics Co-Lead</span><i>→</i><span><b>2025</b>Team Captain</span><i>→</i><span class="now"><b>2026</b>Team Mentor</span></div>
   <p style="margin:.4rem 0 0;font-size:.93rem">Led and mentored a 30+ person multidisciplinary team across mechanical, electrical, telemetry, and data-analysis systems for Shell Eco-marathon Americas, Brazil, and United States 2025–2026, developing an energy-efficient EV that reached ~200 km/kWh at ~28 km/h.</p>
-  <ul><li>Designed the telemetry PCBs in Altium Designer (schematic, layout, BOM) — the Brazil 2025 board, main contributor to US 2026 and co-designer of Brazil 2026 — and brought them up and debugged them on the vehicle</li><li>Linked the in-house motor controller to the telemetry system by implementing the CAN communication (incl. transceiver circuit) and writing ESP32 firmware in C++ with SPI, I2C, UART and SD drivers, logging current, voltage and GPS position in real time</li><li>Developed a bidirectional INA240 shunt current sensor from a self-etched prototype to a manufactured board, verified with oscilloscope and multimeter</li><li>Performed BLDC drive measurements and contributed to the transfer functions of its current and speed loops in MATLAB/Simulink</li><li>Characterized transistors and Zener, Schottky and rectifier diodes in the lab to select the components of a supercapacitor energy backup system</li><li>Built, with the team, a Python HiL test bench (real traction motor and driving simulator) showing with measured data that constant throttle is more efficient than pulse-and-glide</li><li>Validated cockpit layout and seating position with an ergonomic RULA analysis (virtual human model in Tecnomatix Process Simulate), contributing to the 2026 Vehicle Design Award</li><li>Proposed a QR inventory system for tools and PPE and programmed its first Python/OpenCV version (generated QR codes, automatic detection, scan logging) to track material at competitions</li></ul>
+  <ul><li>Designed the telemetry PCBs in Altium Designer (schematic, layout, BOM) — the Brazil 2025 board, main contributor to US 2026 and co-designer of Brazil 2026 — and brought them up and debugged them on the vehicle</li><li>Developed a bidirectional INA240 shunt current sensor from a self-etched prototype to a manufactured board, verified with oscilloscope and multimeter</li><li>Linked the in-house motor controller to the telemetry system by implementing the CAN communication (incl. transceiver circuit) and writing ESP32 firmware in C++ with SPI, I2C, UART and SD drivers, logging current, voltage and GPS position in real time</li><li>Built, with the team, a Python HiL test bench (real traction motor and driving simulator) showing with measured data that constant throttle is more efficient than pulse-and-glide</li></ul>
+  <details><summary>Show 4 more</summary><ul><li>Performed BLDC drive measurements and contributed to the transfer functions of its current and speed loops in MATLAB/Simulink</li><li>Characterized transistors and Zener, Schottky and rectifier diodes in the lab to select the components of a supercapacitor energy backup system</li><li>Validated cockpit layout and seating position with an ergonomic RULA analysis (virtual human model in Tecnomatix Process Simulate), contributing to the 2026 Vehicle Design Award</li><li>Proposed a QR inventory system for tools and PPE and programmed its first Python/OpenCV version (generated QR codes, automatic detection, scan logging) to track material at competitions</li></ul></details>
   <a class="pc-btn" href="{{ '/projects/ecovolt-telemetry/#my-contribution' | relative_url }}"><i class="fa-solid fa-arrow-right"></i> View project</a>
 </div>
 <div class="pc-card cv-card">
   <div class="cv-head"><div><div class="cv-what"><a href="{{ '/projects/mit-nano-fabrication/' | relative_url }}">Visiting Student — Semiconductor Fabrication Intensive</a></div><div class="cv-where">MIT.nano Lab, Massachusetts Institute of Technology · Cambridge, MA, USA</div></div><div class="cv-when">Oct 2025</div></div>
   <ul><li>Hands-on device fabrication (semiconductors, solar cells, microfluidics) via thin-film deposition (PECVD/PVD) and chemical etching</li><li>Ran photolithography and characterization processes in Class 100/1K/10K cleanrooms under strict safety protocols</li><li>Characterized the fabricated devices: IV curve of the solar cell, force–displacement test of the MEMS cantilever and flow tests of the microfluidic mixer</li></ul>
   <a class="pc-btn" href="{{ '/projects/mit-nano-fabrication/' | relative_url }}"><i class="fa-solid fa-arrow-right"></i> View project</a>
+</div>
+<h2 class="pc-h cv-h"><i class="fa-solid fa-file-lines"></i> <a href="{{ '/publications/' | relative_url }}">Publications <span class="cv-h-arrow">→</span></a></h2>
+<div class="pc-card cv-pub">
+  <img data-zoomable src="{{ 'assets/img/paper-cover.jpg' | relative_url }}" alt="Authors of the SAIBOT 2026 paper with the EcoVolt car">
+  <div>
+    <span class="pc-badge">IEEE SAIBOT 2026 · Presented</span>
+    <div class="cv-what" style="margin-top:.45rem">Real-Time Telemetry and Computational Intelligence Pipeline for Energy-Efficient Driving of an Electric Eco-Marathon Vehicle</div>
+    <div class="cv-auth"><strong>P. L. Ruíz-Servín</strong>, J. D. González-Fernández, A. Flores-Mendoza, J. Izquierdo-Reyes</div>
+    <div class="cv-where">IEEE Latin American School on Computational Intelligence and Robotics · Nov 25–27, 2026 · Jiutepec, Morelos, Mexico</div>
+    <div class="pc-btns">
+      <a class="pc-btn primary" href="{{ '/publications/' | relative_url }}"><i class="fa-solid fa-arrow-right"></i> Paper details</a>
+      <a class="pc-btn" href="{{ '/assets/img/cert-saibot-2026.jpg' | relative_url }}" target="_blank" rel="noopener"><i class="fa-solid fa-award"></i> Certificate</a>
+      <a class="pc-btn" href="{{ '/projects/ecovolt-telemetry/' | relative_url }}"><i class="fa-solid fa-car"></i> Related project</a>
+    </div>
+  </div>
+</div>
+<p class="cv-pub-sub"><strong>Technical report:</strong> Micro/Nanofabrication Processing Technology, MIT.nano, Oct 2025 (co-author) · <a href="{{ '/projects/mit-nano-fabrication/' | relative_url }}">See the project →</a></p>
+<h2 class="pc-h cv-h"><i class="fa-solid fa-people-group"></i> <a href="{{ '/achievements/' | relative_url }}#leadership">Leadership &amp; activities <span class="cv-h-arrow">→</span></a></h2>
+<div class="cv-lead">
+  <div class="pc-card"><div class="cv-when">Jun 2024 – Jun 2026</div><div class="cv-what">Peer Mentor</div><div class="cv-where">Tecnológico de Monterrey</div><p>Guided first-year students through campus life and the Tec21 model; 96-hour Mentoría entre Pares program.</p></div>
+  <div class="pc-card"><div class="cv-when">Apr 2025 – May 2026</div><div class="cv-what">Vice President of Finance</div><div class="cv-where">SAIMT, Mechatronics Student Society</div><p>Secured sponsorships and managed the budget of integration events for 1st–7th semester students.</p></div>
+  <div class="pc-card"><div class="cv-when">Feb 2026</div><div class="cv-what">Panelist, Women &amp; Girls in Science</div><div class="cv-where">Ingenia, Tecnológico de Monterrey</div><p>Speaker on the STEM student panel for the International Day of Women and Girls in Science.</p></div>
 </div>
 <h2 class="pc-h cv-h"><i class="fa-solid fa-diagram-project"></i> Projects</h2>
 <div class="cv-proj">
