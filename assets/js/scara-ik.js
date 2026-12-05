@@ -1,32 +1,43 @@
-// Interactive top view of the SCARA arm: inverse kinematics with the real link lengths.
-// L1 = 150 mm, L2 = 110 mm; stated reachable ring 50-250 mm from the base.
+// Interactive top view of the SCARA arm with the real link lengths (L1 = 150 mm, L2 = 110 mm).
+// Inverse mode: pick a target, the arm solves the joint angles (law of cosines).
+// Forward mode: set the joint angles, the page computes where the gripper ends up.
 (function () {
   var root = document.getElementById("scara-ik");
   if (!root) return;
   var L1 = 150,
     L2 = 110,
     RMIN = 50,
-    RMAX = 250;
-  var svg = root.querySelector("svg");
-  var link1 = root.querySelector(".ik-l1"),
-    link2 = root.querySelector(".ik-l2");
-  var elbow = root.querySelector(".ik-elbow"),
-    tool = root.querySelector(".ik-tool"),
-    target = root.querySelector(".ik-target");
-  var out = {
-    x: root.querySelector("[data-ik=x]"),
-    y: root.querySelector("[data-ik=y]"),
-    r: root.querySelector("[data-ik=r]"),
-    t1: root.querySelector("[data-ik=t1]"),
-    t2: root.querySelector("[data-ik=t2]"),
-    st: root.querySelector("[data-ik=status]"),
+    RMAX = 250,
+    DEG = 180 / Math.PI;
+  var $ = function (s) {
+    return root.querySelector(s);
   };
-  var btnElbow = root.querySelector("[data-ik-action=elbow]"),
-    btnPlay = root.querySelector("[data-ik-action=play]");
-  var elbowUp = true,
+  var svg = $("svg"),
+    link1 = $(".ik-l1"),
+    link2 = $(".ik-l2"),
+    elbowDot = $(".ik-elbow"),
+    tool = $(".ik-tool"),
+    target = $(".ik-target"),
+    trail = $(".ik-trail");
+  var out = {
+    x: $("[data-ik=x]"),
+    y: $("[data-ik=y]"),
+    r: $("[data-ik=r]"),
+    t1: $("[data-ik=t1]"),
+    t2: $("[data-ik=t2]"),
+    st: $("[data-ik=status]"),
+    title: $("[data-ik=title]"),
+    hint: $("[data-ik=hint]"),
+  };
+  var s1 = $("[data-ik-slider=t1]"),
+    s2 = $("[data-ik-slider=t2]");
+  var btnElbow = $("[data-ik-action=elbow]"),
+    btnPlay = $("[data-ik-action=play]"),
+    modeBtns = root.querySelectorAll("[data-ik-mode]");
+  var mode = "ik",
+    elbowUp = true,
     playing = !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     visible = false;
-  // Demo targets (mm), roughly where pieces lie in the workspace
   var demo = [
     [180, 60],
     [120, 150],
@@ -36,86 +47,129 @@
     [60, -190],
     [210, -60],
   ];
-  var cur = [180, 60],
-    from = cur.slice(),
+  var from = demo[0],
     to = demo[1],
     di = 1,
     t0 = 0,
     DUR = 1600,
     HOLD = 700,
-    last = cur.slice();
+    last = demo[0].slice(),
+    ang = [0, 0],
+    fkPhase = 0;
 
   function fmt(v, d) {
     return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d);
   }
-  function solve(x, y) {
+  function fk(t1, t2) {
+    var ex = L1 * Math.cos(t1),
+      ey = L1 * Math.sin(t1);
+    return [ex, ey, ex + L2 * Math.cos(t1 + t2), ey + L2 * Math.sin(t1 + t2)];
+  }
+  function ik(x, y) {
     var r = Math.hypot(x, y);
-    var ok = r >= RMIN && r <= RMAX;
-    // clamp onto the ring so the arm still points at the target
     var rc = Math.min(Math.max(r, RMIN), Math.min(RMAX, L1 + L2 - 0.001));
     var k = r > 0 ? rc / r : 1;
-    var xc = x * k,
-      yc = y * k;
     var c2 = (rc * rc - L1 * L1 - L2 * L2) / (2 * L1 * L2);
     c2 = Math.max(-1, Math.min(1, c2));
     var t2 = (elbowUp ? 1 : -1) * Math.acos(c2);
-    var t1 = Math.atan2(yc, xc) - Math.atan2(L2 * Math.sin(t2), L1 + L2 * Math.cos(t2));
-    return { ok: ok, r: r, t1: t1, t2: t2 };
+    var t1 = Math.atan2(y * k, x * k) - Math.atan2(L2 * Math.sin(t2), L1 + L2 * Math.cos(t2));
+    return { ok: r >= RMIN && r <= RMAX, r: r, t1: t1, t2: t2 };
   }
-  function draw(x, y) {
-    last = [x, y];
-    var s = solve(x, y);
-    var ex = L1 * Math.cos(s.t1),
-      ey = L1 * Math.sin(s.t1);
-    var tx = ex + L2 * Math.cos(s.t1 + s.t2),
-      ty = ey + L2 * Math.sin(s.t1 + s.t2);
-    // SVG y axis points down: flip
-    link1.setAttribute("x2", ex);
-    link1.setAttribute("y2", -ey);
-    link2.setAttribute("x1", ex);
-    link2.setAttribute("y1", -ey);
-    link2.setAttribute("x2", tx);
-    link2.setAttribute("y2", -ty);
-    elbow.setAttribute("cx", ex);
-    elbow.setAttribute("cy", -ey);
-    tool.setAttribute("cx", tx);
-    tool.setAttribute("cy", -ty);
-    target.setAttribute("cx", x);
-    target.setAttribute("cy", -y);
-    root.classList.toggle("ik-out", !s.ok);
+  function pose(t1, t2) {
+    ang = [t1, t2];
+    var p = fk(t1, t2);
+    link1.setAttribute("x2", p[0]);
+    link1.setAttribute("y2", -p[1]);
+    link2.setAttribute("x1", p[0]);
+    link2.setAttribute("y1", -p[1]);
+    link2.setAttribute("x2", p[2]);
+    link2.setAttribute("y2", -p[3]);
+    elbowDot.setAttribute("cx", p[0]);
+    elbowDot.setAttribute("cy", -p[1]);
+    tool.setAttribute("cx", p[2]);
+    tool.setAttribute("cy", -p[3]);
+    out.t1.textContent = fmt(t1 * DEG, 1) + "°";
+    out.t2.textContent = fmt(t2 * DEG, 1) + "°";
+    return p;
+  }
+  function showXY(x, y, ok) {
+    var r = Math.hypot(x, y);
     out.x.textContent = fmt(x, 0) + " mm";
     out.y.textContent = fmt(y, 0) + " mm";
-    out.r.textContent = fmt(s.r, 0) + " mm";
-    out.t1.textContent = fmt((s.t1 * 180) / Math.PI, 1) + "°";
-    out.t2.textContent = fmt((s.t2 * 180) / Math.PI, 1) + "°";
-    out.st.textContent = s.ok ? "Reachable" : "Out of reach (50–250 mm)";
+    out.r.textContent = fmt(r, 0) + " mm";
+    root.classList.toggle("ik-out", !ok);
+    out.st.textContent = ok ? (mode === "ik" ? "Reachable" : "Inside the workspace") : "Outside the 50–250 mm workspace";
+  }
+  function drawIK(x, y) {
+    last = [x, y];
+    var s = ik(x, y);
+    pose(s.t1, s.t2);
+    target.setAttribute("cx", x);
+    target.setAttribute("cy", -y);
+    showXY(x, y, s.ok);
+  }
+  function drawFK(t1, t2) {
+    var p = pose(t1, t2);
+    var r = Math.hypot(p[2], p[3]);
+    target.setAttribute("cx", p[2]);
+    target.setAttribute("cy", -p[3]);
+    showXY(p[2], p[3], r >= RMIN - 0.5 && r <= RMAX + 0.5);
+    s1.value = Math.round(t1 * DEG);
+    s2.value = Math.round(t2 * DEG);
+  }
+  function setMode(m) {
+    mode = m;
+    root.setAttribute("data-mode", m);
+    modeBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-ik-mode") === m));
+    });
+    if (m === "ik") {
+      out.title.textContent = "Inverse kinematics: target → joint angles";
+      out.hint.innerHTML =
+        "Click or drag on the drawing to move the target. The angles come from the law of cosines; the elbow button switches between the two solutions.";
+      var p = fk(ang[0], ang[1]);
+      drawIK(p[2], p[3]);
+    } else {
+      out.title.textContent = "Forward kinematics: joint angles → position";
+      out.hint.innerHTML =
+        "Move the sliders to set each joint. x = L<sub>1</sub>cos&theta;<sub>1</sub> + L<sub>2</sub>cos(&theta;<sub>1</sub>+&theta;<sub>2</sub>), y = L<sub>1</sub>sin&theta;<sub>1</sub> + L<sub>2</sub>sin(&theta;<sub>1</sub>+&theta;<sub>2</sub>).";
+      drawFK(ang[0], ang[1]);
+    }
+    if (playing) {
+      from = last.slice();
+      t0 = 0;
+    }
   }
   function ease(u) {
     return u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
   }
   function tick(ts) {
     if (!playing || !visible) return;
-    if (!t0) t0 = ts;
-    var u = (ts - t0) / DUR;
-    if (u >= 1 + HOLD / DUR) {
-      from = to;
-      di = (di + 1) % demo.length;
-      to = demo[di];
-      t0 = ts;
-      u = 0;
+    if (mode === "ik") {
+      if (!t0) t0 = ts;
+      var u = (ts - t0) / DUR;
+      if (u >= 1 + HOLD / DUR) {
+        from = to;
+        di = (di + 1) % demo.length;
+        to = demo[di];
+        t0 = ts;
+        u = 0;
+      }
+      var e = ease(Math.min(u, 1));
+      drawIK(from[0] + (to[0] - from[0]) * e, from[1] + (to[1] - from[1]) * e);
+    } else {
+      fkPhase += 0.012;
+      drawFK((Math.sin(fkPhase) * 150) / DEG, (Math.sin(fkPhase * 1.7 + 0.8) * 120) / DEG);
     }
-    var e = ease(Math.min(u, 1));
-    cur = [from[0] + (to[0] - from[0]) * e, from[1] + (to[1] - from[1]) * e];
-    draw(cur[0], cur[1]);
     requestAnimationFrame(tick);
   }
   function setPlaying(p) {
     playing = p;
     btnPlay.textContent = p ? "Pause demo" : "Play demo";
-    btnPlay.setAttribute("aria-pressed", String(!p));
     if (p) {
       from = last.slice();
       t0 = 0;
+      fkPhase = Math.asin(Math.max(-1, Math.min(1, (ang[0] * DEG) / 150)));
       requestAnimationFrame(tick);
     }
   }
@@ -128,26 +182,38 @@
   }
   var dragging = false;
   svg.addEventListener("pointerdown", function (e) {
+    if (mode !== "ik") setMode("ik");
     dragging = true;
     if (playing) setPlaying(false);
     var m = toMM(e);
-    draw(m[0], m[1]);
+    drawIK(m[0], m[1]);
   });
   svg.addEventListener("pointermove", function (e) {
     if (!dragging) return;
     var m = toMM(e);
-    draw(m[0], m[1]);
+    drawIK(m[0], m[1]);
   });
   window.addEventListener("pointerup", function () {
     dragging = false;
   });
+  function onSlide() {
+    if (playing) setPlaying(false);
+    drawFK(s1.value / DEG, s2.value / DEG);
+  }
+  s1.addEventListener("input", onSlide);
+  s2.addEventListener("input", onSlide);
   btnElbow.addEventListener("click", function () {
     elbowUp = !elbowUp;
     btnElbow.textContent = elbowUp ? "Elbow: up" : "Elbow: down";
-    draw(last[0], last[1]);
+    drawIK(last[0], last[1]);
   });
   btnPlay.addEventListener("click", function () {
     setPlaying(!playing);
+  });
+  modeBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      setMode(b.getAttribute("data-ik-mode"));
+    });
   });
   new IntersectionObserver(function (en) {
     visible = en[0].isIntersecting;
@@ -157,5 +223,6 @@
     }
   }).observe(root);
   btnPlay.textContent = playing ? "Pause demo" : "Play demo";
-  draw(cur[0], cur[1]);
+  drawIK(demo[0][0], demo[0][1]);
+  setMode("ik");
 })();

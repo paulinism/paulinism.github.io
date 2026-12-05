@@ -86,6 +86,15 @@ tools: ["ESP32", "Altium", "Python", "YOLOv11n", "OpenCV", "MATLAB/Simulink", "S
   .ik-elbow, .ik-tool { fill: var(--global-bg-color); stroke: var(--global-text-color); stroke-width: 3; }
   .ik-target { fill: none; stroke: #2e9e5b; stroke-width: 3; }
   .ik-out .ik-target { stroke: #d33; }
+  .ik-modes { display: inline-flex; border: 1px solid var(--global-theme-color); border-radius: 999px; overflow: hidden; margin-bottom: .7rem; }
+  .ik-modes button { border: 0; background: none; color: var(--global-theme-color); font-weight: 700; font-size: .82rem; padding: .3rem .9rem; cursor: pointer; }
+  .ik-modes button[aria-pressed="true"] { background: var(--global-theme-color); color: var(--global-bg-color); }
+  .ik-sliders { display: none; margin: 0 0 .7rem; }
+  .ik-sliders label { display: grid; grid-template-columns: 7.5rem 1fr; align-items: center; gap: .5rem; font-size: .88rem; font-weight: 600; margin: 0 0 .35rem; }
+  .ik-sliders input { width: 100%; accent-color: var(--global-theme-color); }
+  #scara-ik[data-mode="fk"] .ik-sliders { display: block; }
+  #scara-ik[data-mode="fk"] [data-ik-action="elbow"] { display: none; }
+  #scara-ik[data-mode="fk"] .ik-target { stroke-dasharray: 4 4; }
   .ik h4 { font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; opacity: .7; margin: 0 0 .5rem; }
   .ik dl { display: grid; grid-template-columns: auto 1fr; gap: .25rem .9rem; margin: 0 0 .7rem; font-size: .92rem; }
   .ik dt { opacity: .7; font-weight: 600; }
@@ -110,17 +119,23 @@ tools: ["ESP32", "Altium", "Python", "YOLOv11n", "OpenCV", "MATLAB/Simulink", "S
     <circle class="ik-target" r="13" cx="180"></circle>
   </svg>
   <div>
-    <h4>Inverse kinematics, live</h4>
+    <div class="ik-modes" role="group" aria-label="Kinematics mode"><button type="button" data-ik-mode="ik" aria-pressed="true">Inverse</button><button type="button" data-ik-mode="fk" aria-pressed="false">Forward</button></div>
+    <h4 data-ik="title">Inverse kinematics: target → joint angles</h4>
+    <div class="ik-sliders">
+      <label>&theta;<sub>1</sub> shoulder <input type="range" min="-180" max="180" step="1" value="0" data-ik-slider="t1"></label>
+      <label>&theta;<sub>2</sub> elbow <input type="range" min="-150" max="150" step="1" value="0" data-ik-slider="t2"></label>
+    </div>
     <dl>
-      <dt>Target x</dt><dd data-ik="x">–</dd>
-      <dt>Target y</dt><dd data-ik="y">–</dd>
+      <dt>Gripper x</dt><dd data-ik="x">–</dd>
+      <dt>Gripper y</dt><dd data-ik="y">–</dd>
       <dt>Radius</dt><dd data-ik="r">–</dd>
       <dt>&theta;<sub>1</sub> shoulder</dt><dd data-ik="t1">–</dd>
       <dt>&theta;<sub>2</sub> elbow</dt><dd data-ik="t2">–</dd>
     </dl>
     <p class="ik-status" data-ik="status" aria-live="polite"></p>
     <div class="ik-btns"><button type="button" data-ik-action="play">Pause demo</button><button type="button" data-ik-action="elbow">Elbow: up</button></div>
-    <p class="ik-hint">Click or drag on the drawing to move the target. Top view to scale: L<sub>1</sub> = 150 mm, L<sub>2</sub> = 110 mm, law of cosines; joint limits not drawn.</p>
+    <p class="ik-hint" data-ik="hint"></p>
+    <p class="ik-hint">Top view to scale: L<sub>1</sub> = 150 mm, L<sub>2</sub> = 110 mm; joint limits not drawn.</p>
   </div>
 </div>
 <script src="{{ '/assets/js/scara-ik.js' | relative_url }}" defer></script>
@@ -133,7 +148,7 @@ tools: ["ESP32", "Altium", "Python", "YOLOv11n", "OpenCV", "MATLAB/Simulink", "S
 - <span class="who me">Me</span> **Machine learning:** the YOLOv11n workflow: automatic pre-annotation, dataset split, training and evaluation
 - <span class="who me">Me</span> **PCB design:** the single-layer control board in Altium Designer (ESP32, stepper and DC drivers, encoders, power distribution)
 - <span class="who me">Me</span> **Kinematics & control:** my own forward and inverse kinematics in MATLAB (each member derived them individually) and PID joint control in Simulink; with the team, Simulink and Simscape Multibody models of the gantry robot
-- <span class="who team">Team</span> **Shared work:** breadboard prototype, motor and driver selection, and the homing sensors — the Z-axis limit switch and the AS5600 on the wrist, validated against known reference angles; the MQTT link between the vision host, the broker and the ESP32; co-author of the robot datasheet
+- <span class="who shared">Shared</span> **Shared work:** breadboard prototype, motor and driver selection, and the homing sensors — the Z-axis limit switch and the AS5600 on the wrist, validated against known reference angles; the MQTT link between the vision host, the broker and the ESP32; co-author of the robot datasheet
 
 <span class="who team">Team</span> Teammates built the C++ kinematics and firmware architecture on the ESP32, the MATLAB App Designer HMI, the final Simscape model of the SCARA and the mechanical structure.
 
@@ -146,20 +161,6 @@ tools: ["ESP32", "Altium", "Python", "YOLOv11n", "OpenCV", "MATLAB/Simulink", "S
   .dag-table { width: 100%; border-collapse: collapse; font-size: .9rem; margin: .5rem 0 1rem; }
   .dag-table th, .dag-table td { border: 1px solid rgba(128,128,128,.3); padding: .45rem .6rem; vertical-align: top; text-align: left; }
   .dag-table th { background: rgba(128,128,128,.08); }
-  .pj-toc { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .5rem; margin: 1.25rem 0 0; font-size: .85rem; }
-  .pj-toc span { font-weight: 800; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; opacity: .65; margin-right: .2rem; }
-  .pj-toc a { padding: .2rem .7rem; border-radius: 999px; border: 1px solid rgba(128,128,128,.4); text-decoration: none; }
-  .pj-toc a:hover { border-color: var(--global-theme-color); }
-  .who { display: inline-block; font-size: .68rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; padding: .05rem .45rem; border-radius: 4px; margin-right: .35rem; vertical-align: .1em; }
-  .who.me { background: var(--global-theme-color); color: var(--global-bg-color); }
-  .who.team { border: 1px solid rgba(128,128,128,.6); opacity: .85; }
-  .wu-time { font-weight: 500; font-size: .85rem; opacity: .65; margin-left: .4rem; }
-  .pj-next { display: grid; grid-template-columns: 1fr auto 1fr; gap: .8rem; align-items: center; margin: 3rem 0 1rem; }
-  .pj-next a { border: 1px solid rgba(128,128,128,.35); border-radius: 10px; padding: .6rem .9rem; text-decoration: none; font-size: .9rem; line-height: 1.3; }
-  .pj-next a small { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .6; }
-  .pj-next .pj-all { text-align: center; }
-  .pj-next .pj-n { text-align: right; }
-  @media (max-width: 640px) { .pj-next { grid-template-columns: 1fr 1fr; } .pj-next .pj-all { grid-column: 1 / -1; order: 3; } }
   details.writeup { margin: 1.5rem 0; border: 1px solid rgba(128,128,128,.3); border-radius: 10px; padding: .6rem 1rem; }
   details.writeup > summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; margin-bottom: 1.25rem; }
   details.writeup > summary + * { margin-top: 0.5rem; }

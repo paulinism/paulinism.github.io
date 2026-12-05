@@ -37,7 +37,9 @@ context: "2025–2026"
 <!-- PROJECT-SNAPSHOT:START -->
 <link rel="stylesheet" href="{{ '/assets/styles/project-snapshot.css' | relative_url }}">
 
-<div class="snap">
+<nav class="pj-toc" aria-label="On this page"><span>On this page</span><a href="#overview">Overview</a><a href="#how-it-works">How it works</a><a href="#my-contribution">My contribution</a><a href="#design-at-a-glance">Design decisions</a><a href="#full-write-up">Full write-up · 4 min</a></nav>
+
+<div class="snap" id="overview">
   <p class="snap-h">Project snapshot</p>
   <div class="snap-4">
     <div><h4>Problem</h4><p>Clear customs and keep track of dozens of tools, PPE and components when the team travels to international competitions.</p></div><div><h4>My role</h4><p>Proposed the system; built the data model, Excel register, Python/OpenCV pilot and QR label generator; web platform with the team.</p></div><div><h4>Result</h4><p>Deployed at Shell Eco-marathon Brazil 2026: customs-ready Excel in one click, loan list closed in minutes.</p></div>
@@ -48,12 +50,20 @@ context: "2025–2026"
   </div>
 </div>
 
-## How the system grew
+## How the system grew {#how-it-works}
 
 <div class="flow-row"><div class="flow"><div class="flow-step">Excel register<small>data model prototype</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Python / OpenCV pilot<small>5 image variants, first read wins</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Web platform<small>dashboard, loans, labels</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step end">Customs export<small>one-click Excel</small></div></div></div>
 <div class="flow-row"><h4>Reading one label</h4><div class="flow"><div class="flow-step">Photo of the QR</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Variants<small>original, gray, CLAHE, sharpened, 2× up</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Decode</div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step">Check ID format<small>EV-######</small></div><span class="flow-arr" aria-hidden="true"></span><div class="flow-step end">Green or red<small>logged to JSONL</small></div></div></div>
 <p class="arch-note">A QR can decode perfectly and still carry the wrong text, so readable and valid are checked separately.</p>
 <!-- PROJECT-SNAPSHOT:END -->
+
+## My contribution {#my-contribution}
+
+- <span class="who me">Me</span> **Concept and data model:** proposed the system and defined what each inventory record contains
+- <span class="who me">Me</span> **Stage 1 — Excel register:** the first inventory, with a photo, a Drive link and a "sticker applied" check for every item
+- <span class="who me">Me</span> **Stage 2 — Python pilot:** the OpenCV pipeline that loads a photo, preprocesses it, decodes the QR, validates the ID, benchmarks the latency and keeps a JSONL backup
+- <span class="who me">Me</span> **QR generation:** a Python script that generates the labels
+- <span class="who shared">Shared</span> **Shared work:** the TypeScript web platform that replaced the pilot, with the database built in
 
 <!-- DESIGN-AT-A-GLANCE:START -->
 <style>
@@ -89,20 +99,12 @@ context: "2025–2026"
 </table>
 <!-- DESIGN-AT-A-GLANCE:END -->
 
-<details class="writeup" markdown="1" open>
-<summary>Full technical write-up</summary>
+<details class="writeup" id="full-write-up" markdown="1">
+<summary>Read the full technical write-up <span class="wu-time">≈ 4 min</span></summary>
 
 **Challenge**
 
 Traveling from Mexico to an international competition means clearing customs with dozens of tools, PPE and electronic components — a process that had cost the team time and stress in previous editions — and then keeping track of them in a busy paddock. I proposed a QR-based inventory with four goals: one physical label per item, one database record behind it, loans to other teams under control, and every toolbox locatable at a glance. It was built in three stages and became part of the team's Safety Leadership Award submission.
-
-**My contribution**
-
-- **Concept and data model:** proposed the system and defined what each inventory record contains
-- **Stage 1 — Excel register:** the first inventory, with a photo, a Drive link and a "sticker applied" check for every item
-- **Stage 2 — Python pilot:** the OpenCV pipeline that loads a photo, preprocesses it, decodes the QR, validates the ID, benchmarks the latency and keeps a JSONL backup
-- **QR generation:** a Python script that generates the labels
-- **With the team:** the TypeScript web platform that replaced the pilot, with the database built in
 
 **Stage 1 — Excel register**
 
@@ -186,6 +188,9 @@ We presented the system to the event's Safety Team in the paddock as part of the
 **Context:** EcoVolt CCM, Shell Eco-marathon (paddock operations), 2025–2026; part of the team's Safety Leadership Award submission.
 **Stack:** Python, OpenCV, NumPy, Matplotlib, JSONL · TypeScript web platform, Convex database · Excel · QR labels
 
-<div class="back-to-projects" style="margin: 3rem 0 1rem; text-align: center">
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/projects/#extracurricular' | relative_url }}">← Back to projects</a>
-</div>
+<nav class="pj-next" aria-label="More projects">
+  <a class="pj-p" href="{{ '/projects/ecovolt-telemetry/' | relative_url }}"><small>← Previous</small>EcoVolt telemetry system</a>
+  <a class="pj-all" href="{{ '/projects/#academic' | relative_url }}">All projects</a>
+  <a class="pj-n" href="{{ '/projects/mit-nano-fabrication/' | relative_url }}"><small>Next →</small>MIT.nano microfabrication</a>
+</nav>
+<script src="{{ '/assets/js/project-nav.js' | relative_url }}" defer></script>

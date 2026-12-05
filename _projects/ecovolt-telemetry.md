@@ -55,7 +55,9 @@ tools: ["Altium", "ESP32", "C/C++", "CAN", "MQTT", "Python"]
 <!-- PROJECT-SNAPSHOT:START -->
 <link rel="stylesheet" href="{{ '/assets/styles/project-snapshot.css' | relative_url }}">
 
-<div class="snap">
+<nav class="pj-toc" aria-label="On this page"><span>On this page</span><a href="#overview">Overview</a><a href="#how-it-works">How it works</a><a href="#my-contribution">My contribution</a><a href="#design-at-a-glance">Design decisions</a><a href="#full-write-up">Full write-up · 8 min</a></nav>
+
+<div class="snap" id="overview">
   <p class="snap-h">Project snapshot</p>
   <div class="snap-4">
     <div><h4>Problem</h4><p>The team had no telemetry: no way to see what the powertrain did on track or to choose a driving strategy with data.</p></div><div><h4>My role</h4><p>PCB lead and firmware for three board generations; Team Captain and Telemetry Lead 2025–26.</p></div><div><h4>Result</h4><p>Live data to pit and driver, every run logged to SD, and the 1st and 2nd place Data &amp; Telemetry Award.</p></div>
@@ -66,7 +68,7 @@ tools: ["Altium", "ESP32", "C/C++", "CAN", "MQTT", "Python"]
   </div>
 </div>
 
-## System architecture (US 2026 board)
+## System architecture (US 2026 board) {#how-it-works}
 
 <div class="arch">
   <div class="arch-col">
@@ -95,6 +97,19 @@ tools: ["Altium", "ESP32", "C/C++", "CAN", "MQTT", "Python"]
 </div>
 <p class="arch-note">Data path of the US 2026 board. Earlier boards used a Hall-effect current module and an ESP32.</p>
 <!-- PROJECT-SNAPSHOT:END -->
+
+## My contribution {#my-contribution}
+
+Electronics Co-Lead and reserve driver (2024–25), Team Captain, Telemetry Lead and main driver (2025–26), and mentor (2026).
+
+- <span class="who me">Me</span> **PCB design:** the INA240 current-sense breakout and the Brazil 2025 telemetry board; main contributor to the US 2026 board and co-designer of the Brazil 2026 revision
+- <span class="who me">Me</span> **Current measurement:** the bidirectional shunt sensor, from a hand-etched prototype to a fabricated board
+- <span class="who me">Me</span> **Firmware:** CAN to the in-house motor controller (incl. transceiver circuit), SD card, SPI, I²C and UART drivers, current and voltage acquisition
+- <span class="who me">Me</span> **GPS:** configured the NEO-6M receiver in u-blox u-center
+- <span class="who me">Me</span> **Driver display & track analysis:** defined what the driver sees; MATLAB 3D reconstruction of the Indianapolis and Rio de Janeiro circuits from GPS data
+- <span class="who shared">Shared</span> **Shared work:** supervised the supercapacitor module (built by José Diego González), the Altair data analysis, the simulator bench tests and the requirements for the web platform
+
+<span class="who team">Team</span> Teammates built the web platform and dashboards; the Brazil 2026 hardware revision was led by José Diego González under my supervision.
 
 <!-- DESIGN-AT-A-GLANCE:START -->
 <style>
@@ -131,27 +146,12 @@ tools: ["Altium", "ESP32", "C/C++", "CAN", "MQTT", "Python"]
 </table>
 <!-- DESIGN-AT-A-GLANCE:END -->
 
-<details class="writeup" markdown="1" open>
-<summary>Full technical write-up</summary>
+<details class="writeup" id="full-write-up" markdown="1">
+<summary>Read the full technical write-up <span class="wu-time">≈ 8 min</span></summary>
 
 **Challenge**
 
 In the Shell Eco-marathon, teams compete on energy efficiency, not speed: the winner covers the distance on the least energy. Two things decide the result — how the driver uses the throttle, and whether the team can see what the powertrain is doing. When I joined the electronics team, EcoVolt CCM had no telemetry. The goals: measure battery voltage and bidirectional motor current plus position, acceleration and driver inputs; get the data off a moving carbon-fibre car; never lose a run's data; and turn data into driving decisions.
-
-<a id="my-contribution"></a>
-
-**My contribution**
-
-Electronics Co-Lead and reserve driver (2024–25), Team Captain, Telemetry Lead and main driver (2025–26), and mentor (2026).
-
-- **PCB design:** the INA240 current-sense breakout and the Brazil 2025 telemetry board; main contributor to the US 2026 board and co-designer of the Brazil 2026 revision
-- **Current measurement:** the bidirectional shunt sensor, from a hand-etched prototype to a fabricated board
-- **Firmware:** CAN to the in-house motor controller (incl. transceiver circuit), SD card, SPI, I²C and UART drivers, current and voltage acquisition
-- **GPS:** configured the NEO-6M receiver in u-blox u-center
-- **Driver display & track analysis:** defined what the driver sees; MATLAB 3D reconstruction of the Indianapolis and Rio de Janeiro circuits from GPS data
-- **With others:** supervised the supercapacitor module (built by José Diego González), the Altair data analysis, the simulator bench tests and the requirements for the web platform
-
-Teammates built the web platform and dashboards; the Brazil 2026 hardware revision was led by José Diego González under my supervision.
 
 **Vehicle electrical hardware**
 
@@ -328,6 +328,9 @@ I built a virtual driver model from my own body dimensions in Process Simulate b
 **Result:** 1st place (2025) and 2nd place (2026), Data & Telemetry Award; Honorable Mention, Altair Global Student Contest 2025.
 **Stack:** Altium Designer, ESP32-C3/C5, C++, INA240, ADS1115, CAN (TWAI), SPI, I²C, UART, MQTT, u-blox u-center, MATLAB, Altair AI Studio, Assetto Corsa bench testing
 
-<div class="back-to-projects" style="margin: 3rem 0 1rem; text-align: center">
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/projects/#extracurricular' | relative_url }}">← Back to projects</a>
-</div>
+<nav class="pj-next" aria-label="More projects">
+  <a class="pj-p" href="{{ '/projects/agv-platform/' | relative_url }}"><small>← Previous</small>AGV lift & weighing platform</a>
+  <a class="pj-all" href="{{ '/projects/#academic' | relative_url }}">All projects</a>
+  <a class="pj-n" href="{{ '/projects/ecovolt-inventory/' | relative_url }}"><small>Next →</small>EcoVolt inventory system</a>
+</nav>
+<script src="{{ '/assets/js/project-nav.js' | relative_url }}" defer></script>

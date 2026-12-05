@@ -40,7 +40,9 @@ tools: ["Altium", "Op-amps", "ESP32", "LabVIEW", "OpenPLC"]
 <!-- PROJECT-SNAPSHOT:START -->
 <link rel="stylesheet" href="{{ '/assets/styles/project-snapshot.css' | relative_url }}">
 
-<div class="snap">
+<nav class="pj-toc" aria-label="On this page"><span>On this page</span><a href="#overview">Overview</a><a href="#how-it-works">How it works</a><a href="#my-contribution">My contribution</a><a href="#design-at-a-glance">Design decisions</a><a href="#full-write-up">Full write-up · 4 min</a></nav>
+
+<div class="snap" id="overview">
   <p class="snap-h">Project snapshot</p>
   <div class="snap-4">
     <div><h4>Problem</h4><p>Measure viscosity without a commercial viscometer, inside an automated cycle that identifies, measures, dilutes (±10 %) and sorts each sample.</p></div><div><h4>My role</h4><p>PCB and embedded lead in a team of four: all three Altium boards, the signal-conditioning chain and the ESP32 firmware with a teammate.</p></div><div><h4>Result</h4><p>252 cP and 1676 cP reliably separated from a 6 mV window, in an integrated bench demo with Endress+Hauser.</p></div>
@@ -51,7 +53,7 @@ tools: ["Altium", "Op-amps", "ESP32", "LabVIEW", "OpenPLC"]
   </div>
 </div>
 
-## Measurement signal chain
+## Measurement signal chain {#how-it-works}
 
 <div class="arch">
   <div class="arch-col">
@@ -78,6 +80,15 @@ tools: ["Altium", "Op-amps", "ESP32", "LabVIEW", "OpenPLC"]
 </div>
 <p class="arch-note">Viscous drag raises motor torque, and torque is proportional to current: the shunt turns that into a voltage.</p>
 <!-- PROJECT-SNAPSHOT:END -->
+
+## My contribution {#my-contribution}
+
+- <span class="who me">Me</span> **PCB design:** designed all three boards of the measurement station in Altium Designer — the ESP32 master and slave boards (two-layer, IPC-2221 trace sizing, manufactured by JLCPCB) and the op-amp board for viscosity measurement, which I built on copper-clad laminate so the circuit could be debugged and tuned
+- <span class="who shared">Shared</span> **Signal conditioning:** co-developed the current-sensing chain (1 Ω shunt, two-stage UA741 amplification, about 400× gain), simulated it at 61 mA and 67 mA, and verified it on our own PCB
+- <span class="who shared">Shared</span> **Embedded** (co-developed with a teammate): homing and measuring routines, moving-average filtering of the current signal, color-tag reading over I²C, Bluetooth link to the LabVIEW HMI, UART between the two ESP32s, and the song the slave board's buzzer plays while the motors move (it stops during the cup, color and viscosity checks)
+- <span class="who shared">Shared</span> **PLC & manufacturing:** co-built the conveyor belts, co-programmed the ladder logic, and placed and calibrated the FC-51 sensors
+
+<span class="who team">Team</span> Teammates led the mechanical design of the stations, the PLC sequence design, and the LabVIEW HMI.
 
 <!-- DESIGN-AT-A-GLANCE:START -->
 <style>
@@ -113,21 +124,12 @@ tools: ["Altium", "Op-amps", "ESP32", "LabVIEW", "OpenPLC"]
 </table>
 <!-- DESIGN-AT-A-GLANCE:END -->
 
-<details class="writeup" markdown="1" open>
-<summary>Full technical write-up</summary>
+<details class="writeup" id="full-write-up" markdown="1">
+<summary>Read the full technical write-up <span class="wu-time">≈ 4 min</span></summary>
 
 **Challenge**
 
 Automate a full fluid-handling cycle: identify a sample by its color tag, measure its viscosity, dilute it to a target (±10%), then sort it. Two constraints shaped the design: viscosity had to be inferred from the spindle motor's current, with no commercial viscometer, and control was split between PLC stations (supply and sorting) and an ESP32 station (measurement), which communicate with each other.
-
-**My contribution**
-
-- **PCB design:** designed all three boards of the measurement station in Altium Designer — the ESP32 master and slave boards (two-layer, IPC-2221 trace sizing, manufactured by JLCPCB) and the op-amp board for viscosity measurement, which I built on copper-clad laminate so the circuit could be debugged and tuned
-- **Signal conditioning:** co-developed the current-sensing chain (1 Ω shunt, two-stage UA741 amplification, about 400× gain), simulated it at 61 mA and 67 mA, and verified it on our own PCB
-- **Embedded** (co-developed with a teammate): homing and measuring routines, moving-average filtering of the current signal, color-tag reading over I²C, Bluetooth link to the LabVIEW HMI, UART between the two ESP32s, and the song the slave board's buzzer plays while the motors move (it stops during the cup, color and viscosity checks)
-- **PLC & manufacturing:** co-built the conveyor belts, co-programmed the ladder logic, and placed and calibrated the FC-51 sensors
-
-Teammates led the mechanical design of the stations, the PLC sequence design, and the LabVIEW HMI.
 
 **Integration**
 
@@ -206,6 +208,9 @@ The original sorting idea (a vending-machine-style stepper, screw and spring) wa
   <figure class="vis-fig full"><img data-zoomable src="{{ 'assets/img/visc-endress-visit.jpg' | relative_url }}" alt="Team at Endress+Hauser"><figcaption>The team at Endress+Hauser, in front of their process instrumentation.</figcaption></figure>
 </div>
 
-<div class="back-to-projects" style="margin: 3rem 0 1rem; text-align: center">
-  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/projects/#academic' | relative_url }}">← Back to projects</a>
-</div>
+<nav class="pj-next" aria-label="More projects">
+  <a class="pj-p" href="{{ '/projects/scara-robot/' | relative_url }}"><small>← Previous</small>SCARA pick-and-place robot</a>
+  <a class="pj-all" href="{{ '/projects/#academic' | relative_url }}">All projects</a>
+  <a class="pj-n" href="{{ '/projects/agv-platform/' | relative_url }}"><small>Next →</small>AGV lift & weighing platform</a>
+</nav>
+<script src="{{ '/assets/js/project-nav.js' | relative_url }}" defer></script>
