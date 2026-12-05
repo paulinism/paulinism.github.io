@@ -1,4 +1,4 @@
-// EN | DE | ES language switch for paulinism.github.io
+// DE | EN | ES language switch for paulinism.github.io
 // English pages live at /..., German versions at /de/..., Spanish versions at /es/...
 (function () {
   var DE_PAGES = [
@@ -71,25 +71,11 @@
     sw.className = "lang-switch" + (extra ? " " + extra : "");
     sw.setAttribute("role", "group");
     sw.setAttribute("aria-label", isDe ? "Sprache" : isEs ? "Idioma" : "Language");
-    sw.innerHTML =
-      '<a href="' +
-      enPath +
-      hash +
-      '" hreflang="en" lang="en"' +
-      (!isDe && !isEs ? ' class="on" aria-current="true"' : "") +
-      ">EN</a>" +
-      '<a href="' +
-      dePath +
-      (hasDe ? hash : "") +
-      '" hreflang="de" lang="de"' +
-      (isDe ? ' class="on" aria-current="true"' : "") +
-      ">DE</a>" +
-      '<a href="' +
-      esPath +
-      (hasEs ? hash : "") +
-      '" hreflang="es" lang="es"' +
-      (isEs ? ' class="on" aria-current="true"' : "") +
-      ">ES</a>";
+    var aEn = '<a href="' + enPath + hash + '" hreflang="en" lang="en"' + (!isDe && !isEs ? ' class="on" aria-current="true"' : "") + ">EN</a>";
+    var aDe = '<a href="' + dePath + (hasDe ? hash : "") + '" hreflang="de" lang="de"' + (isDe ? ' class="on" aria-current="true"' : "") + ">DE</a>";
+    var aEs = '<a href="' + esPath + (hasEs ? hash : "") + '" hreflang="es" lang="es"' + (isEs ? ' class="on" aria-current="true"' : "") + ">ES</a>";
+    // Order: German, English, Spanish
+    sw.innerHTML = aDe + aEn + aEs;
     return sw;
   }
 
