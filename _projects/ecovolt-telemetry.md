@@ -60,7 +60,7 @@ tools: ["Altium", "ESP32", "C/C++", "CAN", "MQTT", "Python"]
 <div class="snap" id="overview">
   <p class="snap-h">Project snapshot</p>
   <div class="snap-4">
-    <div><h4>Problem</h4><p>The team had no telemetry: no way to see what the powertrain did on track or to choose a driving strategy with data.</p></div><div><h4>My role</h4><p>PCB lead and firmware for three board generations; Team Captain and Telemetry Lead 2025–26.</p></div><div><h4>Result</h4><p>Live data to pit and driver, every run logged to SD, and the 1st and 2nd place Data &amp; Telemetry Award.</p></div>
+    <div><h4>Problem</h4><p>The team had no telemetry: no way to see what the powertrain did on track or to choose a driving strategy with data.</p></div><div><h4>My role</h4><p>PCB lead for three board generations, firmware with the team; Team Captain and Telemetry Lead 2025–26.</p></div><div><h4>Result</h4><p>Live data to pit and driver, every run logged to SD, and the 1st and 2nd place Data &amp; Telemetry Award.</p></div>
     <div><h4>Tools</h4><div class="snap-chips"><span>Altium</span><span>ESP32-C5</span><span>C/C++</span><span>CAN</span><span>MQTT</span><span>MATLAB</span><span>Python</span></div></div>
   </div>
   <div class="snap-kpis">

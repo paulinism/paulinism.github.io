@@ -61,7 +61,7 @@ tools: ["Altium", "ESP32", "C/C++", "CAN", "MQTT", "Python"]
 <div class="snap" id="overview">
   <p class="snap-h">Projektüberblick</p>
   <div class="snap-4">
-    <div><h4>Problem</h4><p>Das Team hatte keine Telemetrie: kein Einblick, was der Antrieb auf der Strecke tat, und keine Daten, um eine Fahrstrategie zu wählen.</p></div><div><h4>Meine Rolle</h4><p>PCB-Leitung und Firmware für drei Platinengenerationen; Teamkapitänin und Leiterin Telemetrie 2025–26.</p></div><div><h4>Ergebnis</h4><p>Live-Daten für Box und Fahrer, jede Fahrt auf SD gespeichert, und der 1. und 2. Platz beim Data &amp; Telemetry Award.</p></div>
+    <div><h4>Problem</h4><p>Das Team hatte keine Telemetrie: kein Einblick, was der Antrieb auf der Strecke tat, und keine Daten, um eine Fahrstrategie zu wählen.</p></div><div><h4>Meine Rolle</h4><p>PCB-Leitung für drei Platinengenerationen, Firmware im Team; Teamkapitänin und Leiterin Telemetrie 2025–26.</p></div><div><h4>Ergebnis</h4><p>Live-Daten für Box und Fahrer, jede Fahrt auf SD gespeichert, und der 1. und 2. Platz beim Data &amp; Telemetry Award.</p></div>
     <div><h4>Werkzeuge</h4><div class="snap-chips"><span>Altium</span><span>ESP32-C5</span><span>C/C++</span><span>CAN</span><span>MQTT</span><span>MATLAB</span><span>Python</span></div></div>
   </div>
   <div class="snap-kpis">
