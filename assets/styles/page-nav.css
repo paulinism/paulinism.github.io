@@ -40,4 +40,12 @@
     grid-column: 1 / -1;
     order: 3;
   }
+  /* empty middle slot: hide it so Previous and Next share one row */
+  .pj-next > span {
+    display: none;
+  }
+  .pj-next .pj-p,
+  .pj-next .pj-n {
+    align-self: stretch;
+  }
 }
