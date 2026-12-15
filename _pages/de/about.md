@@ -194,7 +194,7 @@ latest_posts:
 </section>
 
 <div class="ab-bottom">
-<div class="ab-cta"><strong>Verfügbar ab Februar/März 2027</strong> für ein Praktikum in Embedded Systems, Hardware oder industrieller Automatisierung.</div>
+<div class="ab-cta"><strong>Offen für eine Bachelorarbeit ab September 2027</strong> in Embedded Systems, Hardware oder industrieller Automatisierung.</div>
 
 <div class="ab-areas sk-boxes">
   <div class="sk-box"><h4><i class="fa-solid fa-microchip"></i>Embedded &amp; Elektronik</h4><span class="ab-tag">ESP32-Firmware</span><span class="ab-tag">CAN</span><span class="ab-tag">SPI · I2C · UART</span><span class="ab-tag">MQTT</span><span class="ab-tag">Bluetooth</span><span class="ab-tag">Sensorintegration</span></div>

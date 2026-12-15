@@ -39,7 +39,7 @@ nav_order: 6
   @media (max-width: 760px) { .ct-grid, .ct-cards { grid-template-columns: minmax(0, 1fr); } .ct-photo { max-width: 280px; margin: 0 auto; } }
 </style>
 <p class="pg-title">Contact</p>
-<p class="pg-lead">Open to internships and Bachelor thesis projects in Germany. Email is the best way to reach me.</p>
+<p class="pg-lead">Open to Bachelor thesis projects in Germany from September 2027. Email is the best way to reach me.</p>
 <div class="ct-grid">
   <div class="ct-photo">
     <img src="{{ '/assets/img/paulina-contact-square.jpg' | relative_url }}" alt="Paulina Lilian Ruíz Servín">
@@ -52,7 +52,7 @@ nav_order: 6
   <div>
     <h2 class="cv-h" style="margin-top:0"><i class="fa-solid fa-calendar-check"></i> Availability</h2>
     <div class="ct-avail">
-      <p>Looking for a <strong>Pflichtpraktikum (mandatory internship) or freiwilliges Praktikum</strong> in Germany, starting <span class="ct-when">February/March 2027</span>, in:</p>
+      <p>Looking for a <strong>Bachelor thesis (Bachelorarbeit)</strong> in a company in Germany, starting <span class="ct-when">September 2027</span>, in:</p>
       <div><span class="pc-tag">Embedded Systems &amp; PCB Design</span><span class="pc-tag">Industrial Automation &amp; Virtual Commissioning</span><span class="pc-tag">Computer Vision</span><span class="pc-tag">Model-Based Control &amp; Simulation</span><span class="pc-tag">Semiconductor &amp; Automotive Systems</span></div>
     </div>
     <h2 class="cv-h"><i class="fa-solid fa-paper-plane"></i> Get in touch</h2>

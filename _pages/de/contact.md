@@ -38,7 +38,7 @@ description: Auf der Suche nach einem Pflichtpraktikum und einer Abschlussarbeit
   @media (max-width: 760px) { .ct-grid, .ct-cards { grid-template-columns: minmax(0, 1fr); } .ct-photo { max-width: 280px; margin: 0 auto; } }
 </style>
 <p class="pg-title">Kontakt</p>
-<p class="pg-lead">Offen für Praktika und Bachelorarbeiten in Deutschland. Am besten erreichen Sie mich per E-Mail.</p>
+<p class="pg-lead">Offen für eine Bachelorarbeit in Deutschland ab September 2027. Am besten erreichen Sie mich per E-Mail.</p>
 <div class="ct-grid">
   <div class="ct-photo">
     <img src="{{ '/assets/img/paulina-contact-square.jpg' | relative_url }}" alt="Paulina Lilian Ruíz Servín">
@@ -51,7 +51,7 @@ description: Auf der Suche nach einem Pflichtpraktikum und einer Abschlussarbeit
   <div>
     <h2 class="cv-h" style="margin-top:0"><i class="fa-solid fa-calendar-check"></i> Verfügbarkeit</h2>
     <div class="ct-avail">
-      <p>Ich suche ein <strong>Pflichtpraktikum oder freiwilliges Praktikum</strong> in Deutschland ab <span class="ct-when">Februar/März 2027</span>, in den Bereichen:</p>
+      <p>Ich suche eine <strong>Bachelorarbeit</strong> in einem Unternehmen in Deutschland ab <span class="ct-when">September 2027</span>, in den Bereichen:</p>
       <div><span class="pc-tag">Embedded Systems &amp; PCB Design</span><span class="pc-tag">Industrielle Automatisierung &amp; virtuelle Inbetriebnahme</span><span class="pc-tag">Bildverarbeitung</span><span class="pc-tag">Modellbasierte Regelung &amp; Simulation</span><span class="pc-tag">Halbleiter- &amp; Fahrzeugsysteme</span></div>
     </div>
     <h2 class="cv-h"><i class="fa-solid fa-paper-plane"></i> Kontakt aufnehmen</h2>

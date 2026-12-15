@@ -96,10 +96,10 @@ toc:
     <p class="cv-name">Curriculum Vitae</p>
     <p class="cv-label">Electrical &amp; Mechatronics Engineering Student — Embedded Systems, Electronics, Control &amp; Automation</p>
     <p class="cv-summary">Mechatronics student in the DHIK double degree (Tecnológico de Monterrey × Hochschule Zittau/Görlitz), focused on embedded systems, PCB design, control and industrial automation. I build hardware that is tested in the real world: telemetry for Shell Eco-marathon, devices in the MIT.nano cleanroom and a digital-twin CNC cell.</p>
-    <div class="cv-chips"><span><i class="fa-solid fa-location-dot"></i> Zittau, Germany</span><span class="hi"><i class="fa-regular fa-calendar"></i> Available Feb/Mar 2027</span><span>Praktikum</span><span>Werkstudent</span><span>Bachelorarbeit</span><span>Full-time, up to 6 months</span></div>
+    <div class="cv-chips"><span><i class="fa-solid fa-location-dot"></i> Zittau, Germany</span><span class="hi"><i class="fa-regular fa-calendar"></i> Bachelorarbeit from September 2027</span><span>Thesis in industry</span></div>
   </div>
   <div class="cv-dl">
-    <p><strong>Full CV (PDF)</strong><br><span style="opacity:.8">Available from February/March 2027</span></p>
+    <p><strong>Full CV (PDF)</strong><br><span style="opacity:.8">Bachelorarbeit from September 2027</span></p>
     <a class="pc-btn primary" href="{{ '/assets/pdf/CV_Paulina_EN.pdf' | relative_url }}?v=20261109" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i> CV (English)</a>
     <a class="pc-btn" href="{{ '/assets/pdf/CV_Paulina_DE.pdf' | relative_url }}?v=20261109" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i> Lebenslauf (Deutsch)</a>
   </div>

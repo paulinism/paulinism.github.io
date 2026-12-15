@@ -95,10 +95,10 @@ toc:
     <p class="cv-name">Lebenslauf</p>
     <p class="cv-label">Studentin der Elektrotechnik &amp; Mechatronik — Embedded Systems, Elektronik, Regelung &amp; Automatisierung</p>
     <p class="cv-summary">Mechatronik-Studentin im DHIK-Doppelabschluss (Tecnológico de Monterrey × Hochschule Zittau/Görlitz) mit Schwerpunkt Embedded Systems, Platinenentwurf, Regelung und Automatisierung. Ich baue Hardware, die sich in der Praxis bewährt: Telemetrie für den Shell Eco-marathon, Bauelemente im Reinraum des MIT.nano und eine CNC-Zelle als digitaler Zwilling.</p>
-    <div class="cv-chips"><span><i class="fa-solid fa-location-dot"></i> Zittau, Deutschland</span><span class="hi"><i class="fa-regular fa-calendar"></i> Verfügbar ab Feb./März 2027</span><span>Praktikum</span><span>Werkstudentin</span><span>Bachelorarbeit</span><span>Vollzeit, bis zu 6 Monate</span></div>
+    <div class="cv-chips"><span><i class="fa-solid fa-location-dot"></i> Zittau, Deutschland</span><span class="hi"><i class="fa-regular fa-calendar"></i> Bachelorarbeit ab September 2027</span><span>Abschlussarbeit im Unternehmen</span></div>
   </div>
   <div class="cv-dl">
-    <p><strong>Vollständiger Lebenslauf (PDF)</strong><br><span style="opacity:.8">Verfügbar ab Februar/März 2027</span></p>
+    <p><strong>Vollständiger Lebenslauf (PDF)</strong><br><span style="opacity:.8">Bachelorarbeit ab September 2027</span></p>
     <a class="pc-btn primary" href="{{ '/assets/pdf/CV_Paulina_DE.pdf' | relative_url }}?v=20261109" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i> Lebenslauf (Deutsch)</a>
     <a class="pc-btn" href="{{ '/assets/pdf/CV_Paulina_EN.pdf' | relative_url }}?v=20261109" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i> CV (English)</a>
   </div>

@@ -192,7 +192,7 @@ latest_posts:
 </section>
 
 <div class="ab-bottom">
-<div class="ab-cta"><strong>Available from February/March 2027</strong> for a mandatory internship (Praktikum) in embedded systems, hardware or industrial automation.</div>
+<div class="ab-cta"><strong>Open to a Bachelor thesis (Bachelorarbeit) from September 2027</strong> in embedded systems, hardware or industrial automation.</div>
 
 <div class="ab-areas sk-boxes">
   <div class="sk-box"><h4><i class="fa-solid fa-microchip"></i>Embedded &amp; Electronics</h4><span class="ab-tag">ESP32 firmware</span><span class="ab-tag">CAN</span><span class="ab-tag">SPI · I2C · UART</span><span class="ab-tag">MQTT</span><span class="ab-tag">Bluetooth</span><span class="ab-tag">Sensor integration</span></div>
