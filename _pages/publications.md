@@ -56,7 +56,7 @@ nav_order: 3
     <figcaption><span class="pt-k">On the cover</span> From left: <strong>José Diego González-Fernández</strong>, <strong>Paulina L. Ruíz-Servín</strong> and <strong>Aarón Flores-Mendoza</strong>. <span class="pc-adv">Faculty advisor: <span class="nw">Dr. Javier Izquierdo-Reyes</span>.</span></figcaption>
   </figure>
   <div class="pub-body">
-    <span class="pc-badge">IEEE SAIBOT 2026 · Accepted</span>
+    <span class="pc-badge">IEEE SAIBOT 2026 · Presented, Nov 2026</span>
     <p class="pub-title">Real-Time Telemetry and Computational Intelligence Pipeline for Energy-Efficient Driving of an Electric Eco-Marathon Vehicle</p>
     <p class="pub-auth"><strong>P. L. Ruíz-Servín</strong>, J. D. González-Fernández, A. Flores-Mendoza, J. Izquierdo-Reyes</p>
     <p class="pub-venue">IEEE Latin American School on Computational Intelligence and Robotics (SAIBOT), Nov 25–27, 2026, Jiutepec, Morelos, Mexico — first author</p>
@@ -74,7 +74,7 @@ nav_order: 3
                and Flores-Mendoza, Aar{\'o}n and Izquierdo-Reyes, Javier},
   booktitle = {IEEE Latin American School on Computational Intelligence and Robotics (SAIBOT)},
   year      = {2026},
-  note      = {Accepted}
+  note      = {Presented, November 2026}
 }</pre>
   </div>
 </div>

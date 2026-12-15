@@ -48,7 +48,7 @@ horizontal: false
 <a class="pc-card pj-feat" href="{{ '/projects/ecovolt-telemetry/' | relative_url }}">
   <img src="{{ '/assets/img/ecovolt-telemetry.jpg' | relative_url }}" alt="Telemetry &amp; Energy-Optimization Platform">
   <div class="pj-body">
-    <div class="pj-badges"><span class="pc-badge">Featured</span><span class="pc-badge">1st 2025 · 2nd 2026 Data &amp; Telemetry Award</span><span class="pc-badge">IEEE paper accepted</span></div>
+    <div class="pj-badges"><span class="pc-badge">Featured</span><span class="pc-badge">1st 2025 · 2nd 2026 Data &amp; Telemetry Award</span><span class="pc-badge">IEEE paper presented</span></div>
     <p class="pj-ctx"><i class="fa-regular fa-calendar"></i> 2024–2026</p>
     <h3 class="pj-title">Telemetry &amp; Energy-Optimization Platform</h3>
     <p class="pj-txt"><strong>PCB lead &amp; firmware</strong> — three generations of telemetry for a Shell Eco-marathon car — 1st (2025) and 2nd (2026) Data &amp; Telemetry Award</p>
