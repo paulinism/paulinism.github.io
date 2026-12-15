@@ -96,7 +96,7 @@ horizontal: false
 <a class="pc-card pj-card" href="{{ '/de/projects/scara-robot/' | relative_url }}">
   <img src="{{ '/assets/img/scara.jpg.jpg' | relative_url }}" alt="Kamerageführter SCARA-Roboter für Pick-and-Place (4 DoF)" loading="lazy">
   <div class="pj-body">
-    <span class="pc-badge">Firmware &amp; Elektronik</span>
+    <span class="pc-badge">Bildverarbeitung, Platine &amp; Kinematik</span>
     <p class="pj-ctx"><i class="fa-regular fa-calendar"></i> Feb.–Jun. 2026</p>
     <h3 class="pj-title">Kamerageführter SCARA-Roboter für Pick-and-Place (4 DoF)</h3>
     <p class="pj-txt">4-DOF-SCARA mit YOLOv11n-Bildverarbeitung (mAP 0,72), Kinematik &amp; PID in MATLAB/Simulink, 5 von 6 Teilen bei ~14 s pro Zyklus, eigene Altium-Platine</p>
@@ -118,7 +118,7 @@ horizontal: false
 <a class="pc-card pj-card" href="{{ '/de/projects/agv-platform/' | relative_url }}">
   <img src="{{ '/assets/img/agv-cover-pair.jpg' | relative_url }}" alt="Scherenhubtisch &amp; AGV — automatisierte Plattform für den Materialtransport" loading="lazy">
   <div class="pj-body">
-    <span class="pc-badge">Konstruktion &amp; Elektronik</span>
+    <span class="pc-badge">Konstruktion, Elektronik &amp; Fertigung</span>
     <p class="pj-ctx"><i class="fa-regular fa-calendar"></i> Feb.–Jun. 2025</p>
     <h3 class="pj-title">Scherenhubtisch &amp; AGV — automatisierte Plattform für den Materialtransport</h3>
     <p class="pj-txt">Scherenhubtisch (über 100 kg belastet, 40 × 30 × 76 cm) mit eigener Wägezellen-Platine (ohne HX711) und gedrehten/gefrästen Aluminiumteilen</p>

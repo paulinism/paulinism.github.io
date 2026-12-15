@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Vision-Guided SCARA Pick-and-Place Robot (4 DoF)
-description: Firmware & electronics lead — 4-DOF SCARA with YOLOv11n vision (mAP 0.72), kinematics & PID in MATLAB/Simulink, 5/6 picks at ~14 s/cycle, custom Altium PCB
+description: Vision, PCB & kinematics lead — 4-DOF SCARA with YOLOv11n vision (mAP 0.72), kinematics & PID in MATLAB/Simulink, 5/6 picks at ~14 s/cycle, custom Altium PCB
 img: assets/img/scara.jpg.jpg
 importance: 3
 category: Embedded, Computer Vision

@@ -97,7 +97,7 @@ horizontal: false
 <a class="pc-card pj-card" href="{{ '/projects/scara-robot/' | relative_url }}">
   <img src="{{ '/assets/img/scara.jpg.jpg' | relative_url }}" alt="Vision-Guided SCARA Pick-and-Place Robot (4 DoF)" loading="lazy">
   <div class="pj-body">
-    <span class="pc-badge">Firmware &amp; electronics lead</span>
+    <span class="pc-badge">Vision, PCB &amp; kinematics lead</span>
     <p class="pj-ctx"><i class="fa-regular fa-calendar"></i> Feb–Jun 2026</p>
     <h3 class="pj-title">Vision-Guided SCARA Pick-and-Place Robot (4 DoF)</h3>
     <p class="pj-txt">4-DOF SCARA with YOLOv11n vision (mAP 0.72), kinematics &amp; PID in MATLAB/Simulink, 5/6 picks at ~14 s/cycle, custom Altium PCB</p>
@@ -119,7 +119,7 @@ horizontal: false
 <a class="pc-card pj-card" href="{{ '/projects/agv-platform/' | relative_url }}">
   <img src="{{ '/assets/img/agv-cover-pair.jpg' | relative_url }}" alt="Scissor Lift &amp; AGV — Automated Material Handling Platform" loading="lazy">
   <div class="pj-body">
-    <span class="pc-badge">Mechanical design &amp; electronics lead</span>
+    <span class="pc-badge">Mechanical design, electronics &amp; machining</span>
     <p class="pj-ctx"><i class="fa-regular fa-calendar"></i> Feb–Jun 2025</p>
     <h3 class="pj-title">Scissor Lift &amp; AGV — Automated Material Handling Platform</h3>
     <p class="pj-txt">Scissor lift (load-tested &gt;100 kg, 40 × 30 × 76 cm) with custom load-cell PCB (no HX711) and machined aluminum parts</p>

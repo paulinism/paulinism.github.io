@@ -5,7 +5,7 @@ lang: de
 de_project: true
 ref: scara-robot
 title: Kamerageführter SCARA-Roboter für Pick-and-Place (4 DoF)
-description: Firmware & Elektronik — 4-DOF-SCARA mit YOLOv11n-Bildverarbeitung (mAP 0,72), Kinematik & PID in MATLAB/Simulink, 5 von 6 Teilen bei ~14 s pro Zyklus, eigene Altium-Platine
+description: Bildverarbeitung, Platine & Kinematik — 4-DOF-SCARA mit YOLOv11n-Bildverarbeitung (mAP 0,72), Kinematik & PID in MATLAB/Simulink, 5 von 6 Teilen bei ~14 s pro Zyklus, eigene Altium-Platine
 img: assets/img/scara.jpg.jpg
 importance: 3
 category: Embedded, Bildverarbeitung

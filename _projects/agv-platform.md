@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Scissor Lift & AGV — Automated Material Handling Platform
-description: Mechanical design & electronics lead — scissor lift (load-tested >100 kg, 40 × 30 × 76 cm) with custom load-cell PCB (no HX711) and machined aluminum parts
+description: Mechanical design, electronics & machining — scissor lift (load-tested >100 kg, 40 × 30 × 76 cm) with custom load-cell PCB (no HX711) and machined aluminum parts
 img: assets/img/agv-cover-pair.jpg
 importance: 6
 category: Mechanical, Electronics

@@ -5,7 +5,7 @@ lang: de
 de_project: true
 ref: agv-platform
 title: Scherenhubtisch & AGV — automatisierte Plattform für den Materialtransport
-description: Konstruktion & Elektronik — Scherenhubtisch (über 100 kg belastet, 40 × 30 × 76 cm) mit eigener Wägezellen-Platine (ohne HX711) und gedrehten/gefrästen Aluminiumteilen
+description: Konstruktion, Elektronik & Fertigung — Scherenhubtisch (über 100 kg belastet, 40 × 30 × 76 cm) mit eigener Wägezellen-Platine (ohne HX711) und gedrehten/gefrästen Aluminiumteilen
 img: assets/img/agv-cover-pair.jpg
 importance: 6
 category: Mechanik, Elektronik
